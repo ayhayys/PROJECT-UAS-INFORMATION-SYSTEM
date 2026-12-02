@@ -82,6 +82,12 @@ Kalau terjadi konflik Git di file itu, ambil versi mana saja, build ulang, lalu 
   Teman lain cukup `python manage.py migrate` setelah pull.
 - Jangan commit `.env`, `.venv/`, `tailwindcss.exe`, atau file model hasil training.
 
+## Diagram
+
+Diagram Konteks, DFD Level 1, ERD, dan Use Case Diagram ada di `docs/diagram/` (format `.drawio`).
+Buka dan edit gratis di https://app.diagrams.net (atau draw.io desktop), lalu
+**File → Export as → PNG** untuk dimasukkan ke laporan.
+
 ## Catatan penting
 
 - Kriteria, bobot, dan skala **wajib disimpan di database**, bukan di-hardcode
