@@ -1,0 +1,61 @@
+kode,rt,penghasilan_rp,tanggungan,kondisi_rumah,pekerjaan_kk,aset
+D001,RT 01,3500000,4,Semi permanen,Usaha kecil,Tidak punya
+D002,RT 02,850000,5,Permanen,Karyawan kontrak,Motor saja
+D003,RT 01,6600000,3,Permanen,Pekerjaan tetap,Motor saja
+D004,RT 01,1150000,4,Semi permanen,Serabutan/buruh harian,Tidak punya
+D005,RT 01,550000,7,Semi permanen,Serabutan/buruh harian,Tidak punya
+D006,RT 02,1350000,6,Tidak layak,Karyawan kontrak,Tidak punya
+D007,RT 02,5300000,3,Permanen,Pekerjaan tetap,Motor saja
+D008,RT 01,3750000,3,Permanen,Karyawan kontrak,Mobil/tanah/tabungan besar
+D009,RT 01,2950000,4,Semi permanen,Karyawan kontrak,Mobil/tanah/tabungan besar
+D010,RT 01,1700000,6,Tidak layak,Tidak bekerja,Tidak punya
+D011,RT 01,1500000,5,Semi permanen,Serabutan/buruh harian,Tidak punya
+D012,RT 02,2550000,3,Permanen,Serabutan/buruh harian,Motor saja
+D013,RT 01,3350000,2,Permanen,Karyawan kontrak,Motor saja
+D014,RT 01,3200000,5,Semi permanen,Karyawan kontrak,Motor saja
+D015,RT 02,2750000,4,Permanen,Pekerjaan tetap,Tidak punya
+D016,RT 02,4450000,3,Permanen,Usaha kecil,Motor saja
+D017,RT 01,700000,6,Tidak layak,Serabutan/buruh harian,Tidak punya
+D018,RT 02,1400000,4,Semi permanen,Tidak bekerja,Tidak punya
+D019,RT 01,7650000,2,Permanen,Pekerjaan tetap,Mobil/tanah/tabungan besar
+D020,RT 01,1500000,3,Semi permanen,Serabutan/buruh harian,Tidak punya
+D021,RT 02,1150000,5,Tidak layak,Tidak bekerja,Tidak punya
+D022,RT 01,550000,3,Semi permanen,Karyawan kontrak,Motor saja
+D023,RT 02,7850000,2,Semi permanen,Pekerjaan tetap,Mobil/tanah/tabungan besar
+D024,RT 01,950000,7,Semi permanen,Serabutan/buruh harian,Tidak punya
+D025,RT 01,2900000,3,Permanen,Karyawan kontrak,Motor saja
+D026,RT 02,1150000,6,Semi permanen,Serabutan/buruh harian,Tidak punya
+D027,RT 02,550000,5,Tidak layak,Serabutan/buruh harian,Tidak punya
+D028,RT 02,1800000,2,Permanen,Serabutan/buruh harian,Tidak punya
+D029,RT 01,450000,5,Tidak layak,Tidak bekerja,Tidak punya
+D030,RT 01,5250000,2,Permanen,Pekerjaan tetap,Mobil/tanah/tabungan besar
+D031,RT 01,900000,6,Semi permanen,Tidak bekerja,Tidak punya
+D032,RT 01,1300000,5,Tidak layak,Serabutan/buruh harian,Tidak punya
+D033,RT 02,3200000,2,Tidak layak,Usaha kecil,Motor saja
+D034,RT 02,600000,4,Tidak layak,Serabutan/buruh harian,Tidak punya
+D035,RT 02,5000000,3,Permanen,Pekerjaan tetap,Motor saja
+D036,RT 01,1550000,3,Tidak layak,Usaha kecil,Motor saja
+D037,RT 02,3800000,2,Permanen,Usaha kecil,Motor saja
+D038,RT 02,2800000,5,Semi permanen,Karyawan kontrak,Tidak punya
+D039,RT 02,2600000,2,Permanen,Karyawan kontrak,Motor saja
+D040,RT 02,7250000,3,Permanen,Pekerjaan tetap,Mobil/tanah/tabungan besar
+D041,RT 01,1550000,6,Tidak layak,Serabutan/buruh harian,Motor saja
+D042,RT 01,3000000,2,Permanen,Serabutan/buruh harian,Motor saja
+D043,RT 02,7600000,2,Semi permanen,Pekerjaan tetap,Mobil/tanah/tabungan besar
+D044,RT 01,550000,7,Tidak layak,Karyawan kontrak,Tidak punya
+D045,RT 02,1550000,4,Semi permanen,Tidak bekerja,Tidak punya
+D046,RT 01,3150000,4,Permanen,Karyawan kontrak,Motor saja
+D047,RT 01,900000,5,Tidak layak,Serabutan/buruh harian,Tidak punya
+D048,RT 02,2450000,2,Tidak layak,Usaha kecil,Motor saja
+D049,RT 02,4300000,1,Permanen,Pekerjaan tetap,Motor saja
+D050,RT 02,2500000,2,Permanen,Karyawan kontrak,Motor saja
+D051,RT 02,1500000,5,Semi permanen,Usaha kecil,Tidak punya
+D052,RT 01,3550000,3,Permanen,Usaha kecil,Mobil/tanah/tabungan besar
+D053,RT 02,950000,3,Semi permanen,Serabutan/buruh harian,Tidak punya
+D054,RT 01,1000000,7,Tidak layak,Serabutan/buruh harian,Tidak punya
+D055,RT 02,950000,7,Tidak layak,Karyawan kontrak,Motor saja
+D056,RT 01,600000,6,Semi permanen,Tidak bekerja,Tidak punya
+D057,RT 02,2050000,4,Semi permanen,Karyawan kontrak,Motor saja
+D058,RT 01,1550000,3,Tidak layak,Karyawan kontrak,Tidak punya
+D059,RT 01,700000,7,Tidak layak,Serabutan/buruh harian,Tidak punya
+D060,RT 02,2700000,3,Tidak layak,Karyawan kontrak,Mobil/tanah/tabungan besar

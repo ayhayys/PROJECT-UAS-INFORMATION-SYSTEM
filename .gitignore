@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Rahasia & lokal
+.env
+*.sqlite3
+media/
+
+# Tailwind standalone CLI (unduh masing-masing, lihat README)
+tailwindcss.exe
+tailwindcss*.exe
+
+# Model ML hasil training (dibuat ulang lewat tombol/perintah latih ulang)
+prediksi/artifacts/
+
+# Editor & OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,14 @@
+from django.contrib import admin
+from django.urls import include, path
+from django.views.generic import TemplateView
+
+# Tiap modul punya urls.py sendiri, jadi anggota tidak perlu mengubah file ini.
+urlpatterns = [
+    path("", TemplateView.as_view(template_name="home.html"), name="home"),
+    path("admin/", admin.site.urls),
+    path("akun/", include("accounts.urls")),
+    path("kriteria/", include("kriteria.urls")),
+    path("penilaian/", include("penilaian.urls")),
+    path("prediksi/", include("prediksi.urls")),
+    path("laporan/", include("laporan.urls")),
+]
