@@ -1,34 +1,14 @@
 {% load static %}<!doctype html>
-<html lang="id">
+<html lang="id" class="h-full">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}SPK Bantuan Pangan RT{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block head %}{% endblock %}
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800">
-  <header class="border-b border-slate-200 bg-white">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-      <a href="{% url 'home' %}" class="font-semibold text-emerald-800">SPK Bantuan Pangan RT</a>
-      <div class="flex items-center gap-4 text-sm">
-        {% block nav %}{% endblock %}
-        {% if user.is_authenticated %}
-          <span class="text-slate-500">{{ user.username }}</span>
-        {% endif %}
-      </div>
-    </nav>
-  </header>
-
-  <main class="mx-auto max-w-6xl px-4 py-8">
-    {% if messages %}
-      <ul class="mb-6 space-y-2">
-        {% for message in messages %}
-          <li class="rounded-md border border-slate-200 bg-white px-4 py-2 text-sm">{{ message }}</li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-
-    {% block content %}{% endblock %}
-  </main>
+<body class="{% block body_class %}min-h-full bg-slate-50 font-sans text-slate-800{% endblock %}">
+  {% block body %}{% endblock %}
+  {% block scripts %}{% endblock %}
 </body>
 </html>

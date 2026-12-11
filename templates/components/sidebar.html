@@ -1,0 +1,10 @@
+{% comment %}
+Menu samping dashboard. Item menu per peran ditambahkan di sesi 03.
+Pola item: <a href="..." class="nav-link {% if aktif %}nav-link-active{% endif %}">Label</a>
+{% endcomment %}
+<nav class="space-y-1">
+  <a href="{% url 'home' %}" class="nav-link">Beranda</a>
+  {% if debug %}
+    <a href="{% url 'ui_panduan' %}" class="nav-link {% if request.resolver_match.url_name == 'ui_panduan' %}nav-link-active{% endif %}">Panduan UI</a>
+  {% endif %}
+</nav>

@@ -1,0 +1,6 @@
+{% comment %}Tampilan saat data kosong. Parameter: title, text, action_url & action_label (opsional).{% endcomment %}
+<div class="card flex flex-col items-center px-6 py-12 text-center">
+  <p class="font-display text-xl font-semibold text-slate-800 uppercase">{{ title }}</p>
+  {% if text %}<p class="mt-2 max-w-md text-sm text-slate-500">{{ text }}</p>{% endif %}
+  {% if action_url %}<a href="{{ action_url }}" class="btn btn-primary mt-5">{{ action_label }}</a>{% endif %}
+</div>

@@ -12,11 +12,13 @@ jadi kalian tidak perlu mengubah `config/urls.py` maupun `INSTALLED_APPS`.
 
 | App | URL | Isi | Pemegang |
 |---|---|---|---|
-| `accounts` | `/akun/` | Login, logout, peran (admin, penilai, pimpinan) | _isi nama_ |
-| `kriteria` | `/kriteria/` | CRUD kriteria, tipe benefit/cost, bobot, skala | _isi nama_ |
-| `penilaian` | `/penilaian/` | Data alternatif, penilaian, hitung WP (S, V, R), ranking, label | _isi nama_ |
-| `prediksi` | `/prediksi/` | Training & evaluasi model, mode pengguna | _isi nama_ |
-| `laporan` | `/laporan/` | Ekspor laporan PDF/Excel | _isi nama_ |
+| `accounts` | `/akun/` | Login, logout, peran (admin, penilai, pimpinan) | Yahya |
+| `kriteria` | `/kriteria/` | CRUD kriteria, tipe benefit/cost, bobot, skala | Zaky |
+| `penilaian` | `/penilaian/` | Data alternatif, penilaian, hitung WP (S, V, R), ranking, label | Irfan |
+| `prediksi` | `/prediksi/` | Training & evaluasi model, mode pengguna | Reski |
+| `laporan` | `/laporan/` | Ekspor laporan PDF/Excel | Zaky |
+
+Jadwal dan pesan commit tiap sesi ada di [docs/rencana-sesi.md](docs/rencana-sesi.md).
 
 Template bersama ada di `templates/` (`base.html`, `home.html`). Template milik modul
 taruh di `<app>/templates/<app>/...`. Test taruh di `<app>/tests/`.
@@ -81,6 +83,12 @@ Kalau terjadi konflik Git di file itu, ambil versi mana saja, build ulang, lalu 
 - Ubah model? Jalankan `python manage.py makemigrations <app>` dan commit file migrasinya.
   Teman lain cukup `python manage.py migrate` setelah pull.
 - Jangan commit `.env`, `.venv/`, `tailwindcss.exe`, atau file model hasil training.
+
+## Diagram
+
+Diagram Konteks, DFD Level 1, ERD, dan Use Case Diagram ada di `docs/diagram/` (format `.drawio`).
+Buka dan edit gratis di https://app.diagrams.net (atau draw.io desktop), lalu
+**File → Export as → PNG** untuk dimasukkan ke laporan.
 
 ## Catatan penting
 

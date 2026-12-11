@@ -1,0 +1,15 @@
+{% comment %}Pesan Django (sukses/peringatan/error). Pakai tone="dark" di area publik.{% endcomment %}
+{% if messages %}
+  <ul class="mb-6 space-y-2" role="status">
+    {% for message in messages %}
+      <li class="rounded-lg border px-4 py-3 text-sm
+        {% if tone == 'dark' %}border-white/20 bg-white/10 text-white
+        {% elif message.tags == 'error' %}border-red-200 bg-red-50 text-red-800
+        {% elif message.tags == 'warning' %}border-amber-200 bg-amber-50 text-amber-900
+        {% elif message.tags == 'success' %}border-green-200 bg-green-50 text-green-800
+        {% else %}border-slate-200 bg-white text-slate-700{% endif %}">
+        {{ message }}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
