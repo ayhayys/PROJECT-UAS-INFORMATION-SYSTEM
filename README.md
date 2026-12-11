@@ -18,7 +18,8 @@ jadi kalian tidak perlu mengubah `config/urls.py` maupun `INSTALLED_APPS`.
 | `prediksi` | `/prediksi/` | Training & evaluasi model, mode pengguna | Reski |
 | `laporan` | `/laporan/` | Ekspor laporan PDF/Excel | Zaky |
 
-Jadwal dan pesan commit tiap sesi ada di [docs/rencana-sesi.md](docs/rencana-sesi.md).
+Jadwal sesi, panduan kerja tim, dan diagram dibagikan di luar repo (grup kelompok).
+Simpan di folder `docs/` dan file `AGENTS.md` di root repo lokal; keduanya sudah di-`.gitignore`.
 
 Template bersama ada di `templates/` (`base.html`, `home.html`). Template milik modul
 taruh di `<app>/templates/<app>/...`. Test taruh di `<app>/tests/`.
@@ -86,7 +87,7 @@ Kalau terjadi konflik Git di file itu, ambil versi mana saja, build ulang, lalu 
 
 ## Diagram
 
-Diagram Konteks, DFD Level 1, ERD, dan Use Case Diagram ada di `docs/diagram/` (format `.drawio`).
+Diagram Konteks, DFD Level 1, ERD, dan Use Case Diagram (format `.drawio`) dibagikan di luar repo.
 Buka dan edit gratis di https://app.diagrams.net (atau draw.io desktop), lalu
 **File → Export as → PNG** untuk dimasukkan ke laporan.
 

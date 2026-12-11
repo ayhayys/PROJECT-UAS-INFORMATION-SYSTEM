@@ -25,3 +25,8 @@ Thumbs.db
 # Dokumen tim (PRD, kriteria, laporan) dibagikan di luar repo
 *.pdf
 *.docx
+
+# Dokumen internal tim (panduan kerja, rencana sesi, diagram) dibagikan di luar repo
+AGENTS.md
+CLAUDE.md
+docs/
