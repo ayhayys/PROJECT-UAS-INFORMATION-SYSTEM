@@ -1,0 +1,2 @@
+{% comment %}Badge label kelayakan. Parameter: label (objek LabelKelayakan) atau kosong.{% endcomment %}
+{% if label %}<span class="badge {{ label.badge_class }}">{{ label.nama }}</span>{% else %}<span class="badge badge-netral">Belum dihitung</span>{% endif %}

@@ -137,6 +137,10 @@ minimal satu fitur yang tercatat atas namanya. Commit setiap hari kerja, jangan 
 - Pakai Django ORM, `ModelForm`, dan validasi bawaan Django. Hindari raw SQL.
 - Hitungan memakai `float` di fungsi WP; simpan ke DB sesuai tipe di ERD. Pembulatan hanya di tampilan.
 - Template modul di `<app>/templates/<app>/`, test di `<app>/tests/test_*.py`.
+- Halaman publik extend `layouts/public.html`; halaman setelah login extend `layouts/dashboard.html`.
+  Pakai komponen di `templates/components/` dan class di `static/src/input.css` (`btn`, `card`, `table`,
+  `badge-*`, `form-*`). Contoh semuanya ada di `/ui/` (hanya saat `DEBUG=True`). Jangan membuat gaya
+  tombol/kartu baru per modul.
 - Teks antarmuka dalam Bahasa Indonesia yang mudah dipahami warga/pengurus RT.
 
 ## 8. Data dan privasi

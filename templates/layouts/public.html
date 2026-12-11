@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% comment %}
+Layout area publik (landing, mode pengguna). Gaya sinematik gelap.
+Blok yang bisa diisi: hero_background, content.
+{% endcomment %}
+
+{% block body_class %}min-h-full bg-brand-950 font-sans text-white{% endblock %}
+
+{% block body %}
+<div class="relative isolate min-h-screen overflow-hidden">
+  {# Latar hero: gambar/gradasi diisi halaman; lapisan gelap menjaga keterbacaan teks #}
+  <div class="absolute inset-0 -z-20">
+    {% block hero_background %}
+      <div class="h-full w-full bg-gradient-to-br from-brand-800 via-brand-900 to-brand-950"></div>
+    {% endblock %}
+  </div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/10"></div>
+
+  <header class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+    <a href="{% url 'home' %}" class="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] uppercase">
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent-400"></span>
+      SPK Bantuan Pangan RT
+    </a>
+    <nav class="flex items-center gap-6 text-xs font-medium tracking-widest uppercase" aria-label="Navigasi utama">
+      <a href="{% url 'home' %}" class="border-b-2 border-accent-400 pb-1">Beranda</a>
+      {# Sementara memakai login admin Django; diganti halaman login & dashboard di sesi 02-03 #}
+      {% if user.is_authenticated %}
+        <a href="{% url 'admin:index' %}" class="text-white/80 hover:text-white">Dashboard</a>
+      {% else %}
+        <a href="{% url 'admin:login' %}" class="text-white/80 hover:text-white">Masuk</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-6 pb-16 lg:px-10">
+    {% include "components/messages.html" with tone="dark" %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

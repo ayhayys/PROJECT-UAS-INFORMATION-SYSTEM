@@ -1,0 +1,84 @@
+{% extends "layouts/dashboard.html" %}
+{% comment %}
+Panduan UI (hanya saat DEBUG=True). Contoh semua komponen agar tampilan tiap modul konsisten.
+Salin pola dari halaman ini saat membuat halaman baru.
+{% endcomment %}
+
+{% block title %}Panduan UI · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Untuk developer{% endblock %}
+{% block page_title %}Panduan UI{% endblock %}
+{% block page_actions %}
+  <button type="button" class="btn btn-secondary">Sekunder</button>
+  <button type="button" class="btn btn-primary">Utama</button>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+
+  <section>
+    <h2 class="mb-3 text-lg font-semibold text-slate-900 uppercase">Kartu angka</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {% include "components/stat_card.html" with label="Jumlah keluarga" value="60" hint="Data dummy" %}
+      {% include "components/stat_card.html" with label="Sudah dinilai" value="42" hint="70% selesai" %}
+      {% include "components/stat_card.html" with label="Kriteria aktif" value="5" %}
+      {% include "components/stat_card.html" with label="Akurasi model" value="0,93" hint="MLP 80:20" %}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-3 text-lg font-semibold text-slate-900 uppercase">Tombol &amp; badge</h2>
+    <div class="card card-body flex flex-wrap items-center gap-3">
+      <button type="button" class="btn btn-primary">Simpan</button>
+      <button type="button" class="btn btn-secondary">Batal</button>
+      <button type="button" class="btn btn-danger">Hapus</button>
+      <button type="button" class="btn btn-primary" disabled>Nonaktif</button>
+      <span class="mx-2 h-6 w-px bg-slate-200"></span>
+      <span class="badge badge-layak">Layak</span>
+      <span class="badge badge-pertimbangan">Dipertimbangkan</span>
+      <span class="badge badge-tidak-layak">Tidak Layak</span>
+      <span class="badge badge-benefit">Benefit</span>
+      <span class="badge badge-cost">Cost</span>
+      <span class="badge badge-netral">Belum dihitung</span>
+    </div>
+  </section>
+
+  <section class="grid gap-6 lg:grid-cols-2">
+    <div>
+      <h2 class="mb-3 text-lg font-semibold text-slate-900 uppercase">Form</h2>
+      <form class="card card-body space-y-4" onsubmit="return false">
+        <div>
+          <label for="contoh-nama" class="form-label">Nama kriteria</label>
+          <input id="contoh-nama" class="form-input" value="Penghasilan keluarga per bulan">
+          <p class="form-help">Gunakan istilah yang mudah dipahami pengurus RT.</p>
+        </div>
+        <div>
+          <label for="contoh-bobot" class="form-label">Bobot</label>
+          <input id="contoh-bobot" type="number" class="form-input" value="30">
+          <p class="form-error">Bobot harus lebih dari 0.</p>
+        </div>
+      </form>
+    </div>
+    <div>
+      <h2 class="mb-3 text-lg font-semibold text-slate-900 uppercase">Data kosong</h2>
+      {% include "components/empty_state.html" with title="Belum ada data" text="Import data keluarga dari file CSV untuk mulai menilai." action_url="#" action_label="Import CSV" %}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-3 text-lg font-semibold text-slate-900 uppercase">Tabel</h2>
+    <div class="card overflow-x-auto">
+      <table class="table">
+        <thead><tr><th>Peringkat</th><th>Kode</th><th>Nilai V</th><th>Skor R</th><th>Label</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>D029</td><td>0,0261</td><td>1,000</td><td><span class="badge badge-layak">Layak</span></td></tr>
+          <tr><td>2</td><td>D047</td><td>0,0254</td><td>0,972</td><td><span class="badge badge-layak">Layak</span></td></tr>
+          <tr><td>30</td><td>D020</td><td>0,0152</td><td>0,461</td><td><span class="badge badge-pertimbangan">Dipertimbangkan</span></td></tr>
+          <tr><td>60</td><td>D049</td><td>0,0071</td><td>0,020</td><td><span class="badge badge-tidak-layak">Tidak Layak</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-xs text-slate-500">Angka pada tabel ini hanya contoh tampilan.</p>
+  </section>
+
+</div>
+{% endblock %}

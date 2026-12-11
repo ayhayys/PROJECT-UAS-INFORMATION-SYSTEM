@@ -24,3 +24,4 @@ Thumbs.db
 
 # Dokumen tim (PRD, kriteria, laporan) dibagikan di luar repo
 *.pdf
+*.docx

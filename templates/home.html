@@ -1,11 +1,18 @@
-{% extends "base.html" %}
+{% extends "layouts/public.html" %}
+{% comment %}Landing sementara. Hero + carousel kartu kriteria lengkap dibuat di sesi 10.{% endcomment %}
 
 {% block content %}
-<section class="rounded-xl border border-slate-200 bg-white p-8">
-  <h1 class="text-2xl font-semibold text-slate-900">Penentuan Kelayakan Penerima Bantuan Pangan</h1>
-  <p class="mt-2 max-w-2xl text-slate-600">
-    Sistem pendukung keputusan metode Weighted Product tingkat RT, dilengkapi prediksi label
-    kelayakan. Kelompok 4, UAS Sistem Informasi.
+<section class="flex min-h-[70vh] max-w-2xl flex-col justify-center">
+  <span class="mb-4 block h-0.5 w-8 bg-white"></span>
+  <p class="text-sm tracking-wide text-white/80">Kelompok 4 &middot; UAS Sistem Informasi</p>
+  <h1 class="mt-3 text-5xl leading-none font-bold uppercase sm:text-7xl">Bantuan Pangan<br>Tepat Sasaran</h1>
+  <p class="mt-6 max-w-lg text-sm leading-relaxed text-white/75">
+    Sistem pendukung keputusan kelayakan penerima bantuan pangan tingkat RT dengan metode
+    Weighted Product, dilengkapi prediksi label kelayakan.
   </p>
+  <div class="mt-8 flex flex-wrap items-center gap-3">
+    <span class="btn btn-accent cursor-default" title="Tersedia di sesi 09">Cek Kelayakan</span>
+    <a href="{% url 'admin:login' %}" class="btn btn-ghost-light">Masuk Pengurus</a>
+  </div>
 </section>
 {% endblock %}

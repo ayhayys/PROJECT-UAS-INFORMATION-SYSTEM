@@ -60,6 +60,7 @@ TEMPLATES = [
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
+                "django.template.context_processors.debug",
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
@@ -69,6 +70,9 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "config.wsgi.application"
+
+# Variabel {{ debug }} di template hanya aktif untuk akses lokal saat DEBUG=True
+INTERNAL_IPS = ["127.0.0.1"]
 
 
 # Database: MySQL dari Laragon (default Laragon: user root, tanpa password, port 3306)

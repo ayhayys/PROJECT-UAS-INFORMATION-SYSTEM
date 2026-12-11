@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% comment %}
+Layout area internal (admin, penilai, pimpinan). Terang dan padat data.
+Blok: page_title, page_actions, content. Menu sidebar ada di components/sidebar.html.
+{% endcomment %}
+
+{% block body %}
+<div class="flex min-h-screen">
+  <aside class="hidden w-64 shrink-0 flex-col bg-brand-900 px-4 py-6 lg:flex" aria-label="Menu samping">
+    <a href="{% url 'home' %}" class="mb-8 flex items-center gap-2 px-3 text-xs font-semibold tracking-[0.2em] text-white uppercase">
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent-400"></span>
+      SPK Bantuan Pangan
+    </a>
+    {% include "components/sidebar.html" %}
+    {% if user.is_authenticated %}
+      <div class="mt-auto border-t border-white/10 px-3 pt-4 text-xs text-brand-200">
+        Masuk sebagai<br>
+        <span class="text-sm font-semibold text-white">{{ user.get_full_name|default:user.username }}</span>
+      </div>
+    {% endif %}
+  </aside>
+
+  <div class="flex min-w-0 flex-1 flex-col">
+    <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
+      <div>
+        <p class="text-xs font-medium tracking-widest text-brand-600 uppercase">{% block page_kicker %}Dashboard{% endblock %}</p>
+        <h1 class="text-2xl font-semibold text-slate-900 uppercase">{% block page_title %}{% endblock %}</h1>
+      </div>
+      <div class="flex items-center gap-2">{% block page_actions %}{% endblock %}</div>
+    </header>
+
+    <main class="flex-1 px-6 py-6">
+      {% include "components/messages.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -12,11 +12,13 @@ jadi kalian tidak perlu mengubah `config/urls.py` maupun `INSTALLED_APPS`.
 
 | App | URL | Isi | Pemegang |
 |---|---|---|---|
-| `accounts` | `/akun/` | Login, logout, peran (admin, penilai, pimpinan) | _isi nama_ |
-| `kriteria` | `/kriteria/` | CRUD kriteria, tipe benefit/cost, bobot, skala | _isi nama_ |
-| `penilaian` | `/penilaian/` | Data alternatif, penilaian, hitung WP (S, V, R), ranking, label | _isi nama_ |
-| `prediksi` | `/prediksi/` | Training & evaluasi model, mode pengguna | _isi nama_ |
-| `laporan` | `/laporan/` | Ekspor laporan PDF/Excel | _isi nama_ |
+| `accounts` | `/akun/` | Login, logout, peran (admin, penilai, pimpinan) | Yahya |
+| `kriteria` | `/kriteria/` | CRUD kriteria, tipe benefit/cost, bobot, skala | Zaky |
+| `penilaian` | `/penilaian/` | Data alternatif, penilaian, hitung WP (S, V, R), ranking, label | Irfan |
+| `prediksi` | `/prediksi/` | Training & evaluasi model, mode pengguna | Reski |
+| `laporan` | `/laporan/` | Ekspor laporan PDF/Excel | Zaky |
+
+Jadwal dan pesan commit tiap sesi ada di [docs/rencana-sesi.md](docs/rencana-sesi.md).
 
 Template bersama ada di `templates/` (`base.html`, `home.html`). Template milik modul
 taruh di `<app>/templates/<app>/...`. Test taruh di `<app>/tests/`.
