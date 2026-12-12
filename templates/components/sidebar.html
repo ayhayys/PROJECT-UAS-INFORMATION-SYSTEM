@@ -1,9 +1,14 @@
 {% comment %}
-Menu samping dashboard. Item menu per peran ditambahkan di sesi 03.
-Pola item: <a href="..." class="nav-link {% if aktif %}nav-link-active{% endif %}">Label</a>
+Menu samping dashboard. Isinya diatur di accounts/menu.py (sesuai peran, muncul otomatis
+saat halaman modul sudah dibuat). Jangan menambah tautan modul langsung di file ini.
 {% endcomment %}
+{% load menu_tags %}
+{% sidebar_menu as items %}
 <nav class="space-y-1">
-  <a href="{% url 'home' %}" class="nav-link">Beranda</a>
+  {% for item in items %}
+    <a href="{{ item.url }}" class="nav-link {% if item.aktif %}nav-link-active{% endif %}"{% if item.aktif %} aria-current="page"{% endif %}>{{ item.label }}</a>
+  {% endfor %}
+  <a href="{% url 'home' %}" class="nav-link">Beranda publik</a>
   {% if debug %}
     <a href="{% url 'ui_panduan' %}" class="nav-link {% if request.resolver_match.url_name == 'ui_panduan' %}nav-link-active{% endif %}">Panduan UI</a>
   {% endif %}

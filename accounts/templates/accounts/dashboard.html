@@ -1,0 +1,116 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Dashboard · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}{{ nama_peran }}{% endblock %}
+{% block page_title %}Halo, {{ user.get_full_name|default:user.username }}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  {# ---------- Kartu angka ---------- #}
+  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {% if tampil_progres %}
+      {% include "components/stat_card.html" with label="Jumlah keluarga" value=progres.total hint="Alternatif terdaftar" %}
+      {% include "components/stat_card.html" with label="Sudah dinilai" value=progres.sudah hint=progres.persen|stringformat:"d"|add:"% lengkap" %}
+      {% include "components/stat_card.html" with label="Kriteria aktif" value=progres.jumlah_kriteria %}
+    {% endif %}
+    {% if tampil_admin %}
+      {% if model_aktif %}
+        {% include "components/stat_card.html" with label="Model aktif" value=model_aktif.akurasi|floatformat:2 hint=model_aktif %}
+      {% else %}
+        {% include "components/stat_card.html" with label="Model aktif" value="-" hint="Belum ada model yang dilatih" %}
+      {% endif %}
+    {% elif tampil_hasil %}
+      {% include "components/stat_card.html" with label="Keluarga berperingkat" value=sebaran.total hint="Dari hasil WP terakhir" %}
+    {% endif %}
+  </section>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+
+    {# ---------- Progres penilaian (Admin, Penilai) ---------- #}
+    {% if tampil_progres %}
+      <section class="card card-body">
+        <h2 class="text-lg font-semibold text-slate-900 uppercase">Progres penilaian</h2>
+        {% if progres.total %}
+          <div class="mt-4">
+            <div class="flex justify-between text-sm text-slate-600">
+              <span>{{ progres.sudah }} dari {{ progres.total }} keluarga dinilai lengkap</span>
+              <span class="font-semibold text-slate-900">{{ progres.persen }}%</span>
+            </div>
+            <div class="mt-2 h-2.5 w-full rounded-full bg-slate-100" role="progressbar" aria-valuenow="{{ progres.persen }}" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-2.5 rounded-full bg-brand-600" style="width: {{ progres.persen }}%"></div>
+            </div>
+          </div>
+          {% if progres.belum_dinilai %}
+            <p class="mt-5 text-xs font-medium tracking-widest text-slate-500 uppercase">Belum dinilai lengkap</p>
+            <ul class="mt-2 divide-y divide-slate-100 text-sm">
+              {% for alt in progres.belum_dinilai %}
+                <li class="flex justify-between py-2">
+                  <span class="font-medium text-slate-800">{{ alt.kode }}</span>
+                  <span class="text-slate-500">{{ alt.wilayah_rt }} &middot; {{ alt.jumlah_nilai }}/{{ progres.jumlah_kriteria }} kriteria</span>
+                </li>
+              {% endfor %}
+            </ul>
+            {% if progres.sisa_belum %}<p class="mt-2 text-xs text-slate-500">dan {{ progres.sisa_belum }} keluarga lainnya.</p>{% endif %}
+          {% else %}
+            <p class="mt-5 text-sm text-green-700">Semua keluarga sudah dinilai lengkap.</p>
+          {% endif %}
+        {% else %}
+          <p class="mt-3 text-sm text-slate-500">Belum ada data keluarga. Tambahkan atau import data keluarga terlebih dahulu.</p>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    {# ---------- Sebaran label (Admin, Pimpinan) ---------- #}
+    {% if tampil_hasil %}
+      <section class="card card-body">
+        <h2 class="text-lg font-semibold text-slate-900 uppercase">Sebaran label kelayakan</h2>
+        {% if sebaran.total %}
+          <ul class="mt-4 space-y-4">
+            {% for baris in sebaran.baris %}
+              <li>
+                <div class="flex items-center justify-between text-sm">
+                  {% include "components/label_badge.html" with label=baris.label %}
+                  <span class="text-slate-600"><span class="font-semibold text-slate-900">{{ baris.jumlah }}</span> keluarga ({{ baris.persen }}%)</span>
+                </div>
+                <div class="mt-2 h-2.5 w-full rounded-full bg-slate-100">
+                  <div class="h-2.5 rounded-full {% if baris.label.badge_class == 'badge-layak' %}bg-layak{% elif baris.label.badge_class == 'badge-tidak-layak' %}bg-tidak-layak{% else %}bg-pertimbangan{% endif %}" style="width: {{ baris.persen }}%"></div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="mt-3 text-sm text-slate-500">Belum ada hasil perhitungan WP. Hasil muncul setelah penilaian selesai dan WP dihitung.</p>
+        {% endif %}
+      </section>
+    {% endif %}
+  </div>
+
+  {# ---------- 10 peringkat teratas (Admin, Pimpinan) ---------- #}
+  {% if tampil_hasil %}
+    <section>
+      <h2 class="mb-3 text-lg font-semibold text-slate-900 uppercase">10 peringkat teratas</h2>
+      {% if teratas %}
+        <div class="card overflow-x-auto">
+          <table class="table">
+            <thead><tr><th>Peringkat</th><th>Kode</th><th>Nilai V</th><th>Skor R</th><th>Label</th></tr></thead>
+            <tbody>
+              {% for hasil in teratas %}
+                <tr>
+                  <td class="font-semibold text-slate-900">{{ hasil.peringkat }}</td>
+                  <td>{{ hasil.alternatif.kode }}</td>
+                  <td>{{ hasil.nilai_v|floatformat:4 }}</td>
+                  <td>{{ hasil.nilai_r|floatformat:3 }}</td>
+                  <td>{% include "components/label_badge.html" with label=hasil.label %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        {% include "components/empty_state.html" with title="Belum ada peringkat" text="Peringkat tampil setelah semua keluarga dinilai dan perhitungan WP dijalankan." %}
+      {% endif %}
+    </section>
+  {% endif %}
+
+</div>
+{% endblock %}

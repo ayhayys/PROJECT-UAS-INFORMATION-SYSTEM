@@ -3,10 +3,13 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
 
+from accounts.dashboard import dashboard
+
 # Tiap modul punya urls.py sendiri, jadi anggota tidak perlu mengubah file ini.
 urlpatterns = [
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path("admin/", admin.site.urls),
+    path("dashboard/", dashboard, name="dashboard"),
     path("akun/", include("accounts.urls")),
     path("kriteria/", include("kriteria.urls")),
     path("penilaian/", include("penilaian.urls")),
