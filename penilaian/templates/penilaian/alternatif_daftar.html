@@ -3,6 +3,7 @@
 {% block page_kicker %}Data penilaian{% endblock %}
 {% block page_title %}Data Keluarga{% endblock %}
 {% block page_actions %}
+  <a href="{% url 'penilaian:impor_unggah' %}" class="btn btn-secondary">Import CSV</a>
   <a href="{% url 'penilaian:alternatif_tambah' %}" class="btn btn-primary">Tambah keluarga</a>
 {% endblock %}
 
@@ -67,7 +68,8 @@
   {% if total %}
     {% include "components/empty_state.html" with title="Tidak ada yang cocok" text="Ubah kata kunci atau filter." %}
   {% else %}
-    {% include "components/empty_state.html" with title="Belum ada data keluarga" text="Tambahkan keluarga satu per satu, atau import dari file CSV." action_url=url_tambah action_label="Tambah keluarga" %}
+    {% url 'penilaian:impor_unggah' as url_impor %}
+    {% include "components/empty_state.html" with title="Belum ada data keluarga" text="Import data keluarga dari file CSV, atau tambahkan satu per satu lewat tombol Tambah keluarga." action_url=url_impor action_label="Import CSV" %}
   {% endif %}
 {% endif %}
 {% endblock %}
