@@ -13,10 +13,10 @@ jadi kalian tidak perlu mengubah `config/urls.py` maupun `INSTALLED_APPS`.
 | App | URL | Isi | Pemegang |
 |---|---|---|---|
 | `accounts` | `/akun/` | Login, logout, peran (admin, penilai, pimpinan) | Yahya |
-| `kriteria` | `/kriteria/` | CRUD kriteria, tipe benefit/cost, bobot, skala | Zaky |
+| `kriteria` | `/kriteria/` | CRUD kriteria, tipe benefit/cost, bobot, skala | Reski |
 | `penilaian` | `/penilaian/` | Data alternatif, penilaian, hitung WP (S, V, R), ranking, label | Irfan |
-| `prediksi` | `/prediksi/` | Training & evaluasi model, mode pengguna | Reski |
-| `laporan` | `/laporan/` | Ekspor laporan PDF/Excel | Zaky |
+| `prediksi` | `/prediksi/` | Training & evaluasi model, mode pengguna | Zaky |
+| `laporan` | `/laporan/` | Ekspor laporan PDF/Excel | Reski |
 
 Jadwal sesi, panduan kerja tim, dan diagram dibagikan di luar repo (grup kelompok).
 Simpan di folder `docs/` dan file `AGENTS.md` di root repo lokal; keduanya sudah di-`.gitignore`.

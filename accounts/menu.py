@@ -5,11 +5,11 @@ Item tampil jika (1) peran user cocok dan (2) nama URL-nya sudah ada.
 Jadi modul baru cukup membuat URL dengan nama di bawah ini, menu akan muncul sendiri.
 
 Nama URL yang dipakai sesi berikutnya:
-    kriteria:daftar          (sesi 04, Zaky)
+    kriteria:daftar          (sesi 04, Reski)
     penilaian:alternatif     (sesi 05, Irfan)
     penilaian:hasil          (sesi 07, Irfan)
-    prediksi:model           (sesi 08, Reski)
-    laporan:index            (sesi 11, Zaky)
+    prediksi:model           (sesi 08, Zaky)
+    laporan:index            (sesi 11, Reski)
 """
 from dataclasses import dataclass
 

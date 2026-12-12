@@ -1,8 +1,12 @@
 from django.urls import path
 
+from . import views
+
 app_name = "kriteria"
 
 urlpatterns = [
-    # Tambahkan path modul kriteria di sini, contoh:
-    # path("", views.index, name="index"),
+    path("", views.daftar, name="daftar"),
+    path("tambah/", views.tambah, name="tambah"),
+    path("<int:pk>/ubah/", views.ubah, name="ubah"),
+    path("<int:pk>/hapus/", views.hapus, name="hapus"),
 ]
