@@ -4,9 +4,11 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from accounts.peran import ADMIN, peran_diperlukan
-from kriteria.models import LabelKelayakan
+from kriteria.models import Kriteria, LabelKelayakan, SkalaKriteria
+from penilaian import layanan as layanan_wp
+from penilaian.models import Alternatif, HasilWP
 
-from . import pelatihan
+from . import layanan_prediksi, pelatihan
 from .models import ModelPrediksi
 
 KOMBINASI = {
@@ -114,3 +116,86 @@ def hapus(request, pk):
     pelatihan.hapus_model(model)
     messages.success(request, f"Model {nama} dihapus.")
     return redirect("prediksi:model")
+
+
+# --- Validasi terhadap keputusan manual narasumber ----------------------------------------
+MINIMAL_VALIDASI = 10  # ketentuan tugas: minimal 10 data
+
+
+def _persen(bagian, total):
+    return round(bagian * 100 / total, 1) if total else None
+
+
+@peran_diperlukan(ADMIN)
+def validasi(request):
+    models = list(ModelPrediksi.objects.order_by("-aktif", "-dilatih_pada"))
+    dipilih = next((m for m in models if str(m.pk) == request.GET.get("model")), None)
+    try:
+        model, berkas = layanan_prediksi.muat_model(dipilih)
+    except layanan_prediksi.ModelTidakSiap as error:
+        model, berkas, pesan_model = dipilih, None, str(error)
+    else:
+        pesan_model = None
+
+    try:
+        data = layanan_wp.siapkan_data()
+    except layanan_wp.PerhitunganGagal:
+        data = None
+    baris = []
+    if data:
+        dengan_narasumber = [(a, n) for a, n in zip(data.alternatif, data.nilai) if a.label_narasumber_id]
+        label_wp = dict(HasilWP.objects.values_list("alternatif_id", "label_id"))
+        semua_label = LabelKelayakan.objects.in_bulk()
+        prediksi = layanan_prediksi.prediksi_banyak(berkas, [n for _, n in dengan_narasumber]) if berkas else []
+        for i, (alt, _) in enumerate(dengan_narasumber):
+            wp = semua_label.get(label_wp.get(alt.pk))
+            pred = prediksi[i] if prediksi else None
+            baris.append({
+                "alternatif": alt,
+                "narasumber": semua_label.get(alt.label_narasumber_id),
+                "wp": wp,
+                "prediksi": pred,
+                "cocok_wp": wp is not None and wp.pk == alt.label_narasumber_id,
+                "cocok_model": pred is not None and pred.pk == alt.label_narasumber_id,
+            })
+
+    total = len(baris)
+    cocok_wp = sum(b["cocok_wp"] for b in baris)
+    cocok_model = sum(b["cocok_model"] for b in baris)
+    belum_lengkap = Alternatif.objects.filter(label_narasumber__isnull=False).count() - total
+    return render(request, "prediksi/validasi.html", {
+        "models": models, "model": model, "pesan_model": pesan_model,
+        "baris": baris, "total": total, "minimal": MINIMAL_VALIDASI,
+        "cocok_wp": cocok_wp, "persen_wp": _persen(cocok_wp, total),
+        "cocok_model": cocok_model, "persen_model": _persen(cocok_model, total) if berkas else None,
+        "belum_lengkap": belum_lengkap,
+    })
+
+
+# --- Mode pengguna (publik, tanpa login, tanpa bobot) --------------------------------------
+
+
+def cek(request):
+    """Pengguna umum memilih kondisi tiap kriteria lalu mendapat label prediksi dari model aktif."""
+    kriteria = list(Kriteria.objects.aktif().prefetch_related("skala"))
+    try:
+        _, berkas = layanan_prediksi.muat_model()
+    except layanan_prediksi.ModelTidakSiap:
+        berkas = None
+
+    terpilih, hasil, kurang = {}, None, []
+    if request.method == "POST" and berkas:
+        nilai = []
+        for k in kriteria:
+            skala = SkalaKriteria.objects.filter(pk=request.POST.get(f"kriteria_{k.pk}") or 0, kriteria=k).first()
+            if skala is None:
+                kurang.append(k.nama)
+            else:
+                terpilih[k.pk] = skala.pk
+                nilai.append(skala.nilai)
+        if not kurang:
+            hasil = layanan_prediksi.prediksi_satu(berkas, nilai)
+    return render(request, "prediksi/cek.html", {
+        "kriteria": kriteria, "siap": berkas is not None, "hasil": hasil, "kurang": kurang,
+        "skala_terpilih": set(terpilih.values()),
+    })

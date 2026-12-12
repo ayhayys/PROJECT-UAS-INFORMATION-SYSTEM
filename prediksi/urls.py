@@ -10,4 +10,6 @@ urlpatterns = [
     path("model/<int:pk>/", views.detail, name="model_detail"),
     path("model/<int:pk>/aktifkan/", views.aktifkan, name="aktifkan"),
     path("model/<int:pk>/hapus/", views.hapus, name="hapus"),
+    path("validasi/", views.validasi, name="validasi"),
+    path("cek/", views.cek, name="cek"),
 ]
