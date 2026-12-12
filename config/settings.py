@@ -64,6 +64,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "accounts.context_processors.peran",
             ],
         },
     },
@@ -111,3 +112,8 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Login: halaman sendiri (app accounts), bukan login admin Django
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "home"  # diganti ke dashboard di sesi 03
+LOGOUT_REDIRECT_URL = "accounts:login"
