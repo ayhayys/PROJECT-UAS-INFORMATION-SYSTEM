@@ -24,7 +24,7 @@ Blok yang bisa diisi: hero_background, content.
     <nav class="flex items-center gap-6 text-xs font-medium tracking-widest uppercase" aria-label="Navigasi utama">
       <a href="{% url 'home' %}" class="border-b-2 border-accent-400 pb-1">Beranda</a>
       {% if user.is_authenticated %}
-        <span class="text-white/60 normal-case tracking-normal">{{ user.get_full_name|default:user.username }}</span>
+        <a href="{% url 'dashboard' %}" class="text-white/80 hover:text-white">Dashboard</a>
         <form method="post" action="{% url 'accounts:logout' %}">
           {% csrf_token %}
           <button type="submit" class="cursor-pointer text-xs font-medium tracking-widest text-white/80 uppercase hover:text-white">Keluar</button>

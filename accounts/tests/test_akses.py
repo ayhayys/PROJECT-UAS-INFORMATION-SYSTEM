@@ -96,7 +96,7 @@ class LoginLogoutTest(TestCase):
 
     def test_login_berhasil(self):
         resp = self.client.post(reverse("accounts:login"), {"username": "penilai1", "password": PASSWORD})
-        self.assertRedirects(resp, reverse("home"), fetch_redirect_response=False)
+        self.assertRedirects(resp, reverse("dashboard"), fetch_redirect_response=False)
         self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
 
     def test_login_gagal_menampilkan_pesan(self):

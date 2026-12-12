@@ -115,5 +115,5 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Login: halaman sendiri (app accounts), bukan login admin Django
 LOGIN_URL = "accounts:login"
-LOGIN_REDIRECT_URL = "home"  # diganti ke dashboard di sesi 03
+LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "accounts:login"
