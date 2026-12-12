@@ -89,3 +89,42 @@ def hitung_dan_simpan():
     HasilWP.objects.all().delete()
     HasilWP.objects.bulk_create(baris)
     return {"jumlah": len(baris), "belum_lengkap": len(data.belum_lengkap), "waktu": waktu}
+
+
+def rincian(alternatif):
+    """Perhitungan WP langkah demi langkah untuk satu keluarga, dihitung dari data saat ini."""
+    data, hasil = hitung()
+    try:
+        i = data.alternatif.index(alternatif)
+    except ValueError:
+        raise PerhitunganGagal("Keluarga ini belum dinilai lengkap sehingga belum bisa dihitung.") from None
+    keterangan = {p.kriteria_id: p.skala.keterangan for p in alternatif.penilaian.select_related("skala")}
+    baris = []
+    for j, k in enumerate(data.kriteria):
+        x = data.nilai[i][j]
+        baris.append({
+            "kriteria": k, "nilai": x, "keterangan": keterangan.get(k.pk, ""),
+            "bobot": k.bobot, "bobot_normal": hasil.bobot_normal[j], "pangkat": hasil.pangkat[j],
+            "hasil_pangkat": x ** hasil.pangkat[j],
+        })
+    return {
+        "baris": baris,
+        "s": hasil.s[i], "total_s": sum(hasil.s), "v": hasil.v[i],
+        "s_min": hasil.s_min, "s_max": hasil.s_max, "r": hasil.r[i],
+        "peringkat": hasil.peringkat[i], "jumlah_alternatif": len(data.alternatif),
+        "label": wp.label_untuk(hasil.r[i], ambang_label()),
+    }
+
+
+def sebaran_dengan_ambang(batas_bawah, nilai_r):
+    """
+    Pratinjau: berapa keluarga per label jika batas bawah label diubah.
+    batas_bawah: list (label, ambang_min) urut naik; label terakhir berakhir di 1.
+    """
+    hasil = []
+    for idx, (label, minimum) in enumerate(batas_bawah):
+        maksimum = batas_bawah[idx + 1][1] if idx + 1 < len(batas_bawah) else 1.0
+        jumlah = sum(1 for r in nilai_r if minimum <= r < maksimum or (r == maksimum == 1.0))
+        hasil.append({"label": label, "min": minimum, "max": maksimum, "jumlah": jumlah,
+                      "persen": round(jumlah * 100 / len(nilai_r)) if nilai_r else 0})
+    return hasil

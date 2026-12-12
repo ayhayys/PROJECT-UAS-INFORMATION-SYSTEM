@@ -4,6 +4,7 @@
 {% block page_title %}Hasil &amp; Peringkat{% endblock %}
 {% block page_actions %}
   {% if peran.admin %}
+    <a href="{% url 'penilaian:pratinjau_ambang' %}" class="btn btn-secondary">Pratinjau ambang</a>
     <form method="post" action="{% url 'penilaian:hitung' %}">
       {% csrf_token %}
       <button type="submit" class="btn btn-primary">Hitung ulang WP</button>
@@ -47,7 +48,7 @@
           {% for h in hasil %}
             <tr>
               <td class="font-display text-lg font-semibold text-slate-900">{{ h.peringkat }}</td>
-              <td class="font-semibold text-slate-900">{{ h.alternatif.kode }}</td>
+              <td class="font-semibold"><a href="{% url 'penilaian:hasil_detail' h.alternatif.pk %}" class="text-brand-700 hover:underline">{{ h.alternatif.kode }}</a></td>
               <td>{{ h.alternatif.wilayah_rt }}</td>
               <td>{{ h.nilai_s|floatformat:4 }}</td>
               <td>{{ h.nilai_v|floatformat:4 }}</td>

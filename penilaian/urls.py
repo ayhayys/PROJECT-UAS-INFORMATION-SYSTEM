@@ -19,4 +19,6 @@ urlpatterns = [
     path("nilai/<int:pk>/", penilaian.nilai, name="nilai"),
     path("hasil/", hasil.hasil, name="hasil"),
     path("hasil/hitung/", hasil.hitung, name="hitung"),
+    path("hasil/pratinjau-ambang/", hasil.pratinjau_ambang, name="pratinjau_ambang"),
+    path("hasil/<int:pk>/", hasil.detail, name="hasil_detail"),
 ]
