@@ -1,0 +1,68 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Hasil & Peringkat · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Hasil Weighted Product{% endblock %}
+{% block page_title %}Hasil &amp; Peringkat{% endblock %}
+{% block page_actions %}
+  {% if peran.admin %}
+    <a href="{% url 'penilaian:pratinjau_ambang' %}" class="btn btn-secondary">Pratinjau ambang</a>
+    <form method="post" action="{% url 'penilaian:hitung' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary">Hitung ulang WP</button>
+    </form>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {% include "components/stat_card.html" with label="Keluarga berperingkat" value=jumlah_hasil %}
+    {% for lbl in labels %}
+      <div class="card card-body">
+        <p class="text-xs font-medium tracking-widest text-slate-500 uppercase">{{ lbl.nama }}</p>
+        <p class="mt-2 font-display text-3xl font-semibold text-slate-900">{{ lbl.jumlah }}</p>
+        <p class="mt-1 text-xs text-slate-500">R {{ lbl.ambang_min_r }} &ndash; {{ lbl.ambang_max_r }}</p>
+      </div>
+    {% endfor %}
+  </section>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+    <p>
+      {% if dihitung_pada %}Terakhir dihitung {{ dihitung_pada|date:"d M Y H:i" }}.{% else %}Belum pernah dihitung.{% endif %}
+      {% if belum_dihitung > 0 %}<span class="text-amber-700">{{ belum_dihitung }} keluarga belum masuk peringkat (penilaian belum lengkap atau belum dihitung ulang).</span>{% endif %}
+    </p>
+    <form method="get" class="flex items-center gap-2">
+      <label for="filter-label" class="text-sm">Label</label>
+      <select id="filter-label" name="label" class="form-input w-48" onchange="this.form.submit()">
+        <option value="">Semua label</option>
+        {% for lbl in labels %}<option value="{{ lbl.pk }}" {% if label_dipilih == lbl.pk|stringformat:"s" %}selected{% endif %}>{{ lbl.nama }}</option>{% endfor %}
+      </select>
+      <noscript><button type="submit" class="btn btn-secondary">Terapkan</button></noscript>
+    </form>
+  </div>
+
+  {% if hasil %}
+    <div class="card overflow-x-auto">
+      <table class="table">
+        <thead><tr><th>Peringkat</th><th>Kode</th><th>Wilayah</th><th>Vektor S</th><th>Vektor V</th><th>Skor R</th><th>Label</th></tr></thead>
+        <tbody>
+          {% for h in hasil %}
+            <tr>
+              <td class="font-display text-lg font-semibold text-slate-900">{{ h.peringkat }}</td>
+              <td class="font-semibold"><a href="{% url 'penilaian:hasil_detail' h.alternatif.pk %}" class="text-brand-700 hover:underline">{{ h.alternatif.kode }}</a></td>
+              <td>{{ h.alternatif.wilayah_rt }}</td>
+              <td>{{ h.nilai_s|floatformat:4 }}</td>
+              <td>{{ h.nilai_v|floatformat:4 }}</td>
+              <td>{{ h.nilai_r|floatformat:3 }}</td>
+              <td>{% include "components/label_badge.html" with label=h.label %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% elif jumlah_hasil %}
+    {% include "components/empty_state.html" with title="Tidak ada keluarga dengan label ini" %}
+  {% else %}
+    {% include "components/empty_state.html" with title="Belum ada peringkat" text="Nilai semua keluarga, lalu Admin menekan tombol Hitung ulang WP." %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views_alternatif as alternatif
+from . import views_hasil as hasil
 from . import views_impor as impor
 from . import views_penilaian as penilaian
 
@@ -16,4 +17,8 @@ urlpatterns = [
     path("alternatif/impor/pratinjau/", impor.pratinjau, name="impor_pratinjau"),
     path("alternatif/impor/batal/", impor.batal, name="impor_batal"),
     path("nilai/<int:pk>/", penilaian.nilai, name="nilai"),
+    path("hasil/", hasil.hasil, name="hasil"),
+    path("hasil/hitung/", hasil.hitung, name="hitung"),
+    path("hasil/pratinjau-ambang/", hasil.pratinjau_ambang, name="pratinjau_ambang"),
+    path("hasil/<int:pk>/", hasil.detail, name="hasil_detail"),
 ]
