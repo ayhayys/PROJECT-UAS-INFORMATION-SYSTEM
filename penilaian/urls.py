@@ -2,6 +2,7 @@ from django.urls import path
 
 from . import views_alternatif as alternatif
 from . import views_impor as impor
+from . import views_penilaian as penilaian
 
 app_name = "penilaian"
 
@@ -14,4 +15,5 @@ urlpatterns = [
     path("alternatif/impor/petakan/", impor.petakan, name="impor_petakan"),
     path("alternatif/impor/pratinjau/", impor.pratinjau, name="impor_pratinjau"),
     path("alternatif/impor/batal/", impor.batal, name="impor_batal"),
+    path("nilai/<int:pk>/", penilaian.nilai, name="nilai"),
 ]
