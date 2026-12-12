@@ -1,10 +1,24 @@
 /* Sumber Tailwind v4. Build: lihat README bagian "Tailwind CSS". */
 @import "tailwindcss";
 
+/* Font lokal (SIL Open Font License 1.1, lihat static/fonts/OFL-*.txt) supaya tetap tampil tanpa internet */
+@font-face {
+  font-family: "Oswald";
+  src: url("../fonts/oswald-latin-wght.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ------------------------------------------------------------------
    Design token. Ubah warna/font di sini, bukan di template.
-   Font Oswald & Inter dipasang lokal di sesi berikutnya; sampai saat itu
-   dipakai fallback sistem.
 ------------------------------------------------------------------ */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
@@ -81,4 +95,26 @@
   /* Tautan sidebar dashboard */
   .nav-link { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-brand-100 transition-colors hover:bg-white/10 hover:text-white; }
   .nav-link-active { @apply bg-white/15 text-white; }
+}
+
+/* ------------------------------------------------------------------
+   Landing page: kartu kriteria yang "membuka" menjadi dialog detail
+------------------------------------------------------------------ */
+@layer components {
+  .kartu-dialog { @apply m-auto max-h-[88vh] w-[min(92vw,600px)] overflow-y-auto rounded-3xl border-0 bg-brand-950 p-0 text-white shadow-2xl; }
+  .kartu-dialog::backdrop { background: rgb(0 0 0 / 0.7); backdrop-filter: blur(4px); }
+  .kartu-dialog[open] { animation: kartu-buka 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .scroll-mulus { scroll-behavior: smooth; }
+  .scroll-mulus::-webkit-scrollbar { display: none; }
+}
+
+@keyframes kartu-buka {
+  from { opacity: 0; transform: translate(var(--asal-x, 0), var(--asal-y, 0)) scale(0.35); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kartu-dialog[open] { animation: none; }
+  .scroll-mulus { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
