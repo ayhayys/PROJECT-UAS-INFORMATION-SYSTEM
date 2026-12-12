@@ -1,4 +1,5 @@
 from decimal import Decimal
+from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
@@ -6,7 +7,8 @@ from django.test import RequestFactory, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from accounts.menu import menu_untuk
+from accounts import menu
+from accounts.menu import ItemMenu, menu_untuk
 from accounts.peran import ADMIN, PENILAI, PIMPINAN
 from kriteria.models import Kriteria, LabelKelayakan, SkalaKriteria
 from penilaian.models import Alternatif, HasilWP, Penilaian, WilayahRT
@@ -32,8 +34,10 @@ class MenuSidebarTest(TestCase):
             self.assertEqual(self.label_menu(buat_user(username, peran))[0], "Dashboard")
 
     def test_menu_modul_belum_ada_tidak_tampil(self):
-        # Halaman kriteria:daftar dsb. belum dibuat, jadi tidak boleh muncul walau peran cocok
-        self.assertNotIn("Kriteria & Bobot", self.label_menu(buat_user("a", ADMIN)))
+        # Menu yang URL-nya belum dibuat tidak boleh muncul walau peran cocok
+        tiruan = ItemMenu("Modul Belum Ada", "belum_ada:index", (ADMIN,), "belum_ada:")
+        with mock.patch("accounts.menu.MENU", [*menu.MENU, tiruan]):
+            self.assertNotIn("Modul Belum Ada", self.label_menu(buat_user("a", ADMIN)))
 
 
 class DashboardTest(TestCase):

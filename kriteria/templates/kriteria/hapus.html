@@ -1,0 +1,27 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Hapus kriteria · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Pengaturan penilaian &middot; Kriteria{% endblock %}
+{% block page_title %}Hapus kriteria {{ kriteria.kode }}{% endblock %}
+
+{% block content %}
+<div class="card card-body max-w-xl space-y-4">
+  {% if dipakai %}
+    <p class="text-sm text-slate-700">
+      Kriteria <strong>{{ kriteria.nama }}</strong> sudah dipakai di <strong>{{ dipakai }}</strong> penilaian.
+      Menghapusnya akan ikut menghapus semua penilaian tersebut, jadi penghapusan tidak diizinkan.
+    </p>
+    <p class="text-sm text-slate-700">Jika kriteria ini tidak dipakai lagi, <strong>nonaktifkan</strong> saja lewat halaman ubah.</p>
+    <div class="flex gap-2">
+      <a href="{% url 'kriteria:ubah' kriteria.pk %}" class="btn btn-primary">Ubah / nonaktifkan</a>
+      <a href="{% url 'kriteria:daftar' %}" class="btn btn-secondary">Kembali</a>
+    </div>
+  {% else %}
+    <p class="text-sm text-slate-700">Yakin menghapus kriteria <strong>{{ kriteria.kode }} - {{ kriteria.nama }}</strong> beserta skalanya? Tindakan ini tidak bisa dibatalkan.</p>
+    <form method="post" class="flex gap-2">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Ya, hapus</button>
+      <a href="{% url 'kriteria:daftar' %}" class="btn btn-secondary">Batal</a>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}
