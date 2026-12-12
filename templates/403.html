@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Akses ditolak · SPK Bantuan Pangan RT{% endblock %}
+
+{% block body %}
+<main class="flex min-h-screen items-center justify-center px-6">
+  <div class="card max-w-md px-8 py-10 text-center">
+    <p class="font-display text-6xl font-bold text-brand-700">403</p>
+    <h1 class="mt-2 text-xl font-semibold text-slate-900 uppercase">Akses ditolak</h1>
+    <p class="mt-3 text-sm text-slate-500">
+      Peran akun Anda tidak memiliki akses ke halaman ini. Hubungi Admin jika Anda merasa ini keliru.
+    </p>
+    <div class="mt-6 flex justify-center gap-3">
+      <a href="{% url 'home' %}" class="btn btn-secondary">Ke beranda</a>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'accounts:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary">Masuk dengan akun lain</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -12,7 +12,9 @@
   </p>
   <div class="mt-8 flex flex-wrap items-center gap-3">
     <span class="btn btn-accent cursor-default" title="Tersedia di sesi 09">Cek Kelayakan</span>
-    <a href="{% url 'admin:login' %}" class="btn btn-ghost-light">Masuk Pengurus</a>
+    {% if not user.is_authenticated %}
+      <a href="{% url 'accounts:login' %}" class="btn btn-ghost-light">Masuk Pengurus</a>
+    {% endif %}
   </div>
 </section>
 {% endblock %}
