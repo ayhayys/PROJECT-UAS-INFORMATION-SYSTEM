@@ -6,9 +6,9 @@ Jadi modul baru cukup membuat URL dengan nama di bawah ini, menu akan muncul sen
 
 Nama URL yang dipakai sesi berikutnya:
     kriteria:daftar          (sesi 04, Reski)
-    penilaian:alternatif     (sesi 05, Irfan)
-    penilaian:hasil          (sesi 07, Irfan)
-    prediksi:model           (sesi 08, Zaky)
+    penilaian:alternatif     (sesi 05, Zaky)
+    penilaian:hasil          (sesi 07, Zaky)
+    prediksi:model           (sesi 08, Irfan)
     laporan:index            (sesi 11, Reski)
 """
 from dataclasses import dataclass

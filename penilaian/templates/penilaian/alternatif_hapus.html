@@ -1,0 +1,19 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Hapus keluarga · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Data penilaian &middot; Data keluarga{% endblock %}
+{% block page_title %}Hapus keluarga {{ alternatif.kode }}{% endblock %}
+
+{% block content %}
+<div class="card card-body max-w-xl space-y-4">
+  <p class="text-sm text-slate-700">
+    Yakin menghapus keluarga <strong>{{ alternatif.kode }}</strong> ({{ alternatif.wilayah_rt }})?
+    {% if jumlah_penilaian %}Sebanyak <strong>{{ jumlah_penilaian }}</strong> penilaian dan hasil WP-nya ikut terhapus.{% endif %}
+    Tindakan ini tidak bisa dibatalkan.
+  </p>
+  <form method="post" class="flex gap-2">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Ya, hapus</button>
+    <a href="{% url 'penilaian:alternatif' %}" class="btn btn-secondary">Batal</a>
+  </form>
+</div>
+{% endblock %}
