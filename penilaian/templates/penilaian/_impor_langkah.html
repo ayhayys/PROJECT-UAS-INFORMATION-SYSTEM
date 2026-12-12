@@ -1,0 +1,6 @@
+{% comment %}Penanda langkah import. Parameter: aktif (1, 2, atau 3).{% endcomment %}
+<ol class="mb-6 flex flex-wrap gap-2 text-sm" aria-label="Langkah import">
+  <li class="rounded-full px-3 py-1 {% if aktif == 1 %}bg-brand-700 text-white{% else %}bg-slate-100 text-slate-600{% endif %}">1. Unggah file</li>
+  <li class="rounded-full px-3 py-1 {% if aktif == 2 %}bg-brand-700 text-white{% else %}bg-slate-100 text-slate-600{% endif %}">2. Petakan kolom</li>
+  <li class="rounded-full px-3 py-1 {% if aktif == 3 %}bg-brand-700 text-white{% else %}bg-slate-100 text-slate-600{% endif %}">3. Periksa &amp; simpan</li>
+</ol>

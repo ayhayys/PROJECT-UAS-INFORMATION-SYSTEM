@@ -1,0 +1,57 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Import CSV · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Data penilaian &middot; Data keluarga{% endblock %}
+{% block page_title %}Petakan kolom{% endblock %}
+
+{% block content %}
+{% include "penilaian/_impor_langkah.html" with aktif=2 %}
+<p class="mb-4 text-sm text-slate-600">File <strong>{{ data.nama_file }}</strong>: {{ data.baris|length }} baris data. Pilih kolom CSV untuk setiap isian. Tebakan otomatis bisa diubah.</p>
+
+<form method="post" class="space-y-6">
+  {% csrf_token %}
+  <div class="card card-body grid max-w-3xl gap-4 sm:grid-cols-2">
+    <div>
+      <label for="kolom_kode" class="form-label">Kode keluarga</label>
+      <select id="kolom_kode" name="kolom_kode" class="form-input">
+        <option value="">Pilih kolom</option>
+        {% for h in header %}<option value="{{ h }}" {% if h == tebakan.kode %}selected{% endif %}>{{ h }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="kolom_rt" class="form-label">RT</label>
+      <select id="kolom_rt" name="kolom_rt" class="form-input">
+        <option value="">Pilih kolom</option>
+        {% for h in header %}<option value="{{ h }}" {% if h == tebakan.rt %}selected{% endif %}>{{ h }}</option>{% endfor %}
+      </select>
+    </div>
+    {% for baris in baris_kriteria %}
+      <div>
+        <label for="kolom_{{ baris.kriteria.pk }}" class="form-label">{{ baris.kriteria.kode }} &middot; {{ baris.kriteria.nama }}</label>
+        <select id="kolom_{{ baris.kriteria.pk }}" name="kolom_{{ baris.kriteria.pk }}" class="form-input">
+          <option value="">Pilih kolom</option>
+          {% for h in header %}<option value="{{ h }}" {% if h == baris.pilihan %}selected{% endif %}>{{ h }}</option>{% endfor %}
+        </select>
+      </div>
+    {% endfor %}
+  </div>
+
+  <section>
+    <h2 class="mb-2 text-sm font-semibold tracking-widest text-slate-500 uppercase">Contoh isi file</h2>
+    <div class="card overflow-x-auto">
+      <table class="table">
+        <thead><tr>{% for h in header %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for baris in contoh %}
+            <tr>{% for nilai in baris %}<td>{{ nilai }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">Lanjut ke pratinjau</button>
+    <a href="{% url 'penilaian:impor_unggah' %}" class="btn btn-secondary">Ganti file</a>
+  </div>
+</form>
+{% endblock %}

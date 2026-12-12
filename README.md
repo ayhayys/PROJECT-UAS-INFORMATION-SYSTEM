@@ -14,8 +14,8 @@ jadi kalian tidak perlu mengubah `config/urls.py` maupun `INSTALLED_APPS`.
 |---|---|---|---|
 | `accounts` | `/akun/` | Login, logout, peran (admin, penilai, pimpinan) | Yahya |
 | `kriteria` | `/kriteria/` | CRUD kriteria, tipe benefit/cost, bobot, skala | Reski |
-| `penilaian` | `/penilaian/` | Data alternatif, penilaian, hitung WP (S, V, R), ranking, label | Irfan |
-| `prediksi` | `/prediksi/` | Training & evaluasi model, mode pengguna | Zaky |
+| `penilaian` | `/penilaian/` | Data alternatif, penilaian, hitung WP (S, V, R), ranking, label | Zaky |
+| `prediksi` | `/prediksi/` | Training & evaluasi model, mode pengguna | Irfan |
 | `laporan` | `/laporan/` | Ekspor laporan PDF/Excel | Reski |
 
 Jadwal sesi, panduan kerja tim, dan diagram dibagikan di luar repo (grup kelompok).

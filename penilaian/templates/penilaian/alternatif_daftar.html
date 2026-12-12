@@ -1,0 +1,75 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Data Keluarga · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Data penilaian{% endblock %}
+{% block page_title %}Data Keluarga{% endblock %}
+{% block page_actions %}
+  <a href="{% url 'penilaian:impor_unggah' %}" class="btn btn-secondary">Import CSV</a>
+  <a href="{% url 'penilaian:alternatif_tambah' %}" class="btn btn-primary">Tambah keluarga</a>
+{% endblock %}
+
+{% block content %}
+<form method="get" class="mb-4 flex flex-wrap items-end gap-3" role="search">
+  <div>
+    <label for="cari" class="form-label">Cari kode</label>
+    <input id="cari" name="q" value="{{ q }}" class="form-input w-48" placeholder="mis. D001">
+  </div>
+  <div>
+    <label for="filter-rt" class="form-label">Wilayah</label>
+    <select id="filter-rt" name="rt" class="form-input w-44">
+      <option value="">Semua RT</option>
+      {% for w in daftar_rt %}<option value="{{ w.pk }}" {% if rt == w.pk|stringformat:"s" %}selected{% endif %}>{{ w }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="filter-status" class="form-label">Status penilaian</label>
+    <select id="filter-status" name="status" class="form-input w-44">
+      <option value="">Semua</option>
+      <option value="lengkap" {% if status == "lengkap" %}selected{% endif %}>Sudah lengkap</option>
+      <option value="belum" {% if status == "belum" %}selected{% endif %}>Belum lengkap</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-secondary">Terapkan</button>
+  {% if q or rt or status %}<a href="{% url 'penilaian:alternatif' %}" class="btn btn-secondary">Reset</a>{% endif %}
+</form>
+
+{% if alternatif %}
+  <p class="mb-2 text-sm text-slate-500">Menampilkan {{ alternatif|length }} dari {{ total }} keluarga.</p>
+  <div class="card overflow-x-auto">
+    <table class="table">
+      <thead>
+        <tr><th>Kode</th><th>Wilayah</th><th>Penilaian</th><th>Label WP</th><th>Keputusan narasumber</th><th class="text-right">Aksi</th></tr>
+      </thead>
+      <tbody>
+        {% for a in alternatif %}
+          <tr>
+            <td class="font-semibold text-slate-900">{{ a.kode }}</td>
+            <td>{{ a.wilayah_rt }}</td>
+            <td>
+              {% if jumlah_kriteria and a.jumlah_nilai >= jumlah_kriteria %}
+                <span class="badge badge-layak">Lengkap</span>
+              {% else %}
+                <span class="badge badge-pertimbangan">{{ a.jumlah_nilai }}/{{ jumlah_kriteria }}</span>
+              {% endif %}
+            </td>
+            <td>{% if a.hasil_wp %}{% include "components/label_badge.html" with label=a.hasil_wp.label %}{% else %}{% include "components/label_badge.html" with label=None %}{% endif %}</td>
+            <td>{% if a.label_narasumber %}{{ a.label_narasumber.nama }}{% else %}<span class="text-slate-400">-</span>{% endif %}</td>
+            <td class="text-right whitespace-nowrap">
+              <a href="{% url 'penilaian:alternatif_ubah' a.pk %}" class="text-sm font-medium text-brand-700 hover:underline">Ubah</a>
+              <span class="mx-1 text-slate-300">|</span>
+              <a href="{% url 'penilaian:alternatif_hapus' a.pk %}" class="text-sm font-medium text-red-600 hover:underline">Hapus</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  {% url 'penilaian:alternatif_tambah' as url_tambah %}
+  {% if total %}
+    {% include "components/empty_state.html" with title="Tidak ada yang cocok" text="Ubah kata kunci atau filter." %}
+  {% else %}
+    {% url 'penilaian:impor_unggah' as url_impor %}
+    {% include "components/empty_state.html" with title="Belum ada data keluarga" text="Import data keluarga dari file CSV, atau tambahkan satu per satu lewat tombol Tambah keluarga." action_url=url_impor action_label="Import CSV" %}
+  {% endif %}
+{% endif %}
+{% endblock %}

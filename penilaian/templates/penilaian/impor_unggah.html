@@ -1,0 +1,25 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Import CSV · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Data penilaian &middot; Data keluarga{% endblock %}
+{% block page_title %}Import data keluarga{% endblock %}
+
+{% block content %}
+{% include "penilaian/_impor_langkah.html" with aktif=1 %}
+<form method="post" enctype="multipart/form-data" class="card card-body max-w-xl space-y-5">
+  {% csrf_token %}
+  <div>
+    <label for="berkas" class="form-label">File CSV</label>
+    <input id="berkas" name="berkas" type="file" accept=".csv" class="form-input" required>
+    <p class="form-help">Baris pertama berisi nama kolom. Wajib ada kolom kode keluarga, RT, dan satu kolom untuk tiap kriteria.
+      Pemisah koma atau titik koma. Maksimal 1 MB.</p>
+  </div>
+  <div class="rounded-lg bg-slate-50 px-4 py-3 text-xs text-slate-600">
+    Contoh header: <code>kode,rt,penghasilan_rp,tanggungan,kondisi_rumah,pekerjaan_kk,aset</code><br>
+    Gunakan kode atau inisial, bukan nama lengkap atau NIK. Kode yang sudah ada akan diperbarui.
+  </div>
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">Lanjut</button>
+    <a href="{% url 'penilaian:alternatif' %}" class="btn btn-secondary">Batal</a>
+  </div>
+</form>
+{% endblock %}

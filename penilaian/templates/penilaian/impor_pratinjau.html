@@ -1,0 +1,54 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Import CSV · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Data penilaian &middot; Data keluarga{% endblock %}
+{% block page_title %}Periksa hasil konversi{% endblock %}
+
+{% block content %}
+{% include "penilaian/_impor_langkah.html" with aktif=3 %}
+<section class="mb-6 grid gap-4 sm:grid-cols-3">
+  {% include "components/stat_card.html" with label="Siap disimpan" value=jumlah_valid hint="Baris tanpa error" %}
+  {% include "components/stat_card.html" with label="Memperbarui data lama" value=jumlah_diperbarui hint="Kode sudah ada" %}
+  {% include "components/stat_card.html" with label="Baris error" value=jumlah_error hint="Akan dilewati" %}
+</section>
+
+<div class="card overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Baris</th><th>Kode</th><th>RT</th>
+        {% for k in kriteria %}<th title="{{ k.nama }}">{{ k.kode }}</th>{% endfor %}
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rencana %}
+        <tr class="{% if r.error %}bg-red-50{% endif %}">
+          <td class="text-slate-400">{{ r.nomor }}</td>
+          <td class="font-semibold text-slate-900">{{ r.kode|default:"-" }}</td>
+          <td>{{ r.rt|default:"-" }}</td>
+          {% for n in r.nilai %}
+            <td class="whitespace-nowrap">
+              {% if n.skala %}<span class="font-semibold text-slate-900">{{ n.skala.nilai }}</span> <span class="text-xs text-slate-400">{{ n.mentah }}</span>
+              {% else %}<span class="text-xs text-red-600">{{ n.mentah|default:"kosong" }}</span>{% endif %}
+            </td>
+          {% endfor %}
+          <td class="text-xs">
+            {% if r.error %}<span class="text-red-700">{{ r.error|join:"; " }}</span>
+            {% elif r.status == "diperbarui" %}<span class="badge badge-pertimbangan">Diperbarui</span>
+            {% else %}<span class="badge badge-layak">Baru</span>{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="mt-2 text-xs text-slate-500">Angka tebal = nilai skala hasil konversi, teks kecil = isi asli file.</p>
+
+<div class="mt-4 flex flex-wrap gap-2">
+  {% if jumlah_valid %}
+    <form method="post">{% csrf_token %}<button type="submit" class="btn btn-primary">Simpan {{ jumlah_valid }} keluarga</button></form>
+  {% endif %}
+  <a href="{% url 'penilaian:impor_petakan' %}" class="btn btn-secondary">Ubah pemetaan kolom</a>
+  <form method="post" action="{% url 'penilaian:impor_batal' %}">{% csrf_token %}<button type="submit" class="btn btn-secondary">Batalkan import</button></form>
+</div>
+{% endblock %}
