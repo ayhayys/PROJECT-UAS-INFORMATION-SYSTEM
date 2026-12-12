@@ -1,8 +1,13 @@
 from django.urls import path
 
+from . import views
+
 app_name = "prediksi"
 
 urlpatterns = [
-    # Tambahkan path modul prediksi di sini, contoh:
-    # path("", views.index, name="index"),
+    path("model/", views.daftar, name="model"),
+    path("model/latih/", views.latih, name="latih"),
+    path("model/<int:pk>/", views.detail, name="model_detail"),
+    path("model/<int:pk>/aktifkan/", views.aktifkan, name="aktifkan"),
+    path("model/<int:pk>/hapus/", views.hapus, name="hapus"),
 ]

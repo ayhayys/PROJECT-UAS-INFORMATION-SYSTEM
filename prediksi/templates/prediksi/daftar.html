@@ -1,0 +1,62 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Model Prediksi · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Prediksi kelayakan{% endblock %}
+{% block page_title %}Model Prediksi{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <form method="post" action="{% url 'prediksi:latih' %}" class="card card-body flex flex-wrap items-end gap-4">
+    {% csrf_token %}
+    <div>
+      <label for="random_state" class="form-label">random_state</label>
+      <input id="random_state" name="random_state" type="number" class="form-input w-36" value="{{ random_state }}" required>
+      <p class="form-help">Kelompok: nilai yang disepakati. Individu: 3 digit terakhir NIM.</p>
+    </div>
+    <div>
+      <label for="kombinasi" class="form-label">Kombinasi</label>
+      <select id="kombinasi" name="kombinasi" class="form-input w-80">
+        {% for kunci, nama in kombinasi.items %}<option value="{{ kunci }}">{{ nama }}</option>{% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Latih model</button>
+    <p class="w-full text-xs text-slate-500">Data latih diambil dari hasil WP terbaru (fitur: nilai skala tiap kriteria aktif, target: label WP).
+      Pastikan sudah menekan <strong>Hitung ulang WP</strong> setelah data atau bobot berubah.</p>
+  </form>
+
+  {% if models %}
+    <div class="card overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr><th>Model</th><th>random_state</th><th>Akurasi</th><th>Macro F1</th><th>Dilatih</th><th>Status</th><th class="text-right">Aksi</th></tr>
+        </thead>
+        <tbody>
+          {% for m in models %}
+            <tr>
+              <td><a href="{% url 'prediksi:model_detail' m.pk %}" class="font-semibold text-brand-700 hover:underline">{{ m.get_algoritma_display }}</a>
+                <span class="text-slate-500">&middot; {% if m.rasio_uji|stringformat:"s" == "0.30" %}70:30{% else %}80:20{% endif %}</span></td>
+              <td>{{ m.random_state }}</td>
+              <td class="font-semibold {% if m.akurasi == terbaik %}text-green-700{% else %}text-slate-900{% endif %}">
+                {{ m.akurasi|floatformat:4 }}{% if m.akurasi == terbaik %} <span class="badge badge-layak">terbaik</span>{% endif %}
+              </td>
+              <td>{{ m.macro_f1|floatformat:4 }}</td>
+              <td class="text-slate-500">{{ m.dilatih_pada|date:"d M Y H:i" }}</td>
+              <td>{% if m.aktif %}<span class="badge badge-benefit">Aktif</span>{% else %}<span class="text-slate-400">-</span>{% endif %}</td>
+              <td class="text-right whitespace-nowrap">
+                {% if not m.aktif %}
+                  <form method="post" action="{% url 'prediksi:aktifkan' m.pk %}" class="inline">{% csrf_token %}<button type="submit" class="cursor-pointer text-sm font-medium text-brand-700 hover:underline">Jadikan aktif</button></form>
+                  <span class="mx-1 text-slate-300">|</span>
+                {% endif %}
+                <form method="post" action="{% url 'prediksi:hapus' m.pk %}" class="inline">{% csrf_token %}<button type="submit" class="cursor-pointer text-sm font-medium text-red-600 hover:underline">Hapus</button></form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-slate-500">Model <strong>Aktif</strong> dipakai untuk mode pengguna (cek kelayakan). Label berasal dari rumus WP,
+      sehingga akurasi cenderung tinggi; validasi yang bermakna adalah perbandingan dengan keputusan manual narasumber.</p>
+  {% else %}
+    {% include "components/empty_state.html" with title="Belum ada model" text="Latih model memakai form di atas setelah semua keluarga dinilai dan WP dihitung." %}
+  {% endif %}
+</div>
+{% endblock %}
