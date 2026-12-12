@@ -1,0 +1,44 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Nilai {{ alternatif.kode }} · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Penilaian &middot; {{ alternatif.wilayah_rt }}{% endblock %}
+{% block page_title %}Nilai keluarga {{ alternatif.kode }}{% endblock %}
+{% block page_actions %}
+  <a href="{% url 'penilaian:alternatif' %}" class="btn btn-secondary">Kembali ke daftar</a>
+{% endblock %}
+
+{% block content %}
+<p class="mb-4 text-sm text-slate-600">{{ jumlah_terisi }} dari {{ kriteria|length }} kriteria sudah dinilai. Pilih satu kondisi yang paling sesuai untuk setiap kriteria.</p>
+
+{% if kriteria %}
+<form method="post" class="space-y-4">
+  {% csrf_token %}
+  {% for k in kriteria %}
+    <fieldset class="card card-body">
+      <legend class="sr-only">{{ k.kode }} {{ k.nama }}</legend>
+      <div class="mb-3 flex flex-wrap items-center gap-2">
+        <span class="font-display text-lg font-semibold text-slate-900">{{ k.kode }}</span>
+        <span class="font-medium text-slate-800">{{ k.nama }}</span>
+      </div>
+      {% if k.skala.all %}
+        <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {% for s in k.skala.all %}
+            <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-sm transition-colors hover:border-brand-400 has-checked:border-brand-600 has-checked:bg-brand-50">
+              <input type="radio" name="kriteria_{{ k.pk }}" value="{{ s.pk }}" class="mt-0.5 accent-brand-700" {% if s.pk in skala_terpilih %}checked{% endif %}>
+              <span><span class="font-semibold text-slate-900">{{ s.nilai }}</span> &middot; {{ s.keterangan }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-sm text-amber-700">Kriteria ini belum punya skala. Admin perlu mengisi skalanya di menu Kriteria &amp; Bobot.</p>
+      {% endif %}
+    </fieldset>
+  {% endfor %}
+  <div class="flex flex-wrap gap-2">
+    <button type="submit" class="btn btn-primary">Simpan</button>
+    <button type="submit" name="lanjut" value="1" class="btn btn-secondary">Simpan &amp; lanjut ke keluarga berikutnya</button>
+  </div>
+</form>
+{% else %}
+  {% include "components/empty_state.html" with title="Belum ada kriteria aktif" text="Admin perlu mengatur kriteria terlebih dahulu." %}
+{% endif %}
+{% endblock %}
