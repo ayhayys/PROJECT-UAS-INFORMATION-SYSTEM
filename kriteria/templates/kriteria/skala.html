@@ -1,0 +1,55 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Skala {{ kriteria.kode }} · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Pengaturan penilaian &middot; Kriteria{% endblock %}
+{% block page_title %}Skala {{ kriteria.kode }} - {{ kriteria.nama }}{% endblock %}
+{% block page_actions %}
+  <a href="{% url 'kriteria:daftar' %}" class="btn btn-secondary">Kembali ke kriteria</a>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-4">
+  <div class="card card-body text-sm text-slate-600">
+    {% if kriteria.is_cost %}
+      <p><span class="badge badge-cost">Cost</span> Nilai <strong>besar</strong> berarti keluarga <strong>makin mampu</strong> (makin kurang layak).</p>
+    {% else %}
+      <p><span class="badge badge-benefit">Benefit</span> Nilai <strong>besar</strong> berarti keluarga <strong>makin rentan</strong> (makin layak).</p>
+    {% endif %}
+    <p class="mt-2">Batas bawah <strong>inklusif</strong>, batas atas <strong>eksklusif</strong> (contoh: Rp1.000.000 masuk rentang 1.000.000 sampai kurang dari 2.000.000).
+      Kosongkan batas untuk kriteria kategori seperti kondisi rumah. Maksimal 5 nilai.</p>
+  </div>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}
+      <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+        {% for error in formset.non_form_errors %}<p>{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    <div class="card overflow-x-auto">
+      <table class="table">
+        <thead><tr><th class="w-24">Nilai</th><th>Keterangan</th><th>Batas bawah</th><th>Batas atas</th><th class="w-20 text-center">Hapus</th></tr></thead>
+        <tbody>
+          {% for form in formset %}
+            <tr>
+              <td>{% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}{{ form.nilai }}{% for e in form.nilai.errors %}<p class="form-error">{{ e }}</p>{% endfor %}</td>
+              <td>{{ form.keterangan }}{% for e in form.keterangan.errors %}<p class="form-error">{{ e }}</p>{% endfor %}</td>
+              <td>{{ form.batas_bawah }}{% for e in form.batas_bawah.errors %}<p class="form-error">{{ e }}</p>{% endfor %}</td>
+              <td>{{ form.batas_atas }}{% for e in form.batas_atas.errors %}<p class="form-error">{{ e }}</p>{% endfor %}</td>
+              <td class="text-center">{% if form.instance.pk %}{{ form.DELETE }}{% endif %}</td>
+            </tr>
+            {% if form.non_field_errors %}
+              <tr><td colspan="5">{% for e in form.non_field_errors %}<p class="form-error">{{ e }}</p>{% endfor %}</td></tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-xs text-slate-500">Baris kosong terakhir dipakai untuk menambah nilai baru. Simpan untuk menambah baris berikutnya.</p>
+    <div class="mt-4 flex gap-2">
+      <button type="submit" class="btn btn-primary">Simpan skala</button>
+      <a href="{% url 'kriteria:daftar' %}" class="btn btn-secondary">Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

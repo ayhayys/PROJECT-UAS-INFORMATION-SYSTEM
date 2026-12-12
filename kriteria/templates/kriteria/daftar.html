@@ -3,11 +3,18 @@
 {% block page_kicker %}Pengaturan penilaian{% endblock %}
 {% block page_title %}Kriteria &amp; Bobot{% endblock %}
 {% block page_actions %}
+  <a href="{% url 'kriteria:label' %}" class="btn btn-secondary">Ambang label</a>
   <a href="{% url 'kriteria:tambah' %}" class="btn btn-primary">Tambah kriteria</a>
 {% endblock %}
 
 {% block content %}
 <div class="space-y-6">
+  {% if tanpa_skala %}
+    <div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+      Kriteria aktif berikut belum punya skala sehingga belum bisa dipakai menilai:
+      {% for k in tanpa_skala %}<a href="{% url 'kriteria:skala' k.pk %}" class="font-semibold underline">{{ k.kode }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}.
+    </div>
+  {% endif %}
   <section class="grid gap-4 sm:grid-cols-3">
     {% include "components/stat_card.html" with label="Kriteria aktif" value=jumlah_aktif hint="Dipakai di perhitungan WP" %}
     {% include "components/stat_card.html" with label="Total bobot aktif" value=total_bobot|floatformat:"-2" hint="Tidak harus 100, dinormalisasi otomatis" %}
@@ -22,19 +29,19 @@
     <div class="card overflow-x-auto">
       <table class="table">
         <thead>
-          <tr><th>Urutan</th><th>Kode</th><th>Nama</th><th>Tipe</th><th>Bobot</th><th class="w-64">Bobot ternormalisasi</th><th>Status</th><th class="text-right">Aksi</th></tr>
+          <tr><th>Urutan</th><th>Kode</th><th>Nama</th><th>Tipe</th><th>Bobot</th><th class="w-64">Bobot ternormalisasi</th><th>Skala</th><th>Status</th><th class="text-right">Aksi</th></tr>
         </thead>
         <tbody>
           {% for k in kriteria %}
             <tr class="{% if not k.aktif %}text-slate-400{% endif %}">
               <td>{{ k.urutan }}</td>
               <td class="font-semibold text-slate-900">{{ k.kode }}</td>
-              <td>{{ k.nama }}</td>
+              <td><div class="min-w-48">{{ k.nama }}</div></td>
               <td>{% if k.is_cost %}<span class="badge badge-cost">Cost</span>{% else %}<span class="badge badge-benefit">Benefit</span>{% endif %}</td>
               <td>{{ k.bobot|floatformat:"-2" }}</td>
               <td>
                 {% if k.persen is not None %}
-                  <div class="flex items-center gap-3">
+                  <div class="flex min-w-44 items-center gap-3">
                     <div class="h-2 flex-1 rounded-full bg-slate-100">
                       <div class="h-2 rounded-full bg-brand-600" style="width: {{ k.persen|stringformat:'s' }}%"></div>
                     </div>
@@ -44,8 +51,13 @@
                   <span class="text-xs">Tidak dihitung</span>
                 {% endif %}
               </td>
+              <td>
+                {% if k.jumlah_skala %}{{ k.jumlah_skala }} nilai{% else %}<span class="badge badge-pertimbangan">Belum ada</span>{% endif %}
+              </td>
               <td>{% if k.aktif %}<span class="badge badge-layak">Aktif</span>{% else %}<span class="badge badge-netral">Nonaktif</span>{% endif %}</td>
               <td class="text-right whitespace-nowrap">
+                <a href="{% url 'kriteria:skala' k.pk %}" class="text-sm font-medium text-brand-700 hover:underline">Skala</a>
+                <span class="mx-1 text-slate-300">|</span>
                 <a href="{% url 'kriteria:ubah' k.pk %}" class="text-sm font-medium text-brand-700 hover:underline">Ubah</a>
                 <span class="mx-1 text-slate-300">|</span>
                 <a href="{% url 'kriteria:hapus' k.pk %}" class="text-sm font-medium text-red-600 hover:underline">Hapus</a>
