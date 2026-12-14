@@ -6,6 +6,8 @@ Kartu dibangun dari kriteria aktif di database (bertambah/berkurang otomatis). B
 Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
 {% endcomment %}
 
+{% block head %}{% include "components/animasi.html" %}{% endblock %}
+
 {% block hero_background %}
   {% if ada_foto_hero %}
     <img src="{% static 'img/hero.jpg' %}" alt="" class="h-full w-full object-cover">
@@ -23,7 +25,7 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
 {% block content %}
 <section class="grid min-h-[calc(100vh-6rem)] items-center gap-10 py-6 lg:grid-cols-12">
   {# Kiri: judul besar #}
-  <div class="lg:col-span-5">
+  <div class="lg:col-span-5" data-animasi-grup="naik">
     <span class="mb-4 block h-0.5 w-8 bg-white"></span>
     <p class="text-sm tracking-wide text-white/80">Kelompok 4 &middot; UAS Sistem Informasi</p>
     <h1 class="mt-3 text-5xl leading-[0.95] font-bold uppercase sm:text-7xl">Bantuan Pangan<br>Tepat Sasaran</h1>
@@ -44,16 +46,16 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
   {# Kanan: carousel kartu kriteria #}
   <div class="min-w-0 lg:col-span-7">
     {% if kriteria %}
-      <p class="mb-3 text-xs font-semibold tracking-[0.2em] text-white/70 uppercase">Kriteria penilaian</p>
+      <p class="mb-3 text-xs font-semibold tracking-[0.2em] text-white/70 uppercase" data-animasi="naik" data-tunda="0.3">Kriteria penilaian</p>
       <ul class="scroll-mulus -mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-4 [scrollbar-width:none]"
-          data-carousel tabindex="0" aria-label="Kartu kriteria penilaian, geser atau gunakan tombol panah">
+          data-carousel data-animasi-grup="kanan" data-tunda="0.35" tabindex="0" aria-label="Kartu kriteria penilaian, geser atau gunakan tombol panah">
         {% for k in kriteria %}
           <li class="w-52 shrink-0 snap-start sm:w-56" data-kartu>
-            <button type="button" data-buka="detail-{{ k.pk }}"
+            <button type="button" data-buka="detail-{{ k.pk }}" data-parallaks
                     class="group relative isolate flex h-80 w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b p-5 text-left shadow-xl ring-1 ring-white/15 transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 {% cycle 'from-brand-500 to-brand-950' 'from-accent-500 to-brand-900' 'from-brand-400 to-brand-900' 'from-slate-500 to-brand-950' 'from-accent-400 to-brand-800' %}">
               {% if k.gambar %}
                 {# Foto latar + lapisan gelap supaya teks tetap terbaca #}
-                <img src="{{ k.gambar.url }}" alt="" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="{{ k.gambar.url }}" alt="" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover">
                 <span class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-950 via-brand-950/55 to-brand-950/10" aria-hidden="true"></span>
               {% else %}
                 <span class="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-125" aria-hidden="true"></span>
@@ -69,7 +71,7 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
         {% endfor %}
       </ul>
 
-      <div class="mt-4 flex items-center gap-4">
+      <div class="mt-4 flex items-center gap-4" data-animasi="naik" data-tunda="0.8">
         <button type="button" data-prev class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/40 text-xl transition-colors hover:bg-white/10 disabled:cursor-default disabled:opacity-30" aria-label="Kartu sebelumnya">&lsaquo;</button>
         <button type="button" data-next class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/40 text-xl transition-colors hover:bg-white/10 disabled:cursor-default disabled:opacity-30" aria-label="Kartu berikutnya">&rsaquo;</button>
         <div class="h-px flex-1 bg-white/20"><div class="h-px bg-white transition-all duration-300" data-progres style="width: {% widthratio 1 kriteria|length 100 %}%"></div></div>
@@ -112,8 +114,8 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
 
 {# Cara kerja #}
 <section class="border-t border-white/10 py-14" aria-labelledby="judul-cara-kerja">
-  <h2 id="judul-cara-kerja" class="text-3xl font-bold uppercase">Cara kerja</h2>
-  <ol class="mt-8 grid gap-6 md:grid-cols-3">
+  <h2 id="judul-cara-kerja" class="text-3xl font-bold uppercase" data-animasi="naik" data-gulir>Cara kerja</h2>
+  <ol class="mt-8 grid gap-6 md:grid-cols-3" data-animasi-grup="naik" data-gulir>
     <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
       <span class="font-display text-4xl font-bold text-accent-400">01</span>
       <h3 class="mt-3 text-xl font-semibold uppercase">Penilaian</h3>

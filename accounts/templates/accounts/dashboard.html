@@ -1,5 +1,6 @@
 {% extends "layouts/dashboard.html" %}
 {% block title %}Dashboard · SPK Bantuan Pangan RT{% endblock %}
+{% block head %}{% include "components/animasi.html" %}{% endblock %}
 {% block page_kicker %}{{ nama_peran }}{% endblock %}
 {% block page_title %}Halo, {{ user.get_full_name|default:user.username }}{% endblock %}
 
@@ -61,7 +62,7 @@
               <span class="font-semibold text-slate-900">{{ progres.persen }}%</span>
             </div>
             <div class="mt-2 h-2.5 w-full rounded-full bg-slate-100" role="progressbar" aria-valuenow="{{ progres.persen }}" aria-valuemin="0" aria-valuemax="100">
-              <div class="h-2.5 rounded-full bg-brand-600" style="width: {{ progres.persen }}%"></div>
+              <div class="h-2.5 rounded-full bg-brand-600" data-batang style="width: {{ progres.persen }}%"></div>
             </div>
           </div>
           {% if progres.belum_dinilai %}
@@ -97,7 +98,7 @@
                   <span class="text-slate-600"><span class="font-semibold text-slate-900">{{ baris.jumlah }}</span> keluarga ({{ baris.persen }}%)</span>
                 </div>
                 <div class="mt-2 h-2.5 w-full rounded-full bg-slate-100">
-                  <div class="h-2.5 rounded-full {% if baris.label.badge_class == 'badge-layak' %}bg-layak{% elif baris.label.badge_class == 'badge-tidak-layak' %}bg-tidak-layak{% else %}bg-pertimbangan{% endif %}" style="width: {{ baris.persen }}%"></div>
+                  <div class="h-2.5 rounded-full {% if baris.label.badge_class == 'badge-layak' %}bg-layak{% elif baris.label.badge_class == 'badge-tidak-layak' %}bg-tidak-layak{% else %}bg-pertimbangan{% endif %}" data-batang style="width: {{ baris.persen }}%"></div>
                 </div>
               </li>
             {% endfor %}
@@ -116,7 +117,7 @@
       <div class="card overflow-x-auto">
         <table class="table">
           <thead><tr><th>Wilayah</th>{% for lbl in per_rt.labels %}<th>{{ lbl.nama }}</th>{% endfor %}<th>Total</th></tr></thead>
-          <tbody>
+          <tbody data-animasi-baris>
             {% for baris in per_rt.baris %}
               <tr>
                 <td class="font-semibold text-slate-900">{{ baris.wilayah }}</td>
@@ -138,7 +139,7 @@
         <div class="card overflow-x-auto">
           <table class="table">
             <thead><tr><th>Peringkat</th><th>Keluarga</th><th>Nilai V</th><th>Skor R</th><th>Label</th></tr></thead>
-            <tbody>
+            <tbody data-animasi-baris>
               {% for hasil in teratas %}
                 <tr>
                   <td class="font-semibold text-slate-900">{{ hasil.peringkat }}</td>

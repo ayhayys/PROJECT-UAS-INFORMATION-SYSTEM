@@ -258,6 +258,9 @@
   }
 }
 @layer utilities {
+  .visible {
+    visibility: visible;
+  }
   .sr-only {
     position: absolute;
     width: 1px;
@@ -271,6 +274,9 @@
   }
   .absolute {
     position: absolute;
+  }
+  .fixed {
+    position: fixed;
   }
   .relative {
     position: relative;
@@ -552,6 +558,9 @@
     --tw-border-spacing-x: var(--spacing);
     --tw-border-spacing-y: var(--spacing);
     border-spacing: var(--tw-border-spacing-x) var(--tw-border-spacing-y);
+  }
+  .transform {
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
   }
   .cursor-pointer {
     cursor: pointer;
@@ -1168,6 +1177,9 @@
   .text-\[11px\] {
     font-size: 11px;
   }
+  .text-\[clamp\(2rem\,9\.5vw\,3rem\)\] {
+    font-size: clamp(2rem, 9.5vw, 3rem);
+  }
   .leading-\[0\.95\] {
     --tw-leading: 0.95;
     line-height: 0.95;
@@ -1423,12 +1435,6 @@
     display: inline;
   }
   @media (hover: hover) {
-    :is(:where(.group):hover .group-hover\:scale-105) {
-      --tw-scale-x: 105%;
-      --tw-scale-y: 105%;
-      --tw-scale-z: 105%;
-      scale: var(--tw-scale-x) var(--tw-scale-y);
-    }
     :is(:where(.group):hover .group-hover\:scale-125) {
       --tw-scale-x: 125%;
       --tw-scale-y: 125%;
@@ -1897,6 +1903,9 @@
     transition-duration: 0.01ms !important;
   }
 }
+.animasi [data-animasi], .animasi [data-animasi-grup] > *, .animasi [data-huruf], .animasi [data-animasi-baris] > tr:nth-child(-n + 10) {
+  visibility: hidden;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
@@ -1906,6 +1915,26 @@
   syntax: "<length>";
   inherits: false;
   initial-value: 0;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
 }
 @property --tw-scroll-snap-strictness {
   syntax: "*";
@@ -2174,6 +2203,11 @@
     *, ::before, ::after, ::backdrop {
       --tw-border-spacing-x: 0;
       --tw-border-spacing-y: 0;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
       --tw-scroll-snap-strictness: proximity;
       --tw-space-y-reverse: 0;
       --tw-divide-y-reverse: 0;

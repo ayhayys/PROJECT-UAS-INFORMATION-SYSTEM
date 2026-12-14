@@ -1,5 +1,6 @@
 {% extends "layouts/dashboard.html" %}
 {% block title %}Laporan · SPK Bantuan Pangan RT{% endblock %}
+{% block head %}{% include "components/animasi.html" %}{% endblock %}
 {% block page_kicker %}Ekspor hasil{% endblock %}
 {% block page_title %}Laporan{% endblock %}
 {% block page_actions %}
@@ -27,7 +28,7 @@
     {% for s in laporan.sebaran %}
       <div class="card card-body">
         <p class="text-xs font-medium tracking-widest text-slate-500 uppercase">{{ s.label.nama }}</p>
-        <p class="mt-2 font-display text-3xl font-semibold text-slate-900">{{ s.jumlah }}</p>
+        <p class="mt-2 font-display text-3xl font-semibold text-slate-900" data-hitung>{{ s.jumlah }}</p>
         <p class="mt-1 text-xs text-slate-500">{{ s.persen }}% &middot; R {{ s.ambang_min|floatformat:2 }} &ndash; {{ s.ambang_max|floatformat:2 }}</p>
       </div>
     {% endfor %}
@@ -43,7 +44,7 @@
       <div class="card-body pb-0"><h2 class="font-display text-lg font-semibold text-slate-900 uppercase">Bobot kriteria</h2></div>
       <table class="table">
         <thead><tr><th>Kode</th><th>Kriteria</th><th>Tipe</th><th>Bobot</th></tr></thead>
-        <tbody>
+        <tbody data-animasi-baris>
           {% for k in laporan.kriteria %}
             <tr><td class="font-semibold">{{ k.kode }}</td><td>{{ k.nama }}</td><td>{{ k.tipe }}</td><td>{{ k.bobot_normal|floatformat:3 }}</td></tr>
           {% endfor %}
@@ -60,7 +61,7 @@
         <thead>
           <tr><th>#</th><th>Keluarga</th><th>Wilayah</th>{% for k in laporan.kriteria %}<th>{{ k.kode }}</th>{% endfor %}<th>Skor R</th><th>Label</th></tr>
         </thead>
-        <tbody>
+        <tbody data-animasi-baris>
           {% for b in laporan.baris %}
             <tr>
               <td class="font-semibold">{{ b.peringkat }}</td>

@@ -1,5 +1,6 @@
 {% extends "layouts/dashboard.html" %}
 {% block title %}Hasil & Peringkat · SPK Bantuan Pangan RT{% endblock %}
+{% block head %}{% include "components/animasi.html" %}{% endblock %}
 {% block page_kicker %}Hasil Weighted Product{% endblock %}
 {% block page_title %}Hasil &amp; Peringkat{% endblock %}
 {% block page_actions %}
@@ -19,7 +20,7 @@
     {% for lbl in labels %}
       <div class="card card-body">
         <p class="text-xs font-medium tracking-widest text-slate-500 uppercase">{{ lbl.nama }}</p>
-        <p class="mt-2 font-display text-3xl font-semibold text-slate-900">{{ lbl.jumlah }}</p>
+        <p class="mt-2 font-display text-3xl font-semibold text-slate-900" data-hitung>{{ lbl.jumlah }}</p>
         <p class="mt-1 text-xs text-slate-500">R {{ lbl.ambang_min_r }} &ndash; {{ lbl.ambang_max_r }}</p>
       </div>
     {% endfor %}
@@ -62,7 +63,7 @@
           <th><abbr title="Vektor S dibagi jumlah seluruh S; dasar peringkat" class="no-underline">Vektor V</abbr></th>
           <th><abbr title="Posisi S antara kondisi paling mampu (0) dan paling rentan (1); dasar label" class="no-underline">Skor R</abbr></th>
           <th>Label</th></tr></thead>
-        <tbody>
+        <tbody data-animasi-baris>
           {% for h in hasil %}
             <tr>
               <td class="font-display text-lg font-semibold text-slate-900">{{ h.peringkat }}</td>

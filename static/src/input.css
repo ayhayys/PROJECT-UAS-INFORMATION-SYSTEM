@@ -118,3 +118,14 @@
   .scroll-mulus { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* ------------------------------------------------------------------
+   Animasi GSAP (static/js/animasi.js). Kelas .animasi dipasang di <html> oleh
+   components/animasi.html hanya jika pengguna tidak memilih "kurangi animasi".
+   Elemen disembunyikan sebentar supaya tidak berkedip sebelum animasi mulai;
+   kelas ini dicabut otomatis jika GSAP gagal dimuat.
+------------------------------------------------------------------ */
+.animasi [data-animasi],
+.animasi [data-animasi-grup] > *,
+.animasi [data-huruf],
+.animasi [data-animasi-baris] > tr:nth-child(-n + 10) { visibility: hidden; }
