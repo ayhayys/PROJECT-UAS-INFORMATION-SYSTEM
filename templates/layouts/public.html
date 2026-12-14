@@ -21,8 +21,10 @@ Blok yang bisa diisi: hero_background, content.
       <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent-400"></span>
       SPK Bantuan Pangan RT
     </a>
-    <nav class="flex items-center gap-4 text-xs sm:gap-6 font-medium tracking-widest uppercase" aria-label="Navigasi utama">
-      <a href="{% url 'home' %}" class="border-b-2 border-accent-400 pb-1">Beranda</a>
+    {% with nama_url=request.resolver_match.view_name %}
+    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium tracking-widest uppercase sm:gap-x-6" aria-label="Navigasi utama">
+      <a href="{% url 'home' %}" class="pb-1 {% if nama_url == 'home' %}border-b-2 border-accent-400{% else %}text-white/80 hover:text-white{% endif %}"{% if nama_url == 'home' %} aria-current="page"{% endif %}>Beranda</a>
+      <a href="{% url 'prediksi:cek' %}" class="pb-1 {% if nama_url == 'prediksi:cek' %}border-b-2 border-accent-400{% else %}text-white/80 hover:text-white{% endif %}"{% if nama_url == 'prediksi:cek' %} aria-current="page"{% endif %}>Cek Kelayakan</a>
       {% if user.is_authenticated %}
         <a href="{% url 'dashboard' %}" class="text-white/80 hover:text-white">Dashboard</a>
         <form method="post" action="{% url 'accounts:logout' %}">
@@ -30,14 +32,22 @@ Blok yang bisa diisi: hero_background, content.
           <button type="submit" class="cursor-pointer text-xs font-medium tracking-widest text-white/80 uppercase hover:text-white">Keluar</button>
         </form>
       {% else %}
-        <a href="{% url 'accounts:login' %}" class="text-white/80 hover:text-white">Masuk</a>
+        <a href="{% url 'accounts:login' %}" class="pb-1 text-white/80 hover:text-white">Masuk</a>
       {% endif %}
     </nav>
+    {% endwith %}
   </header>
 
-  <main class="mx-auto max-w-7xl px-6 pb-16 lg:px-10">
+  <main class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-10">
     {% include "components/messages.html" with tone="dark" %}
     {% block content %}{% endblock %}
   </main>
+
+  <footer class="border-t border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-white/60 sm:px-6 lg:px-10">
+      <p>SPK Kelayakan Penerima Bantuan Pangan Tingkat RT &middot; Kelompok 4, UAS Sistem Informasi</p>
+      <p>Hasil sistem bersifat pendukung keputusan. Keputusan akhir ada pada pengurus RT.</p>
+    </div>
+  </footer>
 </div>
 {% endblock %}

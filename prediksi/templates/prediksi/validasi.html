@@ -3,6 +3,7 @@
 {% block page_kicker %}Prediksi kelayakan{% endblock %}
 {% block page_title %}Validasi terhadap narasumber{% endblock %}
 {% block page_actions %}
+  <a href="{% url 'penilaian:narasumber' %}" class="btn btn-secondary">Isi keputusan narasumber</a>
   <a href="{% url 'prediksi:model' %}" class="btn btn-secondary">Model prediksi</a>
 {% endblock %}
 
@@ -10,8 +11,8 @@
 <div class="space-y-6">
   <p class="max-w-3xl text-sm text-slate-600">
     Keputusan manual narasumber (RT) dibandingkan dengan label hasil WP dan prediksi model. Isi keputusan narasumber
-    di halaman <a href="{% url 'penilaian:alternatif' %}" class="font-medium text-brand-700 underline">Data Keluarga</a>
-    (kolom "Keputusan manual narasumber"). Ketentuan tugas: minimal {{ minimal }} keluarga.
+    sekaligus di halaman <a href="{% url 'penilaian:narasumber' %}" class="font-medium text-brand-700 underline">Keputusan narasumber</a>.
+    Ketentuan tugas: minimal {{ minimal }} keluarga.
   </p>
 
   {% if models %}
@@ -57,7 +58,7 @@
         <tbody>
           {% for b in baris %}
             <tr class="{% if not b.cocok_wp or b.prediksi and not b.cocok_model %}bg-amber-50{% endif %}">
-              <td class="font-semibold"><a href="{% url 'penilaian:hasil_detail' b.alternatif.pk %}" class="text-brand-700 hover:underline">{{ b.alternatif.kode }}</a></td>
+              <td class="font-semibold"><a href="{% url 'penilaian:hasil_detail' b.alternatif.pk %}" class="text-brand-700 hover:underline">{{ b.alternatif.kode }}</a>{% if b.alternatif.nama %}<p class="text-xs text-slate-500">{{ b.alternatif.nama }}</p>{% endif %}</td>
               <td>{% include "components/label_badge.html" with label=b.narasumber %}</td>
               <td>{% include "components/label_badge.html" with label=b.wp %}</td>
               <td>{% if b.cocok_wp %}<span class="font-semibold text-green-700">Ya</span>{% else %}<span class="font-semibold text-red-700">Tidak</span>{% endif %}</td>

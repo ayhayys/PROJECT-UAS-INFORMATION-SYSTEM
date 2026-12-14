@@ -21,7 +21,31 @@
         <p class="text-xs font-semibold tracking-[0.2em] uppercase text-white/70">Perkiraan hasil</p>
         <p class="mt-2 font-display text-5xl font-bold uppercase">{{ hasil.nama }}</p>
         <p class="mt-3 max-w-2xl text-sm text-white/80">Ini hasil prediksi, bukan keputusan resmi. Keputusan akhir penerima bantuan tetap ditetapkan oleh pengurus RT.</p>
-        <a href="{% url 'prediksi:cek' %}" class="btn btn-ghost-light mt-4">Cek ulang dari awal</a>
+
+        <div class="mt-5 grid gap-5 md:grid-cols-2">
+          <div>
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-white/70">Jawaban Anda</p>
+            <dl class="mt-2 space-y-1.5 text-sm">
+              {% for j in jawaban %}
+                <div class="flex flex-wrap gap-x-2"><dt class="text-white/60">{{ j.kriteria }}:</dt><dd class="font-medium">{{ j.keterangan }}</dd></div>
+              {% endfor %}
+            </dl>
+          </div>
+          <div>
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-white/70">Langkah berikutnya</p>
+            <p class="mt-2 text-sm text-white/85">
+              {% if hasil.badge_class == 'badge-layak' %}
+                Kondisi keluarga Anda mirip dengan keluarga yang diprioritaskan menerima bantuan. Sampaikan ke pengurus RT agar keluarga Anda didata dan dinilai secara resmi.
+              {% elif hasil.badge_class == 'badge-tidak-layak' %}
+                Kondisi keluarga Anda mirip dengan keluarga yang belum diprioritaskan. Jika kondisi berubah (penghasilan turun, tanggungan bertambah, dan sebagainya), sampaikan ke pengurus RT untuk dinilai ulang.
+              {% else %}
+                Kondisi keluarga Anda berada di antara kelompok prioritas dan bukan prioritas. Pengurus RT akan menimbang bersama data keluarga lain; sampaikan kondisi Anda agar ikut dinilai.
+              {% endif %}
+            </p>
+            <p class="mt-2 text-xs text-white/60">Jika ada jawaban yang keliru, ubah pilihan di bawah lalu tekan tombol lagi.</p>
+          </div>
+        </div>
+        <a href="{% url 'prediksi:cek' %}" class="btn btn-ghost-light mt-5">Cek ulang dari awal</a>
       </div>
     {% endif %}
     {% if kurang %}
