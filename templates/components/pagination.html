@@ -1,0 +1,14 @@
+{% comment %}Navigasi halaman. Parameter: halaman (objek Page dari Paginator). Filter di URL tetap dibawa.{% endcomment %}
+{% if halaman.has_other_pages %}
+<nav class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600" aria-label="Navigasi halaman">
+  <p>Halaman {{ halaman.number }} dari {{ halaman.paginator.num_pages }} &middot; {{ halaman.start_index }}&ndash;{{ halaman.end_index }} dari {{ halaman.paginator.count }} data</p>
+  <div class="flex items-center gap-2">
+    {% if halaman.has_previous %}
+      <a href="{% querystring page=halaman.previous_page_number %}" class="btn btn-secondary" rel="prev">&larr; Sebelumnya</a>
+    {% endif %}
+    {% if halaman.has_next %}
+      <a href="{% querystring page=halaman.next_page_number %}" class="btn btn-secondary" rel="next">Berikutnya &rarr;</a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}

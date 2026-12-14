@@ -1,5 +1,6 @@
 from django.contrib import messages
-from django.db.models import Count, Max
+from django.core.paginator import Paginator
+from django.db.models import Count, Max, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -13,12 +14,21 @@ from .models import Alternatif, HasilWP
 @peran_diperlukan(ADMIN, PIMPINAN)
 def hasil(request):
     label_dipilih = request.GET.get("label", "")
+    q = request.GET.get("q", "").strip()
     data = HasilWP.objects.select_related("alternatif__wilayah_rt", "label").order_by("peringkat", "alternatif__kode")
     if label_dipilih:
         data = data.filter(label_id=label_dipilih)
+    if q:
+        data = data.filter(Q(alternatif__kode__icontains=q) | Q(alternatif__nama__icontains=q))
     jumlah_hasil = HasilWP.objects.count()
+    halaman = Paginator(data, 25).get_page(request.GET.get("page"))
+    terakhir = HasilWP.objects.select_related("dihitung_oleh").order_by("-dihitung_pada").first()
     return render(request, "penilaian/hasil.html", {
-        "hasil": data,
+        "hasil": halaman,
+        "halaman": halaman,
+        "q": q,
+        "dihitung_oleh": terakhir.dihitung_oleh if terakhir else None,
+        "kedaluwarsa": layanan.hasil_kedaluwarsa(),
         "labels": LabelKelayakan.objects.annotate(jumlah=Count("hasil_wp")).order_by("urutan"),
         "label_dipilih": label_dipilih,
         "jumlah_hasil": jumlah_hasil,
@@ -31,7 +41,7 @@ def hasil(request):
 @peran_diperlukan(ADMIN)
 def hitung(request):
     try:
-        ringkasan = layanan.hitung_dan_simpan()
+        ringkasan = layanan.hitung_dan_simpan(oleh=request.user)
     except layanan.PerhitunganGagal as error:
         messages.error(request, f"WP belum bisa dihitung: {error}")
     else:

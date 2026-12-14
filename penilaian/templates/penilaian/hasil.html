@@ -25,31 +25,50 @@
     {% endfor %}
   </section>
 
-  <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+  {% if kedaluwarsa %}
+    <div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+      Data kriteria, ambang, atau penilaian sudah berubah sejak WP terakhir dihitung. Peringkat di bawah masih hasil lama.
+      {% if peran.admin %}Tekan <strong>Hitung ulang WP</strong>.{% else %}Minta Admin menghitung ulang WP.{% endif %}
+    </div>
+  {% endif %}
+
+  <div class="flex flex-wrap items-end justify-between gap-3 text-sm text-slate-600">
     <p>
-      {% if dihitung_pada %}Terakhir dihitung {{ dihitung_pada|date:"d M Y H:i" }}.{% else %}Belum pernah dihitung.{% endif %}
+      {% if dihitung_pada %}Terakhir dihitung {{ dihitung_pada|date:"d M Y H:i" }}{% if dihitung_oleh %} oleh {{ dihitung_oleh.get_full_name|default:dihitung_oleh.username }}{% endif %}.{% else %}Belum pernah dihitung.{% endif %}
       {% if belum_dihitung > 0 %}<span class="text-amber-700">{{ belum_dihitung }} keluarga belum masuk peringkat (penilaian belum lengkap atau belum dihitung ulang).</span>{% endif %}
     </p>
-    <form method="get" class="flex items-center gap-2">
-      <label for="filter-label" class="text-sm">Label</label>
-      <select id="filter-label" name="label" class="form-input w-48" onchange="this.form.submit()">
-        <option value="">Semua label</option>
-        {% for lbl in labels %}<option value="{{ lbl.pk }}" {% if label_dipilih == lbl.pk|stringformat:"s" %}selected{% endif %}>{{ lbl.nama }}</option>{% endfor %}
-      </select>
-      <noscript><button type="submit" class="btn btn-secondary">Terapkan</button></noscript>
+    <form method="get" class="flex flex-wrap items-end gap-2" role="search">
+      <div>
+        <label for="cari" class="form-label">Cari kode atau nama</label>
+        <input id="cari" name="q" value="{{ q }}" class="form-input w-48" placeholder="mis. W001">
+      </div>
+      <div>
+        <label for="filter-label" class="form-label">Label</label>
+        <select id="filter-label" name="label" class="form-input w-44">
+          <option value="">Semua label</option>
+          {% for lbl in labels %}<option value="{{ lbl.pk }}" {% if label_dipilih == lbl.pk|stringformat:"s" %}selected{% endif %}>{{ lbl.nama }}</option>{% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-secondary">Terapkan</button>
+      {% if q or label_dipilih %}<a href="{% url 'penilaian:hasil' %}" class="btn btn-secondary">Reset</a>{% endif %}
     </form>
   </div>
 
   {% if hasil %}
     <div class="card overflow-x-auto">
       <table class="table">
-        <thead><tr><th>Peringkat</th><th>Kode</th><th>Wilayah</th><th>Vektor S</th><th>Vektor V</th><th>Skor R</th><th>Label</th></tr></thead>
+        <thead><tr><th>Peringkat</th><th>Keluarga</th><th>Wilayah</th>
+          <th><abbr title="Hasil kali nilai tiap kriteria yang dipangkatkan bobotnya" class="no-underline">Vektor S</abbr></th>
+          <th><abbr title="Vektor S dibagi jumlah seluruh S; dasar peringkat" class="no-underline">Vektor V</abbr></th>
+          <th><abbr title="Posisi S antara kondisi paling mampu (0) dan paling rentan (1); dasar label" class="no-underline">Skor R</abbr></th>
+          <th>Label</th></tr></thead>
         <tbody>
           {% for h in hasil %}
             <tr>
               <td class="font-display text-lg font-semibold text-slate-900">{{ h.peringkat }}</td>
-              <td class="font-semibold"><a href="{% url 'penilaian:hasil_detail' h.alternatif.pk %}" class="text-brand-700 hover:underline">{{ h.alternatif.kode }}</a></td>
-              <td>{{ h.alternatif.wilayah_rt }}</td>
+              <td><div class="min-w-36"><a href="{% url 'penilaian:hasil_detail' h.alternatif.pk %}" class="font-semibold text-brand-700 hover:underline">{{ h.alternatif.kode }}</a>
+                {% if h.alternatif.nama %}<p class="text-xs text-slate-500">{{ h.alternatif.nama }}</p>{% endif %}</div></td>
+              <td class="whitespace-nowrap">{{ h.alternatif.wilayah_rt }}</td>
               <td>{{ h.nilai_s|floatformat:4 }}</td>
               <td>{{ h.nilai_v|floatformat:4 }}</td>
               <td>{{ h.nilai_r|floatformat:3 }}</td>
@@ -59,8 +78,12 @@
         </tbody>
       </table>
     </div>
+    {% include "components/pagination.html" with halaman=halaman %}
+    <p class="text-xs text-slate-500"><strong>Cara membaca:</strong> Vektor S = hasil kali nilai tiap kriteria yang dipangkatkan bobotnya (kriteria cost dipangkatkan negatif).
+      Vektor V = S dibagi jumlah seluruh S, dipakai untuk peringkat. Skor R = posisi S antara kondisi paling mampu (0) dan paling rentan (1), dipakai untuk label.
+      Klik kode keluarga untuk melihat perhitungan langkah demi langkah.</p>
   {% elif jumlah_hasil %}
-    {% include "components/empty_state.html" with title="Tidak ada keluarga dengan label ini" %}
+    {% include "components/empty_state.html" with title="Tidak ada keluarga yang cocok" text="Ubah kata kunci atau filter label." %}
   {% else %}
     {% include "components/empty_state.html" with title="Belum ada peringkat" text="Nilai semua keluarga, lalu Admin menekan tombol Hitung ulang WP." %}
   {% endif %}

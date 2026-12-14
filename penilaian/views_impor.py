@@ -51,11 +51,14 @@ def petakan(request):
         peta = {
             "kode": request.POST.get("kolom_kode", ""),
             "rt": request.POST.get("kolom_rt", ""),
+            "nama": request.POST.get("kolom_nama", ""),  # opsional
             "kriteria": {str(k.pk): request.POST.get(f"kolom_{k.pk}", "") for k in kriteria},
         }
         kurang = [k.kode for k in kriteria if peta["kriteria"][str(k.pk)] not in header]
         if peta["kode"] not in header or peta["rt"] not in header:
             messages.error(request, "Pilih kolom untuk kode keluarga dan RT.")
+        elif peta["nama"] and peta["nama"] not in header:
+            messages.error(request, "Kolom nama tidak ada di file.")
         elif kurang:
             messages.error(request, f"Pilih kolom untuk kriteria: {', '.join(kurang)}.")
         else:
@@ -67,6 +70,7 @@ def petakan(request):
         tebakan = data.get("peta") or {
             "kode": impor.tebak_kolom_khusus(header, {"kode", "id", "no", "kode_keluarga"}) or "",
             "rt": impor.tebak_kolom_khusus(header, {"rt", "wilayah", "nomor_rt"}) or "",
+            "nama": impor.tebak_kolom_khusus(header, {"nama", "nama_kk", "nama kepala keluarga", "kepala_keluarga"}) or "",
             "kriteria": {str(k.pk): impor.tebak_kolom(header, k.nama) or "" for k in kriteria},
         }
 
@@ -84,7 +88,8 @@ def _konversi_semua(data, kriteria):
     hasil, kode_terlihat = [], set()
     for nomor, baris in enumerate(data["baris"], start=2):  # baris 1 = header
         kode = baris.get(peta["kode"], "").strip().upper()
-        rencana = {"nomor": nomor, "kode": kode, "rt": impor.nomor_rt(baris.get(peta["rt"], "")),
+        nama = " ".join(baris.get(peta["nama"], "").split()) if peta.get("nama") else None
+        rencana = {"nomor": nomor, "kode": kode, "nama": nama, "rt": impor.nomor_rt(baris.get(peta["rt"], "")),
                    "nilai": [], "error": [], "status": "baru"}
         if not kode:
             rencana["error"].append("kode kosong")
@@ -95,6 +100,8 @@ def _konversi_semua(data, kriteria):
             rencana["status"] = "diperbarui"
         if not rencana["rt"]:
             rencana["error"].append("RT kosong")
+        if nama and len(nama) > 100:
+            rencana["error"].append("nama lebih dari 100 karakter")
         for k in kriteria:
             mentah = baris.get(peta["kriteria"][str(k.pk)], "")
             skala, error = impor.konversi_nilai(mentah, list(k.skala.all()))
@@ -118,7 +125,10 @@ def pratinjau(request):
         with transaction.atomic():
             for r in valid:
                 wilayah, _ = WilayahRT.objects.get_or_create(nomor_rt=r["rt"], nomor_rw="", kelurahan="")
-                alternatif, _ = Alternatif.objects.update_or_create(kode=r["kode"], defaults={"wilayah_rt": wilayah})
+                isian = {"wilayah_rt": wilayah}
+                if r["nama"] is not None:  # kolom nama tidak dipetakan: nama lama dibiarkan
+                    isian["nama"] = r["nama"]
+                alternatif, _ = Alternatif.objects.update_or_create(kode=r["kode"], defaults=isian)
                 for n in r["nilai"]:
                     Penilaian.objects.update_or_create(
                         alternatif=alternatif, kriteria=n["kriteria"],

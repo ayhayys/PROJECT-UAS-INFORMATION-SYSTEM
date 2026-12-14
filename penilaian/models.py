@@ -27,9 +27,13 @@ class WilayahRT(models.Model):
 
 
 class Alternatif(models.Model):
-    """Keluarga yang dinilai. Hanya memakai kode atau inisial, tanpa nama lengkap atau NIK."""
+    """Keluarga yang dinilai. Kode wajib; nama kepala keluarga opsional (hanya dengan izin warga). Tanpa NIK."""
 
     kode = models.CharField(max_length=20, unique=True, help_text="Kode atau inisial, mis. K001.")
+    nama = models.CharField(
+        max_length=100, blank=True,
+        help_text="Opsional. Nama kepala keluarga, hanya jika warga mengizinkan. Jangan isi NIK atau alamat.",
+    )
     wilayah_rt = models.ForeignKey(WilayahRT, on_delete=models.PROTECT, related_name="alternatif")
     label_narasumber = models.ForeignKey(
         LabelKelayakan,
@@ -48,7 +52,7 @@ class Alternatif(models.Model):
         verbose_name_plural = "alternatif"
 
     def __str__(self):
-        return self.kode
+        return f"{self.kode} · {self.nama}" if self.nama else self.kode
 
 
 class Penilaian(models.Model):
@@ -90,6 +94,9 @@ class HasilWP(models.Model):
     peringkat = models.PositiveIntegerField()
     label = models.ForeignKey(LabelKelayakan, on_delete=models.PROTECT, related_name="hasil_wp")
     dihitung_pada = models.DateTimeField()
+    dihitung_oleh = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
 
     class Meta:
         db_table = "hasil_wp"

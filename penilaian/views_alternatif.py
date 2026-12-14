@@ -1,9 +1,10 @@
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 
 from accounts.peran import ADMIN, PENILAI, peran_diperlukan
-from kriteria.models import Kriteria
+from kriteria.models import Kriteria, LabelKelayakan
 
 from .forms import AlternatifForm
 from .models import Alternatif, WilayahRT
@@ -16,6 +17,9 @@ def alternatif_dengan_progres():
     )
 
 
+PER_HALAMAN = 25
+
+
 @peran_diperlukan(ADMIN, PENILAI)
 def daftar(request):
     jumlah_kriteria = Kriteria.objects.aktif().count()
@@ -25,7 +29,7 @@ def daftar(request):
 
     data = alternatif_dengan_progres().order_by("kode")
     if q:
-        data = data.filter(kode__icontains=q)
+        data = data.filter(Q(kode__icontains=q) | Q(nama__icontains=q))
     if rt:
         data = data.filter(wilayah_rt_id=rt)
     if status == "lengkap":
@@ -33,8 +37,10 @@ def daftar(request):
     elif status == "belum":
         data = data.filter(jumlah_nilai__lt=jumlah_kriteria)
 
+    halaman = Paginator(data, PER_HALAMAN).get_page(request.GET.get("page"))
     return render(request, "penilaian/alternatif_daftar.html", {
-        "alternatif": data,
+        "alternatif": halaman,
+        "halaman": halaman,
         "jumlah_kriteria": jumlah_kriteria,
         "daftar_rt": WilayahRT.objects.all(),
         "q": q, "rt": rt, "status": status,
@@ -75,4 +81,31 @@ def hapus(request, pk):
     return render(request, "penilaian/alternatif_hapus.html", {
         "alternatif": alternatif,
         "jumlah_penilaian": alternatif.penilaian.count(),
+    })
+
+
+@peran_diperlukan(ADMIN, PENILAI)
+def narasumber(request):
+    """Isi keputusan manual narasumber untuk banyak keluarga sekaligus (dipakai validasi model)."""
+    labels = list(LabelKelayakan.objects.order_by("urutan"))
+    id_label = {str(lbl.pk): lbl for lbl in labels}
+    semua = list(Alternatif.objects.select_related("wilayah_rt", "label_narasumber", "hasil_wp__label").order_by("kode"))
+
+    if request.method == "POST":
+        berubah = []
+        for alt in semua:
+            kunci = f"label_{alt.pk}"
+            if kunci not in request.POST:
+                continue
+            baru = id_label.get(request.POST[kunci])  # "" = belum dinilai narasumber
+            if (baru.pk if baru else None) != alt.label_narasumber_id:
+                alt.label_narasumber = baru
+                berubah.append(alt)
+        Alternatif.objects.bulk_update(berubah, ["label_narasumber"])
+        messages.success(request, f"Keputusan narasumber disimpan ({len(berubah)} keluarga berubah).")
+        return redirect("penilaian:narasumber")
+
+    return render(request, "penilaian/narasumber.html", {
+        "alternatif": semua, "labels": labels,
+        "jumlah_terisi": sum(1 for a in semua if a.label_narasumber_id),
     })

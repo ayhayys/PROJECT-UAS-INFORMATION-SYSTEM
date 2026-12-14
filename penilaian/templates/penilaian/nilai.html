@@ -2,12 +2,16 @@
 {% block title %}Nilai {{ alternatif.kode }} · SPK Bantuan Pangan RT{% endblock %}
 {% block page_kicker %}Penilaian &middot; {{ alternatif.wilayah_rt }}{% endblock %}
 {% block page_title %}Nilai keluarga {{ alternatif.kode }}{% endblock %}
+{% block page_subtitle %}{{ alternatif.nama }}{% endblock %}
 {% block page_actions %}
   <a href="{% url 'penilaian:alternatif' %}" class="btn btn-secondary">Kembali ke daftar</a>
 {% endblock %}
 
 {% block content %}
-<p class="mb-4 text-sm text-slate-600">{{ jumlah_terisi }} dari {{ kriteria|length }} kriteria sudah dinilai. Pilih satu kondisi yang paling sesuai untuk setiap kriteria.</p>
+<p class="mb-4 text-sm text-slate-600">
+  {{ jumlah_terisi }} dari {{ kriteria|length }} kriteria sudah dinilai. Pilih satu kondisi yang paling sesuai untuk setiap kriteria.
+  {% if terakhir %}<span class="block text-xs text-slate-500">Terakhir diubah {{ terakhir.dinilai_pada|date:"d M Y H:i" }}{% if terakhir.penilai %} oleh {{ terakhir.penilai.get_full_name|default:terakhir.penilai.username }}{% endif %}.</span>{% endif %}
+</p>
 
 {% if kriteria %}
 <form method="post" class="space-y-4">
@@ -33,7 +37,8 @@
       {% endif %}
     </fieldset>
   {% endfor %}
-  <div class="flex flex-wrap gap-2">
+  {# Tombol simpan menempel di bawah layar supaya tidak perlu menggulir jauh di HP #}
+  <div class="sticky bottom-0 -mx-4 flex flex-wrap gap-2 border-t border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
     <button type="submit" class="btn btn-primary">Simpan</button>
     <button type="submit" name="lanjut" value="1" class="btn btn-secondary">Simpan &amp; lanjut ke keluarga berikutnya</button>
   </div>
