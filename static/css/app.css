@@ -517,6 +517,9 @@
   .min-w-0 {
     min-width: 0px;
   }
+  .min-w-24 {
+    min-width: calc(var(--spacing) * 24);
+  }
   .min-w-40 {
     min-width: calc(var(--spacing) * 40);
   }
@@ -1002,6 +1005,9 @@
   }
   .pt-7 {
     padding-top: calc(var(--spacing) * 7);
+  }
+  .pb-0 {
+    padding-bottom: 0px;
   }
   .pb-1 {
     padding-bottom: var(--spacing);

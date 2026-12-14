@@ -1,8 +1,11 @@
 from django.urls import path
 
+from . import views
+
 app_name = "laporan"
 
 urlpatterns = [
-    # Tambahkan path modul laporan di sini, contoh:
-    # path("", views.index, name="index"),
+    path("", views.index, name="index"),
+    path("excel/", views.excel, name="excel"),
+    path("pdf/", views.pdf, name="pdf"),
 ]
