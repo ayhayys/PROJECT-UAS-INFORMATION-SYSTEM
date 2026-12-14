@@ -91,6 +91,31 @@ def hitung_dan_simpan():
     return {"jumlah": len(baris), "belum_lengkap": len(data.belum_lengkap), "waktu": waktu}
 
 
+def hasil_kedaluwarsa():
+    """
+    True jika snapshot hasil_wp berbeda dari perhitungan WP dengan data saat ini
+    (bobot, skala, ambang, atau penilaian berubah tapi WP belum dihitung ulang).
+    False jika belum ada hasil sama sekali.
+    """
+    tersimpan = {h.alternatif_id: h for h in HasilWP.objects.all()}
+    if not tersimpan:
+        return False
+    try:
+        data, sekarang = hitung()
+        ambang = ambang_label()
+    except PerhitunganGagal:
+        return True
+    if set(tersimpan) != {a.pk for a in data.alternatif}:
+        return True
+    for i, alternatif in enumerate(data.alternatif):
+        h = tersimpan[alternatif.pk]
+        label = wp.label_untuk(sekarang.r[i], ambang)
+        if (h.peringkat != sekarang.peringkat[i] or abs(h.nilai_r - sekarang.r[i]) > 1e-9
+                or h.label_id != getattr(label, "pk", None)):
+            return True
+    return False
+
+
 def rincian(alternatif):
     """Perhitungan WP langkah demi langkah untuk satu keluarga, dihitung dari data saat ini."""
     data, hasil = hitung()

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>{{ judul }}</title>
+<style>
+  @page { size: a4 landscape; margin: 1.5cm 1.5cm 1.8cm 1.5cm;
+          @frame footer { -pdf-frame-content: kaki; bottom: 0.8cm; margin-left: 1.5cm; margin-right: 1.5cm; height: 0.6cm; } }
+  body { font-family: Helvetica; font-size: 9pt; color: #0f172a; }
+  h1 { font-size: 15pt; margin: 0 0 2pt 0; color: #1e3a5f; }
+  h2 { font-size: 11pt; margin: 12pt 0 4pt 0; color: #1e3a5f; }
+  .meta { color: #64748b; font-size: 8.5pt; }
+  table { width: 100%; }
+  th { background-color: #1e3a5f; color: #ffffff; padding: 3pt; font-weight: bold; text-align: center; }
+  td { padding: 2.5pt 3pt; border-bottom: 0.5pt solid #cbd5e1; }
+  .angka { text-align: right; }
+  .tengah { text-align: center; }
+  .catatan { color: #92400e; }
+  .ttd td { border: none; padding: 0; }
+</style>
+</head>
+<body>
+  <div id="kaki" class="meta">{{ judul }}  |  halaman <pdf:pagenumber> dari <pdf:pagecount></div>
+
+  <h1>{{ judul }}</h1>
+  <p class="meta">
+    Metode Weighted Product  |  WP terakhir dihitung {{ laporan.dihitung_pada|date:"d F Y H:i" }}  |  dicetak {{ laporan.dibuat_pada|date:"d F Y H:i" }}
+  </p>
+
+  <h2>Ringkasan</h2>
+  <table>
+    <tr><th>Label</th><th>Rentang skor R</th><th>Jumlah keluarga</th><th>Persentase</th></tr>
+    {% for s in laporan.sebaran %}
+      <tr><td>{{ s.label.nama }}</td><td class="tengah">{{ s.ambang_min|floatformat:2 }} - {{ s.ambang_max|floatformat:2 }}</td><td class="tengah">{{ s.jumlah }}</td><td class="tengah">{{ s.persen }}%</td></tr>
+    {% endfor %}
+    <tr><td><strong>Total</strong></td><td></td><td class="tengah"><strong>{{ laporan.jumlah_keluarga }}</strong></td><td></td></tr>
+  </table>
+  {% if laporan.belum_berperingkat %}<p class="catatan">{{ laporan.belum_berperingkat }} keluarga belum masuk peringkat dan tidak ikut dalam laporan ini.</p>{% endif %}
+  {% if laporan.perlu_hitung_ulang %}<p class="catatan">Catatan: data sudah berubah sejak WP terakhir dihitung. Laporan ini memakai hasil perhitungan terakhir.</p>{% endif %}
+
+  <h2>Bobot kriteria</h2>
+  <table>
+    <tr><th>Kode</th><th>Kriteria</th><th>Tipe</th><th>Bobot</th><th>Bobot ternormalisasi</th></tr>
+    {% for k in laporan.kriteria %}
+      <tr><td class="tengah">{{ k.kode }}</td><td>{{ k.nama }}</td><td class="tengah">{{ k.tipe }}</td><td class="angka">{{ k.bobot|floatformat:2 }}</td><td class="angka">{{ k.bobot_normal|floatformat:4 }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Peringkat keluarga</h2>
+  <table repeat="1">
+    <tr><th>Peringkat</th><th>Kode</th><th>Wilayah</th>{% for k in laporan.kriteria %}<th>{{ k.kode }}</th>{% endfor %}<th>Vektor S</th><th>Vektor V</th><th>Skor R</th><th>Label</th></tr>
+    {% for b in laporan.baris %}
+      <tr>
+        <td class="tengah">{{ b.peringkat }}</td><td class="tengah">{{ b.kode }}</td><td>{{ b.wilayah }}</td>
+        {% for n in b.nilai %}<td class="tengah">{{ n|default:"-" }}</td>{% endfor %}
+        <td class="angka">{{ b.s|floatformat:4 }}</td><td class="angka">{{ b.v|floatformat:4 }}</td><td class="angka">{{ b.r|floatformat:3 }}</td><td>{{ b.label.nama }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <table class="ttd" style="margin-top: 24pt;">
+    <tr>
+      <td style="width: 65%;"></td>
+      <td>
+        <p>Mengetahui,<br>Ketua RT</p>
+        <p style="margin-top: 48pt;">( ______________________ )</p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

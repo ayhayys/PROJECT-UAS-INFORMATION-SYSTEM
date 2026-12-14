@@ -2,6 +2,10 @@
 {% block title %}Model Prediksi · SPK Bantuan Pangan RT{% endblock %}
 {% block page_kicker %}Prediksi kelayakan{% endblock %}
 {% block page_title %}Model Prediksi{% endblock %}
+{% block page_actions %}
+  <a href="{% url 'prediksi:validasi' %}" class="btn btn-secondary">Validasi narasumber</a>
+  <a href="{% url 'prediksi:cek' %}" class="btn btn-secondary">Buka mode pengguna</a>
+{% endblock %}
 
 {% block content %}
 <div class="space-y-6">

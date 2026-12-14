@@ -4,10 +4,11 @@ from django.urls import include, path
 from django.views.generic import TemplateView
 
 from accounts.dashboard import dashboard
+from kriteria.views_publik import beranda
 
 # Tiap modul punya urls.py sendiri, jadi anggota tidak perlu mengubah file ini.
 urlpatterns = [
-    path("", TemplateView.as_view(template_name="home.html"), name="home"),
+    path("", beranda, name="home"),
     path("admin/", admin.site.urls),
     path("dashboard/", dashboard, name="dashboard"),
     path("akun/", include("accounts.urls")),

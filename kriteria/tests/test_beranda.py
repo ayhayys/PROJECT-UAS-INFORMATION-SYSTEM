@@ -1,0 +1,55 @@
+from decimal import Decimal
+from io import StringIO
+from pathlib import Path
+
+from django.conf import settings
+from django.core.management import call_command
+from django.test import TestCase
+from django.urls import reverse
+
+from kriteria.models import Kriteria
+
+
+class BerandaTest(TestCase):
+    def setUp(self):
+        call_command("seed_awal", stdout=StringIO())
+
+    def test_kartu_dari_kriteria_aktif(self):
+        resp = self.client.get(reverse("home"))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual([k.kode for k in resp.context["kriteria"]], ["C1", "C2", "C3", "C4", "C5"])
+        self.assertContains(resp, "Penghasilan keluarga per bulan")
+        self.assertContains(resp, "data-kartu", count=5)
+        self.assertContains(resp, "<dialog", count=5)
+        self.assertContains(resp, " / 05")
+
+    def test_kriteria_baru_langsung_menjadi_kartu(self):
+        Kriteria.objects.create(kode="C6", nama="Anggota rentan", tipe=Kriteria.TIPE_BENEFIT, bobot=Decimal("10"), urutan=6)
+        Kriteria.objects.filter(kode="C5").update(aktif=False)
+        resp = self.client.get(reverse("home"))
+        self.assertContains(resp, "Anggota rentan")
+        self.assertNotContains(resp, "Kepemilikan aset")
+        self.assertContains(resp, "data-kartu", count=5)
+
+    def test_bobot_tidak_ditampilkan_di_halaman_publik(self):
+        resp = self.client.get(reverse("home"))
+        for bobot in ("30.00", "25.00", "Bobot"):
+            self.assertNotContains(resp, bobot)
+
+    def test_tautan_utama(self):
+        resp = self.client.get(reverse("home"))
+        self.assertContains(resp, reverse("prediksi:cek"))
+        self.assertContains(resp, reverse("accounts:login"))
+        self.assertContains(resp, "js/beranda.js")
+
+    def test_tanpa_kriteria_tidak_error(self):
+        Kriteria.objects.all().delete()
+        resp = self.client.get(reverse("home"))
+        self.assertEqual(resp.status_code, 200)
+        self.assertNotContains(resp, "data-carousel")
+
+    def test_aset_landing_tersedia(self):
+        statis = Path(settings.BASE_DIR) / "static"
+        for berkas in ("js/beranda.js", "fonts/oswald-latin-wght.woff2", "fonts/inter-latin-wght.woff2",
+                       "fonts/OFL-oswald.txt", "fonts/OFL-inter.txt"):
+            self.assertTrue((statis / berkas).exists(), berkas)

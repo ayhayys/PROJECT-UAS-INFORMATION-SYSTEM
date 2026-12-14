@@ -1,0 +1,76 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Validasi narasumber · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Prediksi kelayakan{% endblock %}
+{% block page_title %}Validasi terhadap narasumber{% endblock %}
+{% block page_actions %}
+  <a href="{% url 'prediksi:model' %}" class="btn btn-secondary">Model prediksi</a>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <p class="max-w-3xl text-sm text-slate-600">
+    Keputusan manual narasumber (RT) dibandingkan dengan label hasil WP dan prediksi model. Isi keputusan narasumber
+    di halaman <a href="{% url 'penilaian:alternatif' %}" class="font-medium text-brand-700 underline">Data Keluarga</a>
+    (kolom "Keputusan manual narasumber"). Ketentuan tugas: minimal {{ minimal }} keluarga.
+  </p>
+
+  {% if models %}
+    <form method="get" class="flex flex-wrap items-end gap-3">
+      <div>
+        <label for="pilih-model" class="form-label">Model yang dibandingkan</label>
+        <select id="pilih-model" name="model" class="form-input w-80">
+          {% for m in models %}<option value="{{ m.pk }}" {% if model and m.pk == model.pk %}selected{% endif %}>{{ m }}{% if m.aktif %} (aktif){% endif %}</option>{% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-secondary">Bandingkan</button>
+    </form>
+  {% endif %}
+  {% if pesan_model %}
+    <div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{{ pesan_model }} Perbandingan dengan model belum bisa ditampilkan.</div>
+  {% endif %}
+
+  <section class="grid gap-4 sm:grid-cols-3">
+    {% include "components/stat_card.html" with label="Keluarga divalidasi" value=total hint="Punya keputusan narasumber & dinilai lengkap" %}
+    <div class="card card-body">
+      <p class="text-xs font-medium tracking-widest text-slate-500 uppercase">WP cocok dengan narasumber</p>
+      <p class="mt-2 font-display text-3xl font-semibold text-slate-900">{% if persen_wp is not None %}{{ persen_wp }}%{% else %}-{% endif %}</p>
+      <p class="mt-1 text-xs text-slate-500">{{ cocok_wp }} dari {{ total }} keluarga</p>
+    </div>
+    <div class="card card-body">
+      <p class="text-xs font-medium tracking-widest text-slate-500 uppercase">Model cocok dengan narasumber</p>
+      <p class="mt-2 font-display text-3xl font-semibold text-slate-900">{% if persen_model is not None %}{{ persen_model }}%{% else %}-{% endif %}</p>
+      <p class="mt-1 text-xs text-slate-500">{% if persen_model is not None %}{{ cocok_model }} dari {{ total }} keluarga{% else %}Model belum siap{% endif %}</p>
+    </div>
+  </section>
+
+  {% if total < minimal %}
+    <div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+      Baru {{ total }} keluarga yang bisa divalidasi. Ketentuan tugas meminta minimal {{ minimal }}.
+      {% if belum_lengkap %}{{ belum_lengkap }} keluarga sudah punya keputusan narasumber tetapi penilaiannya belum lengkap.{% endif %}
+    </div>
+  {% endif %}
+
+  {% if baris %}
+    <div class="card overflow-x-auto">
+      <table class="table">
+        <thead><tr><th>Kode</th><th>Narasumber</th><th>Label WP</th><th>WP cocok?</th><th>Prediksi model</th><th>Model cocok?</th></tr></thead>
+        <tbody>
+          {% for b in baris %}
+            <tr class="{% if not b.cocok_wp or b.prediksi and not b.cocok_model %}bg-amber-50{% endif %}">
+              <td class="font-semibold"><a href="{% url 'penilaian:hasil_detail' b.alternatif.pk %}" class="text-brand-700 hover:underline">{{ b.alternatif.kode }}</a></td>
+              <td>{% include "components/label_badge.html" with label=b.narasumber %}</td>
+              <td>{% include "components/label_badge.html" with label=b.wp %}</td>
+              <td>{% if b.cocok_wp %}<span class="font-semibold text-green-700">Ya</span>{% else %}<span class="font-semibold text-red-700">Tidak</span>{% endif %}</td>
+              <td>{% if b.prediksi %}{% include "components/label_badge.html" with label=b.prediksi %}{% else %}<span class="text-slate-400">-</span>{% endif %}</td>
+              <td>{% if b.prediksi %}{% if b.cocok_model %}<span class="font-semibold text-green-700">Ya</span>{% else %}<span class="font-semibold text-red-700">Tidak</span>{% endif %}{% else %}<span class="text-slate-400">-</span>{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-slate-500">Baris berwarna = ada ketidakcocokan. Bahas di laporan: kenapa keputusan RT berbeda dari hasil WP atau model.</p>
+  {% else %}
+    {% include "components/empty_state.html" with title="Belum ada keputusan narasumber" text="Isi keputusan manual narasumber untuk minimal 10 keluarga di halaman Data Keluarga." %}
+  {% endif %}
+</div>
+{% endblock %}

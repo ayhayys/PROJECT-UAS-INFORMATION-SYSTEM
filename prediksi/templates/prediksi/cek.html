@@ -1,0 +1,56 @@
+{% extends "layouts/public.html" %}
+{% block title %}Cek Kelayakan · SPK Bantuan Pangan RT{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-4xl py-8">
+  <span class="mb-4 block h-0.5 w-8 bg-white"></span>
+  <p class="text-sm tracking-wide text-white/80">Mode pengguna</p>
+  <h1 class="mt-2 text-4xl leading-none font-bold uppercase sm:text-6xl">Cek kelayakan</h1>
+  <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/75">
+    Pilih kondisi keluarga yang paling sesuai untuk setiap pertanyaan. Sistem memberi perkiraan label kelayakan
+    berdasarkan pola penilaian sebelumnya. Data yang Anda isi tidak disimpan.
+  </p>
+
+  {% if not siap %}
+    <div class="mt-8 rounded-2xl border border-white/20 bg-white/10 px-6 py-5 text-sm">
+      Fitur cek kelayakan belum tersedia saat ini. Pengurus RT perlu memperbarui model terlebih dahulu.
+    </div>
+  {% else %}
+    {% if hasil %}
+      <div class="mt-8 rounded-2xl border-2 px-6 py-6 {% if hasil.badge_class == 'badge-layak' %}border-green-400 bg-green-500/20{% elif hasil.badge_class == 'badge-tidak-layak' %}border-red-400 bg-red-500/20{% else %}border-amber-300 bg-amber-400/20{% endif %}" role="status" aria-live="polite">
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-white/70">Perkiraan hasil</p>
+        <p class="mt-2 font-display text-5xl font-bold uppercase">{{ hasil.nama }}</p>
+        <p class="mt-3 max-w-2xl text-sm text-white/80">Ini hasil prediksi, bukan keputusan resmi. Keputusan akhir penerima bantuan tetap ditetapkan oleh pengurus RT.</p>
+        <a href="{% url 'prediksi:cek' %}" class="btn btn-ghost-light mt-4">Cek ulang dari awal</a>
+      </div>
+    {% endif %}
+    {% if kurang %}
+      <div class="mt-8 rounded-2xl border border-red-300/60 bg-red-500/20 px-6 py-4 text-sm" role="alert">
+        Mohon pilih kondisi untuk: {{ kurang|join:", " }}.
+      </div>
+    {% endif %}
+
+    <form method="post" class="mt-8 space-y-4">
+      {% csrf_token %}
+      {% for k in kriteria %}
+        <fieldset class="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm">
+          <legend class="sr-only">{{ k.nama }}</legend>
+          <p class="mb-3 flex items-baseline gap-3">
+            <span class="font-display text-2xl font-bold text-accent-400">{{ forloop.counter|stringformat:"02d" }}</span>
+            <span class="text-lg font-semibold">{{ k.nama }}</span>
+          </p>
+          <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {% for s in k.skala.all %}
+              <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/15 px-4 py-3 text-sm transition-colors hover:border-white/40 has-checked:border-accent-400 has-checked:bg-white/15">
+                <input type="radio" name="kriteria_{{ k.pk }}" value="{{ s.pk }}" class="mt-0.5 accent-amber-400" {% if s.pk in skala_terpilih %}checked{% endif %} required>
+                <span>{{ s.keterangan }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      {% endfor %}
+      <button type="submit" class="btn btn-accent px-6 py-3 text-base">Lihat perkiraan kelayakan</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

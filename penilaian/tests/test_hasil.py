@@ -110,3 +110,31 @@ class HalamanHasilTest(TestCase):
     def test_hitung_wajib_post(self):
         self.client.force_login(buat_user("adm", ADMIN))
         self.assertEqual(self.client.get(reverse("penilaian:hitung")).status_code, 405)
+
+
+class HasilKedaluwarsaTest(TestCase):
+    def setUp(self):
+        call_command("seed_awal", stdout=StringIO())
+        rt = WilayahRT.objects.create(nomor_rt="01")
+        self.a1 = Alternatif.objects.create(kode="A001", wilayah_rt=rt)
+        self.a2 = Alternatif.objects.create(kode="A002", wilayah_rt=rt)
+        nilai_keluarga(self.a1, C1=1, C2=5, C3=5, C4=5, C5=1)
+        nilai_keluarga(self.a2, C1=3, C2=3, C3=3, C4=3, C5=3)
+
+    def test_belum_ada_hasil_tidak_dianggap_kedaluwarsa(self):
+        self.assertFalse(layanan.hasil_kedaluwarsa())
+
+    def test_sesuai_setelah_dihitung(self):
+        layanan.hitung_dan_simpan()
+        self.assertFalse(layanan.hasil_kedaluwarsa())
+
+    def test_penilaian_berubah(self):
+        layanan.hitung_dan_simpan()
+        nilai_keluarga(self.a2, C1=1)
+        self.assertTrue(layanan.hasil_kedaluwarsa())
+
+    def test_keluarga_baru_dinilai_lengkap(self):
+        layanan.hitung_dan_simpan()
+        baru = Alternatif.objects.create(kode="A003", wilayah_rt=self.a1.wilayah_rt)
+        nilai_keluarga(baru, C1=5, C2=1, C3=1, C4=1, C5=5)
+        self.assertTrue(layanan.hasil_kedaluwarsa())
