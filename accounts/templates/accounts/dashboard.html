@@ -24,6 +24,18 @@
     {% endif %}
   </section>
 
+  {# ---------- Status perhitungan WP (Admin, Pimpinan) ---------- #}
+  {% if tampil_hasil and status_wp.dihitung_pada %}
+    {% if status_wp.kedaluwarsa %}
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+        <span>Data kriteria, ambang, atau penilaian sudah berubah sejak WP terakhir dihitung ({{ status_wp.dihitung_pada|date:"d M Y H:i" }}). Peringkat di bawah masih hasil lama.</span>
+        {% if tampil_admin %}<a href="{% url 'penilaian:hasil' %}" class="btn btn-secondary">Hitung ulang WP</a>{% endif %}
+      </div>
+    {% else %}
+      <p class="text-sm text-slate-600">Hasil WP sesuai data terbaru, terakhir dihitung {{ status_wp.dihitung_pada|date:"d M Y H:i" }}.</p>
+    {% endif %}
+  {% endif %}
+
   <div class="grid gap-6 lg:grid-cols-2">
 
     {# ---------- Progres penilaian (Admin, Penilai) ---------- #}
@@ -45,7 +57,7 @@
             <ul class="mt-2 divide-y divide-slate-100 text-sm">
               {% for alt in progres.belum_dinilai %}
                 <li class="flex justify-between py-2">
-                  <span class="font-medium text-slate-800">{{ alt.kode }}</span>
+                  <a href="{% url 'penilaian:nilai' alt.pk %}" class="font-medium text-brand-700 hover:underline">{{ alt.kode }}</a>
                   <span class="text-slate-500">{{ alt.wilayah_rt }} &middot; {{ alt.jumlah_nilai }}/{{ progres.jumlah_kriteria }} kriteria</span>
                 </li>
               {% endfor %}
@@ -84,6 +96,27 @@
       </section>
     {% endif %}
   </div>
+
+  {# ---------- Sebaran per wilayah RT (Admin, Pimpinan) ---------- #}
+  {% if tampil_hasil and per_rt.baris %}
+    <section>
+      <h2 class="mb-3 text-lg font-semibold text-slate-900 uppercase">Sebaran per wilayah</h2>
+      <div class="card overflow-x-auto">
+        <table class="table">
+          <thead><tr><th>Wilayah</th>{% for lbl in per_rt.labels %}<th>{{ lbl.nama }}</th>{% endfor %}<th>Total</th></tr></thead>
+          <tbody>
+            {% for baris in per_rt.baris %}
+              <tr>
+                <td class="font-semibold text-slate-900">{{ baris.wilayah }}</td>
+                {% for jumlah in baris.per_label %}<td>{{ jumlah }}</td>{% endfor %}
+                <td class="font-semibold">{{ baris.total }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
 
   {# ---------- 10 peringkat teratas (Admin, Pimpinan) ---------- #}
   {% if tampil_hasil %}

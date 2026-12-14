@@ -56,6 +56,36 @@ Syarat: Python 3.12, Git, dan Laragon (MySQL).
 Jika `Activate.ps1` ditolak PowerShell, jalankan sekali:
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
+## Data awal dan akun demo
+
+```powershell
+python manage.py seed_awal          # kriteria, skala, dan label awal (aman dijalankan ulang)
+python manage.py buat_akun_demo     # admin_demo, penilai_demo, pimpinan_demo
+```
+
+Password akun demo diambil dari `DEMO_PASSWORD` di `.env` masing-masing (lihat `.env.example`).
+Setelah data keluarga dinilai, Admin menekan **Hitung ulang WP** di halaman Hasil & Peringkat,
+lalu melatih model di halaman Model Prediksi (atau `python manage.py latih_model`).
+
+## Fitur per peran
+
+| Peran | Halaman |
+|---|---|
+| Admin | Semua halaman: kriteria, skala, ambang label, pengguna, hitung WP, latih model, laporan |
+| Penilai | Dashboard (progres penilaian), Data Keluarga, import CSV, form penilaian |
+| Pimpinan | Dashboard (status WP, sebaran label dan per wilayah, 10 teratas), Hasil & Peringkat, Laporan Excel/PDF |
+| Pengguna umum | Beranda dan cek kelayakan mandiri (`/prediksi/cek/`), tanpa login |
+
+Tampilan dashboard menyesuaikan layar HP: sidebar diganti tombol **Menu** di bagian atas.
+
+## Pengujian
+
+```powershell
+python manage.py test               # seluruh test otomatis
+```
+
+Uji penerimaan pengguna memakai [CHECKLIST-UAT.md](CHECKLIST-UAT.md) dengan data nyata dari narasumber.
+
 ## Tailwind CSS
 
 Dipakai **Tailwind standalone CLI** (tanpa Node.js) supaya aplikasi tetap tampil saat

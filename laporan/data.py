@@ -9,7 +9,7 @@ from django.db.models import Max
 from django.utils import timezone
 
 from kriteria.models import Kriteria, LabelKelayakan
-from penilaian import layanan, wp
+from penilaian import layanan
 from penilaian.models import Alternatif, HasilWP, Penilaian
 
 
@@ -27,24 +27,6 @@ class DataLaporan:
     @property
     def kosong(self):
         return not self.baris
-
-
-def _perlu_hitung_ulang(hasil):
-    """True jika snapshot hasil_wp berbeda dari perhitungan WP dengan data saat ini."""
-    try:
-        data, sekarang = layanan.hitung()
-        ambang = layanan.ambang_label()
-    except layanan.PerhitunganGagal:
-        return True
-    tersimpan = {h.alternatif_id: h for h in hasil}
-    if set(tersimpan) != {a.pk for a in data.alternatif}:
-        return True
-    for i, alternatif in enumerate(data.alternatif):
-        h = tersimpan[alternatif.pk]
-        label = wp.label_untuk(sekarang.r[i], ambang)
-        if h.peringkat != sekarang.peringkat[i] or abs(h.nilai_r - sekarang.r[i]) > 1e-9 or h.label_id != getattr(label, "pk", None):
-            return True
-    return False
 
 
 def kumpulkan():
@@ -87,5 +69,5 @@ def kumpulkan():
         jumlah_keluarga=jumlah,
         belum_berperingkat=Alternatif.objects.count() - jumlah,
         dihitung_pada=HasilWP.objects.aggregate(t=Max("dihitung_pada"))["t"],
-        perlu_hitung_ulang=bool(hasil) and _perlu_hitung_ulang(hasil),
+        perlu_hitung_ulang=layanan.hasil_kedaluwarsa(),
     )
