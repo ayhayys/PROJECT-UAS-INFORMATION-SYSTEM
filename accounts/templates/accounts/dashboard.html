@@ -25,15 +25,27 @@
   </section>
 
   {# ---------- Status perhitungan WP (Admin, Pimpinan) ---------- #}
-  {% if tampil_hasil and status_wp.dihitung_pada %}
-    {% if status_wp.kedaluwarsa %}
+  {% if tampil_hasil %}
+    {% if status_wp.dihitung_pada and status_wp.kedaluwarsa %}
       <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
-        <span>Data kriteria, ambang, atau penilaian sudah berubah sejak WP terakhir dihitung ({{ status_wp.dihitung_pada|date:"d M Y H:i" }}). Peringkat di bawah masih hasil lama.</span>
-        {% if tampil_admin %}<a href="{% url 'penilaian:hasil' %}" class="btn btn-secondary">Hitung ulang WP</a>{% endif %}
+        <span>Data kriteria, ambang, atau penilaian sudah berubah sejak WP terakhir dihitung ({{ status_wp.dihitung_pada|date:"d M Y H:i" }}). Peringkat di bawah masih hasil lama.{% if not tampil_admin %} Minta Admin menghitung ulang WP.{% endif %}</span>
+        {% if tampil_admin %}{% include "accounts/_tombol_hitung_wp.html" with teks="Hitung ulang WP" %}{% endif %}
       </div>
-    {% else %}
+    {% elif not status_wp.dihitung_pada and tampil_admin and progres.sudah %}
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-900" role="status">
+        <span>{{ progres.sudah }} keluarga sudah dinilai lengkap tetapi WP belum dihitung, jadi peringkat dan label belum ada.</span>
+        {% include "accounts/_tombol_hitung_wp.html" with teks="Hitung WP sekarang" %}
+      </div>
+    {% elif status_wp.dihitung_pada %}
       <p class="text-sm text-slate-600">Hasil WP sesuai data terbaru, terakhir dihitung {{ status_wp.dihitung_pada|date:"d M Y H:i" }}.</p>
     {% endif %}
+  {% endif %}
+
+  {% if peringatan_model %}
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+      <span><strong>Model prediksi perlu dilatih ulang.</strong> {{ peringatan_model }}</span>
+      <a href="{% url 'prediksi:model' %}" class="btn btn-secondary">Ke Model Prediksi</a>
+    </div>
   {% endif %}
 
   <div class="grid gap-6 lg:grid-cols-2">
@@ -125,12 +137,12 @@
       {% if teratas %}
         <div class="card overflow-x-auto">
           <table class="table">
-            <thead><tr><th>Peringkat</th><th>Kode</th><th>Nilai V</th><th>Skor R</th><th>Label</th></tr></thead>
+            <thead><tr><th>Peringkat</th><th>Keluarga</th><th>Nilai V</th><th>Skor R</th><th>Label</th></tr></thead>
             <tbody>
               {% for hasil in teratas %}
                 <tr>
                   <td class="font-semibold text-slate-900">{{ hasil.peringkat }}</td>
-                  <td>{{ hasil.alternatif.kode }}</td>
+                  <td>{{ hasil.alternatif.kode }}{% if hasil.alternatif.nama %} <span class="text-xs text-slate-500">&middot; {{ hasil.alternatif.nama }}</span>{% endif %}</td>
                   <td>{{ hasil.nilai_v|floatformat:4 }}</td>
                   <td>{{ hasil.nilai_r|floatformat:3 }}</td>
                   <td>{% include "components/label_badge.html" with label=hasil.label %}</td>

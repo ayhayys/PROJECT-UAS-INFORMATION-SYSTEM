@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Halaman tidak ditemukan · SPK Bantuan Pangan RT{% endblock %}
+
+{% block body %}
+<main class="flex min-h-screen items-center justify-center px-6">
+  <div class="card max-w-md px-8 py-10 text-center">
+    <p class="font-display text-6xl font-bold text-brand-700">404</p>
+    <h1 class="mt-2 text-xl font-semibold text-slate-900 uppercase">Halaman tidak ditemukan</h1>
+    <p class="mt-3 text-sm text-slate-500">
+      Alamat yang Anda buka tidak ada, atau datanya sudah dihapus. Periksa kembali alamatnya, atau kembali ke halaman utama.
+    </p>
+    <div class="mt-6 flex justify-center gap-3">
+      <a href="{% url 'home' %}" class="btn btn-secondary">Ke beranda</a>
+      {% if user.is_authenticated %}<a href="{% url 'dashboard' %}" class="btn btn-primary">Ke dashboard</a>{% endif %}
+    </div>
+  </div>
+</main>
+{% endblock %}

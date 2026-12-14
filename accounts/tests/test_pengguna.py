@@ -91,3 +91,25 @@ class KelolaPenggunaTest(TestCase):
     def test_superuser_tidak_bisa_diubah_dari_halaman_ini(self):
         su = buat_user("root", is_superuser=True)
         self.assertEqual(self.client.get(reverse("accounts:pengguna_ubah", args=[su.pk])).status_code, 404)
+
+
+class GantiSandiSendiriTest(TestCase):
+    def test_ganti_sandi_tetap_login(self):
+        from django.contrib.auth import get_user_model
+        from django.contrib.auth.models import Group
+
+        from accounts.peran import PENILAI
+        user = get_user_model().objects.create_user(username="pen", password="sandi-lama-123")
+        user.groups.set(Group.objects.filter(name=PENILAI))
+        self.client.force_login(user)
+        url = reverse("accounts:sandi_saya")
+        resp = self.client.post(url, {"old_password": "salah", "new_password1": "Sandi-Baru-789", "new_password2": "Sandi-Baru-789"})
+        self.assertContains(resp, "Kata sandi lama salah")
+        resp = self.client.post(url, {"old_password": "sandi-lama-123", "new_password1": "Sandi-Baru-789", "new_password2": "Sandi-Baru-789"})
+        self.assertRedirects(resp, reverse("dashboard"))
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("Sandi-Baru-789"))
+        self.assertEqual(self.client.get(reverse("dashboard")).status_code, 200)  # sesi tidak terputus
+
+    def test_tamu_diarahkan_ke_login(self):
+        self.assertEqual(self.client.get(reverse("accounts:sandi_saya")).status_code, 302)

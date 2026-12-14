@@ -1,0 +1,5 @@
+{% comment %}Tombol POST hitung WP (hanya Admin). Parameter: teks.{% endcomment %}
+<form method="post" action="{% url 'penilaian:hitung' %}">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-primary">{{ teks }}</button>
+</form>

@@ -16,7 +16,8 @@ Blok: page_title, page_actions, content. Menu sidebar ada di components/sidebar.
       <div class="mt-auto border-t border-white/10 px-3 pt-4 text-xs text-brand-200">
         Masuk sebagai<br>
         <span class="text-sm font-semibold text-white">{{ user.get_full_name|default:user.username }}</span>
-        <form method="post" action="{% url 'accounts:logout' %}" class="mt-3">
+        <a href="{% url 'accounts:sandi_saya' %}" class="nav-link mt-3 px-0">Ganti kata sandi</a>
+        <form method="post" action="{% url 'accounts:logout' %}">
           {% csrf_token %}
           <button type="submit" class="nav-link w-full cursor-pointer px-0">Keluar</button>
         </form>
@@ -41,10 +42,13 @@ Blok: page_title, page_actions, content. Menu sidebar ada di components/sidebar.
         {% if user.is_authenticated %}
           <div class="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-sm text-brand-200">
             <span>{{ user.get_full_name|default:user.username }}</span>
+            <span class="flex items-center gap-1">
+            <a href="{% url 'accounts:sandi_saya' %}" class="nav-link">Ganti sandi</a>
             <form method="post" action="{% url 'accounts:logout' %}">
               {% csrf_token %}
               <button type="submit" class="nav-link cursor-pointer">Keluar</button>
             </form>
+            </span>
           </div>
         {% endif %}
       </div>
@@ -54,6 +58,7 @@ Blok: page_title, page_actions, content. Menu sidebar ada di components/sidebar.
       <div>
         <p class="text-xs font-medium tracking-widest text-brand-600 uppercase">{% block page_kicker %}Dashboard{% endblock %}</p>
         <h1 class="text-2xl font-semibold text-slate-900 uppercase">{% block page_title %}{% endblock %}</h1>
+        <p class="text-sm text-slate-500 empty:hidden">{% block page_subtitle %}{% endblock %}</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">{% block page_actions %}{% endblock %}</div>
     </header>
