@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
@@ -18,8 +19,9 @@ urlpatterns = [
     path("laporan/", include("laporan.urls")),
 ]
 
-# Panduan UI untuk developer, hanya tersedia saat DEBUG=True
+# Panduan UI untuk developer dan file unggahan, hanya dilayani Django saat DEBUG=True
 if settings.DEBUG:
     urlpatterns.append(
         path("ui/", TemplateView.as_view(template_name="ui/panduan.html"), name="ui_panduan")
     )
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

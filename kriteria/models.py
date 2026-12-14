@@ -1,7 +1,7 @@
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError
-from django.core.validators import MaxValueValidator, MinValueValidator
+from django.core.validators import FileExtensionValidator, MaxValueValidator, MinValueValidator
 from django.db import models
 
 
@@ -34,6 +34,11 @@ class Kriteria(models.Model):
     )
     urutan = models.PositiveSmallIntegerField(default=1, help_text="Urutan tampil dan urutan fitur model ML.")
     aktif = models.BooleanField(default=True)
+    gambar = models.FileField(
+        upload_to="kriteria/", blank=True,
+        validators=[FileExtensionValidator(["jpg", "jpeg", "png", "webp"])],
+        help_text="Opsional. Foto latar kartu kriteria di beranda (JPG, PNG, atau WEBP, maksimal 2 MB).",
+    )
 
     objects = KriteriaQuerySet.as_manager()
 

@@ -50,8 +50,14 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
         {% for k in kriteria %}
           <li class="w-52 shrink-0 snap-start sm:w-56" data-kartu>
             <button type="button" data-buka="detail-{{ k.pk }}"
-                    class="group relative flex h-80 w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b p-5 text-left shadow-xl ring-1 ring-white/15 transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 {% cycle 'from-brand-500 to-brand-950' 'from-accent-500 to-brand-900' 'from-brand-400 to-brand-900' 'from-slate-500 to-brand-950' 'from-accent-400 to-brand-800' %}">
-              <span class="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-125" aria-hidden="true"></span>
+                    class="group relative isolate flex h-80 w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b p-5 text-left shadow-xl ring-1 ring-white/15 transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 {% cycle 'from-brand-500 to-brand-950' 'from-accent-500 to-brand-900' 'from-brand-400 to-brand-900' 'from-slate-500 to-brand-950' 'from-accent-400 to-brand-800' %}">
+              {% if k.gambar %}
+                {# Foto latar + lapisan gelap supaya teks tetap terbaca #}
+                <img src="{{ k.gambar.url }}" alt="" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <span class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-950 via-brand-950/55 to-brand-950/10" aria-hidden="true"></span>
+              {% else %}
+                <span class="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-125" aria-hidden="true"></span>
+              {% endif %}
               <span class="font-display text-6xl font-bold text-white/30">{{ forloop.counter|stringformat:"02d" }}</span>
               <span>
                 <span class="mb-2 block h-0.5 w-6 bg-white/80"></span>
@@ -76,7 +82,11 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
 {# Detail tiap kriteria: dialog yang "membuka" dari kartu #}
 {% for k in kriteria %}
   <dialog id="detail-{{ k.pk }}" class="kartu-dialog" aria-labelledby="judul-detail-{{ k.pk }}">
-    <div class="bg-gradient-to-br {% cycle 'from-brand-500 to-brand-950' 'from-accent-500 to-brand-900' 'from-brand-400 to-brand-900' 'from-slate-500 to-brand-950' 'from-accent-400 to-brand-800' %} px-7 pt-7 pb-6">
+    <div class="relative isolate overflow-hidden bg-gradient-to-br {% cycle 'from-brand-500 to-brand-950' 'from-accent-500 to-brand-900' 'from-brand-400 to-brand-900' 'from-slate-500 to-brand-950' 'from-accent-400 to-brand-800' %} px-7 pt-7 pb-6">
+      {% if k.gambar %}
+        <img src="{{ k.gambar.url }}" alt="" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover">
+        <span class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-950 via-brand-950/70 to-brand-950/30" aria-hidden="true"></span>
+      {% endif %}
       <div class="flex items-start justify-between gap-4">
         <span class="font-display text-6xl font-bold text-white/40">{{ forloop.counter|stringformat:"02d" }}</span>
         <button type="button" data-tutup class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/40 text-lg hover:bg-white/10" aria-label="Tutup">&times;</button>
