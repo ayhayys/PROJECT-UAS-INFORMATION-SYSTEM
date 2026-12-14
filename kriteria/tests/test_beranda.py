@@ -53,3 +53,22 @@ class BerandaTest(TestCase):
         for berkas in ("js/beranda.js", "fonts/oswald-latin-wght.woff2", "fonts/inter-latin-wght.woff2",
                        "fonts/OFL-oswald.txt", "fonts/OFL-inter.txt"):
             self.assertTrue((statis / berkas).exists(), berkas)
+
+
+class IsiBerandaTest(TestCase):
+    def setUp(self):
+        call_command("seed_awal", stdout=StringIO())
+
+    def test_bagian_informasi_lengkap(self):
+        resp = self.client.get(reverse("home"))
+        for id_bagian in ("tentang", "alur", "label", "cek-mandiri", "privasi", "faq", "metode"):
+            self.assertContains(resp, f'id="{id_bagian}"')
+        self.assertContains(resp, "Apakah hasil Cek Kelayakan sama dengan keputusan resmi?")
+        self.assertContains(resp, 'href="/#faq"')
+
+    def test_label_dibaca_dari_database(self):
+        from kriteria.models import LabelKelayakan
+        LabelKelayakan.objects.filter(nama="Layak").update(nama="Prioritas")
+        resp = self.client.get(reverse("home"))
+        self.assertContains(resp, "Prioritas")
+        self.assertContains(resp, "Skor 0,67")  # ambang dari database, bukan teks tetap

@@ -129,3 +129,8 @@
 .animasi [data-animasi-grup] > *,
 .animasi [data-huruf],
 .animasi [data-animasi-baris] > tr:nth-child(-n + 10) { visibility: hidden; }
+
+/* Lompat halus ke bagian beranda (menu Tentang, Cara kerja, Tanya jawab) */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

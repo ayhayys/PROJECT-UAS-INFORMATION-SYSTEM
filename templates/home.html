@@ -112,26 +112,209 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
   </dialog>
 {% endfor %}
 
-{# Cara kerja #}
-<section class="border-t border-white/10 py-14" aria-labelledby="judul-cara-kerja">
-  <h2 id="judul-cara-kerja" class="text-3xl font-bold uppercase" data-animasi="naik" data-gulir>Cara kerja</h2>
-  <ol class="mt-8 grid gap-6 md:grid-cols-3" data-animasi-grup="naik" data-gulir>
-    <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
+{# ================= Tentang sistem ================= #}
+<section id="tentang" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-tentang">
+  <div class="grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5" data-animasi="naik" data-gulir>
+      <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Tentang sistem</p>
+      <h2 id="judul-tentang" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Supaya bantuan sampai ke keluarga yang paling membutuhkan</h2>
+      <p class="mt-4 text-sm leading-relaxed text-white/75">
+        Jumlah bantuan pangan di tingkat RT terbatas, sementara keluarga yang membutuhkan banyak. Tanpa ukuran yang sama,
+        penentuan penerima mudah dianggap tidak adil. Sistem ini membantu pengurus RT menilai setiap keluarga dengan cara
+        yang seragam, lalu mengurutkannya dari yang paling rentan.
+      </p>
+    </div>
+    <ul class="grid gap-4 sm:grid-cols-3 lg:col-span-7" data-animasi-grup="naik" data-gulir>
+      <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <p class="font-display text-xl font-semibold uppercase">Ukuran yang sama</p>
+        <p class="mt-2 text-sm leading-relaxed text-white/70">Semua keluarga dinilai pada kriteria dan pilihan kondisi yang sama, bukan berdasarkan kedekatan.</p>
+      </li>
+      <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <p class="font-display text-xl font-semibold uppercase">Bisa ditelusuri</p>
+        <p class="mt-2 text-sm leading-relaxed text-white/70">Setiap peringkat punya rincian perhitungan, sehingga pengurus bisa menjelaskan alasannya kepada warga.</p>
+      </li>
+      <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <p class="font-display text-xl font-semibold uppercase">Tetap diputuskan RT</p>
+        <p class="mt-2 text-sm leading-relaxed text-white/70">Sistem hanya pendukung keputusan. Penetapan penerima bantuan tetap dilakukan pengurus RT.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{# ================= Alur lengkap ================= #}
+<section id="alur" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-alur">
+  <div data-animasi="naik" data-gulir>
+    <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Cara kerja</p>
+    <h2 id="judul-alur" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Dari pendataan sampai hasil</h2>
+  </div>
+  <ol class="mt-10 grid gap-6 md:grid-cols-5" data-animasi-grup="naik" data-gulir>
+    <li class="relative border-t-2 border-accent-400 pt-5">
       <span class="font-display text-4xl font-bold text-accent-400">01</span>
-      <h3 class="mt-3 text-xl font-semibold uppercase">Penilaian</h3>
-      <p class="mt-2 text-sm leading-relaxed text-white/70">Pengurus RT menilai setiap keluarga pada kriteria yang sama, memakai pilihan kondisi yang sudah disepakati.</p>
+      <h3 class="mt-2 text-lg font-semibold uppercase">Pendataan</h3>
+      <p class="mt-2 text-sm leading-relaxed text-white/70">Pengurus mencatat keluarga di wilayah RT dengan kode keluarga, satu per satu atau lewat file CSV.</p>
     </li>
-    <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
-      <span class="font-display text-4xl font-bold text-accent-400">02</span>
-      <h3 class="mt-3 text-xl font-semibold uppercase">Weighted Product</h3>
-      <p class="mt-2 text-sm leading-relaxed text-white/70">Nilai setiap kriteria dikalikan sesuai bobot dari narasumber, menghasilkan peringkat dan label kelayakan yang bisa ditelusuri.</p>
+    <li class="relative border-t-2 border-white/30 pt-5">
+      <span class="font-display text-4xl font-bold text-white/60">02</span>
+      <h3 class="mt-2 text-lg font-semibold uppercase">Penilaian</h3>
+      <p class="mt-2 text-sm leading-relaxed text-white/70">Penilai memilih kondisi tiap keluarga pada setiap kriteria, misalnya rentang penghasilan atau kondisi rumah.</p>
     </li>
-    <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
-      <span class="font-display text-4xl font-bold text-accent-400">03</span>
-      <h3 class="mt-3 text-xl font-semibold uppercase">Prediksi</h3>
-      <p class="mt-2 text-sm leading-relaxed text-white/70">Pola hasil penilaian dipelajari model, sehingga warga bisa memperkirakan kelayakan tanpa mengatur bobot.</p>
+    <li class="relative border-t-2 border-white/30 pt-5">
+      <span class="font-display text-4xl font-bold text-white/60">03</span>
+      <h3 class="mt-2 text-lg font-semibold uppercase">Perhitungan</h3>
+      <p class="mt-2 text-sm leading-relaxed text-white/70">Metode Weighted Product mengolah semua nilai menjadi satu skor kerentanan untuk setiap keluarga.</p>
+    </li>
+    <li class="relative border-t-2 border-white/30 pt-5">
+      <span class="font-display text-4xl font-bold text-white/60">04</span>
+      <h3 class="mt-2 text-lg font-semibold uppercase">Peringkat &amp; label</h3>
+      <p class="mt-2 text-sm leading-relaxed text-white/70">Keluarga diurutkan dari yang paling rentan dan diberi label kelayakan. Pengurus RT menetapkan penerima.</p>
+    </li>
+    <li class="relative border-t-2 border-white/30 pt-5">
+      <span class="font-display text-4xl font-bold text-white/60">05</span>
+      <h3 class="mt-2 text-lg font-semibold uppercase">Cek mandiri</h3>
+      <p class="mt-2 text-sm leading-relaxed text-white/70">Pola hasil penilaian dipelajari model, sehingga warga bisa memperkirakan kelayakan keluarganya sendiri.</p>
     </li>
   </ol>
+</section>
+
+{# ================= Arti label (dibaca dari database) ================= #}
+{% if labels %}
+<section id="label" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-label">
+  <div class="max-w-2xl" data-animasi="naik" data-gulir>
+    <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Label kelayakan</p>
+    <h2 id="judul-label" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Arti setiap hasil</h2>
+    <p class="mt-4 text-sm leading-relaxed text-white/75">
+      Skor kerentanan berada di antara 0 (kondisi paling mampu) dan 1 (kondisi paling rentan). Label ditentukan dari rentang skor berikut.
+    </p>
+  </div>
+  <ul class="mt-10 grid gap-4 md:grid-cols-3" data-animasi-grup="naik" data-gulir>
+    {% for lbl in labels %}
+      <li class="rounded-2xl border-t-4 bg-white/5 p-6 {% if lbl.badge_class == 'badge-layak' %}border-green-400{% elif lbl.badge_class == 'badge-tidak-layak' %}border-red-400{% else %}border-amber-300{% endif %}">
+        <p class="font-display text-2xl font-bold uppercase">{{ lbl.nama }}</p>
+        <p class="mt-1 text-xs tracking-wide text-white/60">Skor {{ lbl.ambang_min_r|floatformat:2 }} &ndash; {{ lbl.ambang_max_r|floatformat:2 }}</p>
+        <p class="mt-3 text-sm leading-relaxed text-white/75">
+          {% if lbl.badge_class == 'badge-layak' %}
+            Kondisi keluarga termasuk paling rentan dibanding keluarga lain. Diprioritaskan untuk menerima bantuan.
+          {% elif lbl.badge_class == 'badge-tidak-layak' %}
+            Kondisi keluarga relatif lebih mampu. Belum diprioritaskan pada periode ini, dan bisa dinilai ulang jika kondisi berubah.
+          {% else %}
+            Kondisi keluarga berada di tengah. Pengurus RT menimbang dengan kuota bantuan dan keadaan terbaru keluarga.
+          {% endif %}
+        </p>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{# ================= Panduan cek mandiri ================= #}
+<section id="cek-mandiri" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-cek-mandiri">
+  <div class="grid items-center gap-10 rounded-3xl bg-gradient-to-br from-brand-700/60 to-brand-900/60 p-8 ring-1 ring-white/10 sm:p-10 lg:grid-cols-12">
+    <div class="lg:col-span-5" data-animasi="naik" data-gulir>
+      <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Untuk warga</p>
+      <h2 id="judul-cek-mandiri" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Cek kelayakan dalam 1 menit</h2>
+      <p class="mt-4 text-sm leading-relaxed text-white/75">Tanpa daftar dan tanpa login. Jawaban Anda tidak disimpan oleh sistem.</p>
+      <a href="{% url 'prediksi:cek' %}" class="btn btn-accent mt-6 px-6 py-3 text-base">Mulai cek kelayakan</a>
+    </div>
+    <ol class="space-y-4 lg:col-span-7" data-animasi-grup="naik" data-gulir>
+      <li class="flex gap-4">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-400 font-display text-lg font-bold text-slate-900">1</span>
+        <p class="text-sm leading-relaxed text-white/80"><strong class="block text-white">Buka halaman Cek Kelayakan.</strong> Tersedia {{ kriteria|length }} pertanyaan tentang kondisi keluarga.</p>
+      </li>
+      <li class="flex gap-4">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-400 font-display text-lg font-bold text-slate-900">2</span>
+        <p class="text-sm leading-relaxed text-white/80"><strong class="block text-white">Pilih kondisi yang paling sesuai.</strong> Jawab dengan jujur sesuai keadaan saat ini.</p>
+      </li>
+      <li class="flex gap-4">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-400 font-display text-lg font-bold text-slate-900">3</span>
+        <p class="text-sm leading-relaxed text-white/80"><strong class="block text-white">Lihat perkiraan hasil.</strong> Hasil ini perkiraan, bukan keputusan resmi. Sampaikan ke pengurus RT agar keluarga Anda dinilai secara resmi.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{# ================= Privasi & transparansi ================= #}
+<section id="privasi" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-privasi">
+  <div data-animasi="naik" data-gulir>
+    <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Privasi &amp; transparansi</p>
+    <h2 id="judul-privasi" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Data warga dijaga</h2>
+  </div>
+  <div class="mt-10 grid gap-4 md:grid-cols-3" data-animasi-grup="naik" data-gulir>
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+      <p class="font-display text-xl font-semibold uppercase">Yang disimpan</p>
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-white/75">
+        <li>Kode keluarga dan wilayah RT</li>
+        <li>Pilihan kondisi pada tiap kriteria</li>
+        <li>Nama kepala keluarga, hanya jika diizinkan</li>
+      </ul>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+      <p class="font-display text-xl font-semibold uppercase">Yang tidak disimpan</p>
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-white/75">
+        <li>NIK dan nomor KK</li>
+        <li>Alamat lengkap</li>
+        <li>Jawaban di halaman Cek Kelayakan</li>
+      </ul>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+      <p class="font-display text-xl font-semibold uppercase">Siapa yang melihat</p>
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-white/75">
+        <li>Penilai: data dan penilaian keluarga</li>
+        <li>Ketua/pimpinan RT: peringkat dan laporan</li>
+        <li>Warga umum: hanya halaman publik ini</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{# ================= Tanya jawab ================= #}
+<section id="faq" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-faq">
+  <div class="grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-4" data-animasi="naik" data-gulir>
+      <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Tanya jawab</p>
+      <h2 id="judul-faq" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Yang sering ditanyakan</h2>
+    </div>
+    <div class="space-y-3 lg:col-span-8" data-animasi-grup="naik" data-gulir>
+      {% for tanya, jawab in faq %}
+        <details class="group rounded-2xl border border-white/10 bg-white/5 open:bg-white/10">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+            {{ tanya }}
+            <span class="text-xl text-accent-400 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="px-6 pb-5 text-sm leading-relaxed text-white/75">{{ jawab }}</p>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ================= Metode (untuk pembaca teknis) ================= #}
+<section id="metode" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-metode">
+  <div data-animasi="naik" data-gulir>
+    <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Metode</p>
+    <h2 id="judul-metode" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Di balik perhitungan</h2>
+  </div>
+  <div class="mt-10 grid gap-4 md:grid-cols-2" data-animasi-grup="naik" data-gulir>
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+      <p class="font-display text-xl font-semibold uppercase">Weighted Product (WP)</p>
+      <p class="mt-3 text-sm leading-relaxed text-white/75">
+        Nilai setiap kriteria dipangkatkan dengan tingkat kepentingannya, lalu dikalikan. Kriteria yang menunjukkan kemampuan
+        (misalnya penghasilan) mengurangi skor, sedangkan kriteria yang menunjukkan kerentanan (misalnya jumlah tanggungan)
+        menambah skor. Hasilnya menjadi dasar peringkat dan label kelayakan.
+      </p>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+      <p class="font-display text-xl font-semibold uppercase">Model prediksi</p>
+      <p class="mt-3 text-sm leading-relaxed text-white/75">
+        Hasil WP dipakai untuk melatih jaringan saraf tiruan (MLP backpropagation) dan pohon keputusan (Decision Tree).
+        Model terbaik dipakai pada halaman Cek Kelayakan, sehingga warga mendapat perkiraan tanpa perlu mengetahui
+        tingkat kepentingan tiap kriteria.
+      </p>
+    </div>
+  </div>
+  <p class="mt-6 text-xs leading-relaxed text-white/50" data-animasi="naik" data-gulir>
+    Rujukan: Bachriwindi dkk. (2019) tentang sistem pendukung keputusan berbasis web dengan metode Weighted Product;
+    Almais dkk. (2023) sebagai acuan alur SASSD yang dipakai dalam pengembangan sistem ini.
+  </p>
 </section>
 {% endblock %}
 
