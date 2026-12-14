@@ -11,6 +11,7 @@
 //   data-batang                  batang progres memanjang dari 0 ke lebarnya
 //   data-animasi-baris           <tbody>: 10 baris pertama muncul bergantian
 //   data-parallaks               kartu: gambar di dalamnya bergeser sedikit mengikuti kursor
+//   data-melayang                cahaya latar bergeser pelan bolak-balik tanpa henti
 //
 // Isi halaman tetap tampil normal jika JavaScript mati atau pengguna memilih "kurangi animasi".
 (function () {
@@ -100,6 +101,14 @@
     var baris = Array.prototype.slice.call(tbody.children, 0, 10);
     gsap.fromTo(baris, { autoAlpha: 0, y: 10 },
       { autoAlpha: 1, y: 0, duration: 0.45, ease: EASE, stagger: 0.05, delay: 0.15, clearProps: "transform" });
+  });
+
+  // Cahaya latar melayang pelan; tiap elemen punya arah dan durasi sendiri
+  semua("[data-melayang]").forEach(function (el, i) {
+    gsap.to(el, {
+      x: i % 2 ? 90 : -110, y: i % 2 ? -60 : 70, scale: 1.15,
+      duration: 9 + i * 3, ease: "sine.inOut", repeat: -1, yoyo: true,
+    });
   });
 
   // Parallaks gambar kartu (hanya perangkat dengan mouse)

@@ -8,13 +8,17 @@ Blok yang bisa diisi: hero_background, content.
 
 {% block body %}
 <div class="relative isolate min-h-screen overflow-hidden">
-  {# Latar hero: gambar/gradasi diisi halaman; lapisan gelap menjaga keterbacaan teks #}
-  <div class="absolute inset-0 -z-20">
+  {% comment %}Latar hero: hanya setinggi layar pertama, lalu memudar ke warna dasar halaman.
+  Gambar/gradasi diisi halaman; lapisan gelap menjaga keterbacaan teks.{% endcomment %}
+  <div class="absolute inset-x-0 top-0 -z-20 h-[100svh] min-h-[44rem] overflow-hidden">
     {% block hero_background %}
       <div class="h-full w-full bg-gradient-to-br from-brand-800 via-brand-900 to-brand-950"></div>
     {% endblock %}
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10"></div>
+    <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-brand-950"></div>
   </div>
-  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/10"></div>
+  {# Butiran halus di seluruh halaman supaya warna tidak terlihat datar #}
+  <div class="tekstur-grain pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
   <header class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-10">
     <a href="{% url 'home' %}" class="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] uppercase">

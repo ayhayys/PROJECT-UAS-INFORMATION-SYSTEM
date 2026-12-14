@@ -9,17 +9,21 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
 {% block head %}{% include "components/animasi.html" %}{% endblock %}
 
 {% block hero_background %}
-  {% if ada_foto_hero %}
-    <img src="{% static 'img/hero.jpg' %}" alt="" class="h-full w-full object-cover">
-  {% else %}
-    <div class="relative h-full w-full bg-gradient-to-br from-brand-700 via-brand-900 to-brand-950">
-      <div class="absolute -top-32 right-0 h-[32rem] w-[32rem] rounded-full bg-accent-400/15 blur-3xl"></div>
+  <div class="relative h-full w-full bg-gradient-to-br from-brand-700 via-brand-900 to-brand-950">
+    {% if ada_foto_hero %}
+      {# Foto lingkungan diwarnai hijau supaya senada dan teks tetap terbaca #}
+      <img src="{% static 'img/hero.jpg' %}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-60 mix-blend-luminosity">
+      <div class="absolute inset-0 bg-brand-900/40 mix-blend-multiply"></div>
+    {% else %}
       {# Siluet atap rumah warga sebagai latar dekoratif #}
       <svg class="absolute inset-x-0 bottom-0 h-56 w-full text-brand-950/80" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor" d="M0 220V150l60-45 60 45v-20l70-55 70 55v35l55-40 55 40v-50l80-60 80 60v30l50-35 50 35v-25l75-55 75 55v40l60-45 60 45v-30l70-50 70 50v35l60-40 60 40v70z"/>
       </svg>
-    </div>
-  {% endif %}
+    {% endif %}
+    {# Cahaya kabur yang bergeser pelan (static/js/animasi.js, data-melayang) #}
+    <div class="absolute -top-32 right-0 h-[32rem] w-[32rem] rounded-full bg-accent-400/20 blur-3xl" data-melayang aria-hidden="true"></div>
+    <div class="absolute top-1/3 -left-40 h-[26rem] w-[26rem] rounded-full bg-brand-400/25 blur-3xl" data-melayang aria-hidden="true"></div>
+  </div>
 {% endblock %}
 
 {% block content %}
@@ -178,20 +182,22 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
 
 {# ================= Arti label (dibaca dari database) ================= #}
 {% if labels %}
-<section id="label" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-label">
+<section id="label" class="relative isolate scroll-mt-6 py-20 text-slate-900" aria-labelledby="judul-label">
+  {# Latar terang selebar layar (di luar batas max-w konten) #}
+  <div class="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-krem" aria-hidden="true"></div>
   <div class="max-w-2xl" data-animasi="naik" data-gulir>
-    <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Label kelayakan</p>
+    <p class="text-xs font-semibold tracking-[0.2em] text-brand-700 uppercase">Label kelayakan</p>
     <h2 id="judul-label" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Arti setiap hasil</h2>
-    <p class="mt-4 text-sm leading-relaxed text-white/75">
+    <p class="mt-4 text-sm leading-relaxed text-slate-600">
       Skor kerentanan berada di antara 0 (kondisi paling mampu) dan 1 (kondisi paling rentan). Label ditentukan dari rentang skor berikut.
     </p>
   </div>
   <ul class="mt-10 grid gap-4 md:grid-cols-3" data-animasi-grup="naik" data-gulir>
     {% for lbl in labels %}
-      <li class="rounded-2xl border-t-4 bg-white/5 p-6 {% if lbl.badge_class == 'badge-layak' %}border-green-400{% elif lbl.badge_class == 'badge-tidak-layak' %}border-red-400{% else %}border-amber-300{% endif %}">
+      <li class="rounded-2xl border-t-4 bg-white shadow-sm p-6 {% if lbl.badge_class == 'badge-layak' %}border-green-400{% elif lbl.badge_class == 'badge-tidak-layak' %}border-red-400{% else %}border-amber-300{% endif %}">
         <p class="font-display text-2xl font-bold uppercase">{{ lbl.nama }}</p>
-        <p class="mt-1 text-xs tracking-wide text-white/60">Skor {{ lbl.ambang_min_r|floatformat:2 }} &ndash; {{ lbl.ambang_max_r|floatformat:2 }}</p>
-        <p class="mt-3 text-sm leading-relaxed text-white/75">
+        <p class="mt-1 text-xs tracking-wide text-slate-500">Skor {{ lbl.ambang_min_r|floatformat:2 }} &ndash; {{ lbl.ambang_max_r|floatformat:2 }}</p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">
           {% if lbl.badge_class == 'badge-layak' %}
             Kondisi keluarga termasuk paling rentan dibanding keluarga lain. Diprioritaskan untuk menerima bantuan.
           {% elif lbl.badge_class == 'badge-tidak-layak' %}
@@ -207,33 +213,33 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
 {% endif %}
 
 {# ================= Panduan cek mandiri ================= #}
-<section id="cek-mandiri" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-cek-mandiri">
-  <div class="grid items-center gap-10 rounded-3xl bg-gradient-to-br from-brand-700/60 to-brand-900/60 p-8 ring-1 ring-white/10 sm:p-10 lg:grid-cols-12">
+<section id="cek-mandiri" class="scroll-mt-6 py-20" aria-labelledby="judul-cek-mandiri">
+  <div class="motif-anyaman relative grid items-center gap-10 overflow-hidden rounded-3xl bg-accent-400 p-8 text-slate-900 shadow-2xl sm:p-10 lg:grid-cols-12">
     <div class="lg:col-span-5" data-animasi="naik" data-gulir>
-      <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Untuk warga</p>
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-800 uppercase">Untuk warga</p>
       <h2 id="judul-cek-mandiri" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Cek kelayakan dalam 1 menit</h2>
-      <p class="mt-4 text-sm leading-relaxed text-white/75">Tanpa daftar dan tanpa login. Jawaban Anda tidak disimpan oleh sistem.</p>
-      <a href="{% url 'prediksi:cek' %}" class="btn btn-accent mt-6 px-6 py-3 text-base">Mulai cek kelayakan</a>
+      <p class="mt-4 text-sm leading-relaxed text-slate-800">Tanpa daftar dan tanpa login. Jawaban Anda tidak disimpan oleh sistem.</p>
+      <a href="{% url 'prediksi:cek' %}" class="btn btn-primary mt-6 px-6 py-3 text-base">Mulai cek kelayakan</a>
     </div>
     <ol class="space-y-4 lg:col-span-7" data-animasi-grup="naik" data-gulir>
       <li class="flex gap-4">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-400 font-display text-lg font-bold text-slate-900">1</span>
-        <p class="text-sm leading-relaxed text-white/80"><strong class="block text-white">Buka halaman Cek Kelayakan.</strong> Tersedia {{ kriteria|length }} pertanyaan tentang kondisi keluarga.</p>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-900 font-display text-lg font-bold text-accent-400">1</span>
+        <p class="text-sm leading-relaxed text-slate-800"><strong class="block text-slate-900">Buka halaman Cek Kelayakan.</strong> Tersedia {{ kriteria|length }} pertanyaan tentang kondisi keluarga.</p>
       </li>
       <li class="flex gap-4">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-400 font-display text-lg font-bold text-slate-900">2</span>
-        <p class="text-sm leading-relaxed text-white/80"><strong class="block text-white">Pilih kondisi yang paling sesuai.</strong> Jawab dengan jujur sesuai keadaan saat ini.</p>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-900 font-display text-lg font-bold text-accent-400">2</span>
+        <p class="text-sm leading-relaxed text-slate-800"><strong class="block text-slate-900">Pilih kondisi yang paling sesuai.</strong> Jawab dengan jujur sesuai keadaan saat ini.</p>
       </li>
       <li class="flex gap-4">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-400 font-display text-lg font-bold text-slate-900">3</span>
-        <p class="text-sm leading-relaxed text-white/80"><strong class="block text-white">Lihat perkiraan hasil.</strong> Hasil ini perkiraan, bukan keputusan resmi. Sampaikan ke pengurus RT agar keluarga Anda dinilai secara resmi.</p>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-900 font-display text-lg font-bold text-accent-400">3</span>
+        <p class="text-sm leading-relaxed text-slate-800"><strong class="block text-slate-900">Lihat perkiraan hasil.</strong> Hasil ini perkiraan, bukan keputusan resmi. Sampaikan ke pengurus RT agar keluarga Anda dinilai secara resmi.</p>
       </li>
     </ol>
   </div>
 </section>
 
 {# ================= Privasi & transparansi ================= #}
-<section id="privasi" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-privasi">
+<section id="privasi" class="scroll-mt-6 py-16" aria-labelledby="judul-privasi">
   <div data-animasi="naik" data-gulir>
     <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Privasi &amp; transparansi</p>
     <h2 id="judul-privasi" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Data warga dijaga</h2>
@@ -267,20 +273,22 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
 </section>
 
 {# ================= Tanya jawab ================= #}
-<section id="faq" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-faq">
+<section id="faq" class="relative isolate scroll-mt-6 py-20 text-slate-900" aria-labelledby="judul-faq">
+  {# Latar terang selebar layar (di luar batas max-w konten) #}
+  <div class="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-krem" aria-hidden="true"></div>
   <div class="grid gap-10 lg:grid-cols-12">
     <div class="lg:col-span-4" data-animasi="naik" data-gulir>
-      <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Tanya jawab</p>
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-700 uppercase">Tanya jawab</p>
       <h2 id="judul-faq" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Yang sering ditanyakan</h2>
     </div>
     <div class="space-y-3 lg:col-span-8" data-animasi-grup="naik" data-gulir>
       {% for tanya, jawab in faq %}
-        <details class="group rounded-2xl border border-white/10 bg-white/5 open:bg-white/10">
+        <details class="group rounded-2xl border border-slate-200 bg-white shadow-sm open:shadow-md">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-semibold [&::-webkit-details-marker]:hidden">
             {{ tanya }}
-            <span class="text-xl text-accent-400 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            <span class="text-xl text-brand-700 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
           </summary>
-          <p class="px-6 pb-5 text-sm leading-relaxed text-white/75">{{ jawab }}</p>
+          <p class="px-6 pb-5 text-sm leading-relaxed text-slate-600">{{ jawab }}</p>
         </details>
       {% endfor %}
     </div>
@@ -288,7 +296,7 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
 </section>
 
 {# ================= Metode (untuk pembaca teknis) ================= #}
-<section id="metode" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-metode">
+<section id="metode" class="scroll-mt-6 py-16" aria-labelledby="judul-metode">
   <div data-animasi="naik" data-gulir>
     <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Metode</p>
     <h2 id="judul-metode" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Di balik perhitungan</h2>
