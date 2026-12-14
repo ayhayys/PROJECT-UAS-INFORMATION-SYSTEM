@@ -28,6 +28,11 @@ class DataLaporan:
     def kosong(self):
         return not self.baris
 
+    @property
+    def ada_nama(self):
+        """Kolom nama hanya ditampilkan jika ada keluarga yang namanya diisi."""
+        return any(b["nama"] for b in self.baris)
+
 
 def kumpulkan():
     kriteria = list(Kriteria.objects.aktif())
@@ -47,6 +52,7 @@ def kumpulkan():
     baris = [{
         "peringkat": h.peringkat,
         "kode": h.alternatif.kode,
+        "nama": h.alternatif.nama,
         "wilayah": str(h.alternatif.wilayah_rt),
         "nilai": [nilai.get((h.alternatif_id, k.pk)) for k in kriteria],
         "s": h.nilai_s, "v": h.nilai_v, "r": h.nilai_r,

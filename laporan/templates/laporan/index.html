@@ -58,13 +58,13 @@
       </div>
       <table class="table">
         <thead>
-          <tr><th>#</th><th>Kode</th><th>Wilayah</th>{% for k in laporan.kriteria %}<th>{{ k.kode }}</th>{% endfor %}<th>Skor R</th><th>Label</th></tr>
+          <tr><th>#</th><th>Keluarga</th><th>Wilayah</th>{% for k in laporan.kriteria %}<th>{{ k.kode }}</th>{% endfor %}<th>Skor R</th><th>Label</th></tr>
         </thead>
         <tbody>
           {% for b in laporan.baris %}
             <tr>
               <td class="font-semibold">{{ b.peringkat }}</td>
-              <td class="font-semibold">{{ b.kode }}</td>
+              <td><div class="min-w-28"><span class="font-semibold">{{ b.kode }}</span>{% if b.nama %}<p class="text-xs text-slate-500">{{ b.nama }}</p>{% endif %}</div></td>
               <td><div class="min-w-24">{{ b.wilayah }}</div></td>
               {% for n in b.nilai %}<td>{{ n|default:"-" }}</td>{% endfor %}
               <td>{{ b.r|floatformat:3 }}</td>

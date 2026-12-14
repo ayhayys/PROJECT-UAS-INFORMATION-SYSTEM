@@ -39,11 +39,13 @@ Cara mengisi:
 
 | No | Skenario | Langkah | Hasil yang diharapkan | Hasil | Catatan |
 |---|---|---|---|---|---|
-| C1 | Tambah keluarga | Tambah keluarga dengan kode/inisial dan RT | Keluarga tersimpan; tidak ada kolom nama lengkap atau NIK | | |
+| C1 | Tambah keluarga | Tambah keluarga dengan kode, nama (opsional, dengan izin warga), dan RT | Keluarga tersimpan; tidak ada kolom NIK atau alamat | | |
 | C2 | Import CSV | Import file CSV data wawancara, petakan kolom, pratinjau, simpan | Jumlah keluarga yang masuk sesuai isi file; baris bermasalah dilaporkan | | |
 | C3 | Isi penilaian | Pilih nilai skala tiap kriteria dari dropdown, Simpan & lanjut | Tersimpan dan langsung pindah ke keluarga berikutnya | | |
 | C4 | Progres penilaian | Buka Dashboard | Persentase dan daftar keluarga yang belum lengkap sesuai; kode bisa diklik ke form nilai | | |
 | C5 | Tampilan HP | Buka dashboard dari HP, tekan tombol Menu | Menu terbuka dan semua halaman bisa dicapai | | |
+| C6 | Keputusan narasumber | Buka Data Keluarga → Keputusan narasumber, isi beberapa keluarga, simpan | Semua pilihan tersimpan sekaligus | | |
+| C7 | Ganti kata sandi | Tekan Ganti kata sandi di menu, isi sandi lama dan baru | Sandi berganti dan tetap login | | |
 
 ## D. Perhitungan WP dan peringkat (Admin, Pimpinan)
 

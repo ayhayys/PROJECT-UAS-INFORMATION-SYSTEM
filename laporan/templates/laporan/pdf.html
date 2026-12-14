@@ -48,10 +48,10 @@
 
   <h2>Peringkat keluarga</h2>
   <table repeat="1">
-    <tr><th>Peringkat</th><th>Kode</th><th>Wilayah</th>{% for k in laporan.kriteria %}<th>{{ k.kode }}</th>{% endfor %}<th>Vektor S</th><th>Vektor V</th><th>Skor R</th><th>Label</th></tr>
+    <tr><th>Peringkat</th><th>Kode</th>{% if laporan.ada_nama %}<th>Nama</th>{% endif %}<th>Wilayah</th>{% for k in laporan.kriteria %}<th>{{ k.kode }}</th>{% endfor %}<th>Vektor S</th><th>Vektor V</th><th>Skor R</th><th>Label</th></tr>
     {% for b in laporan.baris %}
       <tr>
-        <td class="tengah">{{ b.peringkat }}</td><td class="tengah">{{ b.kode }}</td><td>{{ b.wilayah }}</td>
+        <td class="tengah">{{ b.peringkat }}</td><td class="tengah">{{ b.kode }}</td>{% if laporan.ada_nama %}<td>{{ b.nama }}</td>{% endif %}<td>{{ b.wilayah }}</td>
         {% for n in b.nilai %}<td class="tengah">{{ n|default:"-" }}</td>{% endfor %}
         <td class="angka">{{ b.s|floatformat:4 }}</td><td class="angka">{{ b.v|floatformat:4 }}</td><td class="angka">{{ b.r|floatformat:3 }}</td><td>{{ b.label.nama }}</td>
       </tr>
