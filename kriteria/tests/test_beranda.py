@@ -72,3 +72,31 @@ class IsiBerandaTest(TestCase):
         resp = self.client.get(reverse("home"))
         self.assertContains(resp, "Prioritas")
         self.assertContains(resp, "Skor 0,67")  # ambang dari database, bukan teks tetap
+
+
+class RingkasanHasilBerandaTest(TestCase):
+    """Beranda publik hanya menampilkan jumlah per label, tidak pernah kode, nama, atau skor keluarga."""
+
+    def setUp(self):
+        call_command("seed_awal", stdout=StringIO())
+
+    def test_tersembunyi_jika_belum_ada_hasil(self):
+        self.assertNotContains(self.client.get(reverse("home")), 'id="ringkasan"')
+
+    def test_hanya_angka_agregat(self):
+        from penilaian import layanan
+        from penilaian.models import Alternatif, WilayahRT
+        from penilaian.tests.test_hasil import nilai_keluarga
+
+        rt = WilayahRT.objects.create(nomor_rt="04")
+        nilai_keluarga(Alternatif.objects.create(kode="W001", nama="Budi Santoso", wilayah_rt=rt), C1=1, C2=5, C3=5, C4=5, C5=1)
+        nilai_keluarga(Alternatif.objects.create(kode="W002", nama="Siti Aminah", wilayah_rt=rt), C1=5, C2=1, C3=1, C4=1, C5=5)
+        layanan.hitung_dan_simpan()
+
+        resp = self.client.get(reverse("home"))
+        self.assertContains(resp, 'id="ringkasan"')
+        self.assertEqual(resp.context["ringkasan"]["total"], 2)
+        self.assertEqual({b["label"].nama: b["jumlah"] for b in resp.context["ringkasan"]["baris"]},
+                         {"Layak": 1, "Dipertimbangkan": 0, "Tidak Layak": 1})
+        for rahasia in ("W001", "W002", "Budi Santoso", "Siti Aminah"):
+            self.assertNotContains(resp, rahasia)

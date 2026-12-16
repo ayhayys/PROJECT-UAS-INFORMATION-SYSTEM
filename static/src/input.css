@@ -24,25 +24,27 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   --font-display: "Oswald", "Bahnschrift", "Arial Narrow", "Roboto Condensed", ui-sans-serif, sans-serif;
 
-  /* Warna utama: hijau tua (sesuai tabel kriteria kelompok) */
-  --color-brand-50: #effaf7;
-  --color-brand-100: #d7f2ea;
-  --color-brand-200: #b0e4d6;
-  --color-brand-300: #7dcfbb;
-  --color-brand-400: #4ab39c;
-  --color-brand-500: #2a9781;
-  --color-brand-600: #1d7a69;
-  --color-brand-700: #186256;
-  --color-brand-800: #154f46;
-  --color-brand-900: #12423b;
-  --color-brand-950: #082622;
-  --color-krem: #f6f1e7;
+  /* Palet kelompok: #164A41 hijau tua, #4D774E hijau lumut, #9DC88D sage, #F1B24A kuning, #FFFFFF.
+     Skala di bawah diturunkan dari palet itu. Sage (300) dan kuning (accent-400) TIDAK untuk teks putih
+     (kontras < 2); pakai teks brand-900/slate-900 di atasnya. */
+  --color-brand-50: #f1f7ee;
+  --color-brand-100: #e0eed9;
+  --color-brand-200: #c4e0b8;
+  --color-brand-300: #9dc88d;   /* sage */
+  --color-brand-400: #79ad6e;
+  --color-brand-500: #5e9160;
+  --color-brand-600: #4d774e;   /* hijau lumut: tombol utama */
+  --color-brand-700: #3c6347;   /* tautan di latar putih (kontras 6,9) */
+  --color-brand-800: #24564a;
+  --color-brand-900: #164a41;   /* hijau tua: sidebar, latar gelap */
+  --color-brand-950: #0e302a;   /* lebih gelap dari palet, untuk kedalaman */
+  --color-krem: #eef5ea;        /* sage sangat muda untuk bagian terang */
 
-  /* Aksen hangat (tombol utama di area publik) */
-  --color-accent-300: #fcd34d;
-  --color-accent-400: #fbbf24;
-  --color-accent-500: #f59e0b;
-  --color-accent-600: #d97706;
+  /* Aksen hangat (tombol aksen, pita ajakan) */
+  --color-accent-300: #f6c978;
+  --color-accent-400: #f1b24a;
+  --color-accent-500: #e09a2c;
+  --color-accent-600: #c27d17;
 
   /* Warna label kelayakan */
   --color-layak: #15803d;
@@ -62,7 +64,7 @@
 @layer components {
   /* Tombol */
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply bg-brand-700 text-white hover:bg-brand-800; }
+  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700; }
   .btn-secondary { @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
   .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
   .btn-accent { @apply bg-accent-400 text-slate-900 hover:bg-accent-300; }

@@ -11,7 +11,7 @@ from xhtml2pdf import pisa
 JUDUL = "Laporan Kelayakan Penerima Bantuan Pangan Tingkat RT"
 
 _HEADER_FONT = Font(bold=True, color="FFFFFF")
-_HEADER_FILL = PatternFill("solid", fgColor="1E3A5F")
+_HEADER_FILL = PatternFill("solid", fgColor="164A41")
 _GARIS = Side(style="thin", color="CBD5E1")
 _KOTAK = Border(left=_GARIS, right=_GARIS, top=_GARIS, bottom=_GARIS)
 

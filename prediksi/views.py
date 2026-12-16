@@ -70,7 +70,7 @@ def _warna_sel(nilai, total_baris):
     if rasio < 0.5:
         return "bg-brand-200 text-brand-900"
     if rasio < 0.75:
-        return "bg-brand-400 text-white"
+        return "bg-brand-400 text-brand-950"  # sage: teks gelap, bukan putih
     return "bg-brand-700 text-white"
 
 

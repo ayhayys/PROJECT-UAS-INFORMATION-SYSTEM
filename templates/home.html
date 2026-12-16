@@ -180,6 +180,39 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
   </ol>
 </section>
 
+{# ================= Ringkasan hasil (agregat saja, tanpa kode/nama/skor keluarga) ================= #}
+{% if ringkasan.total %}
+<section id="ringkasan" class="scroll-mt-6 border-t border-white/10 py-16" aria-labelledby="judul-ringkasan">
+  <div class="grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5" data-animasi="naik" data-gulir>
+      <p class="text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">Hasil terkini</p>
+      <h2 id="judul-ringkasan" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Gambaran penilaian di RT</h2>
+      <p class="mt-6 flex items-baseline gap-3">
+        <span class="font-display text-7xl font-bold text-accent-400" data-hitung data-gulir>{{ ringkasan.total }}</span>
+        <span class="text-sm text-white/75">keluarga sudah dinilai</span>
+      </p>
+      <p class="mt-4 text-xs leading-relaxed text-white/60">
+        {% if ringkasan_pada %}Diperbarui {{ ringkasan_pada|date:"d F Y" }}. {% endif %}Hanya jumlah per label, tanpa nama atau kode keluarga.
+        Ini gambaran hasil perhitungan, bukan pengumuman penerima bantuan.
+      </p>
+    </div>
+    <ul class="space-y-6 self-center lg:col-span-7" data-animasi-grup="naik" data-gulir>
+      {% for baris in ringkasan.baris %}
+        <li>
+          <div class="flex items-baseline justify-between gap-4">
+            <span class="font-display text-xl font-semibold uppercase">{{ baris.label.nama }}</span>
+            <span class="text-sm text-white/75"><span class="font-display text-2xl font-bold text-white" data-hitung data-gulir>{{ baris.jumlah }}</span> keluarga &middot; {{ baris.persen }}%</span>
+          </div>
+          <div class="mt-2 h-3 w-full rounded-full bg-white/10" role="img" aria-label="{{ baris.label.nama }}: {{ baris.persen }} persen">
+            <div class="h-3 rounded-full {% if baris.label.badge_class == 'badge-layak' %}bg-layak{% elif baris.label.badge_class == 'badge-tidak-layak' %}bg-tidak-layak{% else %}bg-pertimbangan{% endif %}" data-batang data-gulir style="width: {{ baris.persen }}%"></div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
 {# ================= Arti label (dibaca dari database) ================= #}
 {% if labels %}
 <section id="label" class="relative isolate scroll-mt-6 py-20 text-slate-900" aria-labelledby="judul-label">
@@ -216,7 +249,7 @@ Foto hero opsional di static/img/hero.jpg (lingkungan RT, tanpa wajah warga).
 <section id="cek-mandiri" class="scroll-mt-6 py-20" aria-labelledby="judul-cek-mandiri">
   <div class="motif-anyaman relative grid items-center gap-10 overflow-hidden rounded-3xl bg-accent-400 p-8 text-slate-900 shadow-2xl sm:p-10 lg:grid-cols-12">
     <div class="lg:col-span-5" data-animasi="naik" data-gulir>
-      <p class="text-xs font-semibold tracking-[0.2em] text-brand-800 uppercase">Untuk warga</p>
+      <p class="text-xs font-semibold tracking-[0.2em] text-brand-900 uppercase">Untuk warga</p>
       <h2 id="judul-cek-mandiri" class="mt-3 text-3xl font-bold uppercase sm:text-4xl">Cek kelayakan dalam 1 menit</h2>
       <p class="mt-4 text-sm leading-relaxed text-slate-800">Tanpa daftar dan tanpa login. Jawaban Anda tidak disimpan oleh sistem.</p>
       <a href="{% url 'prediksi:cek' %}" class="btn btn-primary mt-6 px-6 py-3 text-base">Mulai cek kelayakan</a>

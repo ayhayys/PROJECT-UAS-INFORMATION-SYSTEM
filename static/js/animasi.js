@@ -5,6 +5,7 @@
 //   data-animasi-grup="naik"     anak-anak elemen muncul bergantian (dari bawah)
 //   data-animasi-grup="kanan"    anak-anak elemen muncul bergantian (dari kanan)
 //   data-gulir                   tambahan: animasi baru jalan saat elemen tergulir ke layar
+//                                (berlaku juga untuk data-hitung dan data-batang)
 //   data-tunda="0.3"             tambahan: jeda sebelum mulai (detik)
 //   data-huruf                   teks muncul huruf demi huruf
 //   data-hitung                  angka menghitung naik dari 0 (mis. 60 atau 0,83)
@@ -81,8 +82,10 @@
     var desimal = cocok[3] ? cocok[3].length : 0;
     var target = parseFloat(cocok[1] + (desimal ? "." + cocok[3] : ""));
     var nilai = { n: 0 };
+    // Yang menunggu digulir langsung ditampilkan 0, supaya tidak meloncat dari angka akhir ke 0
+    if (gulir(el)) el.textContent = pemisah ? (0).toFixed(desimal).replace(".", pemisah) : (0).toFixed(desimal);
     gsap.to(nilai, {
-      n: target, duration: 1.2, ease: "power2.out", delay: tunda(el),
+      n: target, duration: 1.2, ease: "power2.out", delay: tunda(el), scrollTrigger: gulir(el),
       onUpdate: function () {
         var teks = nilai.n.toFixed(desimal);
         el.textContent = pemisah ? teks.replace(".", pemisah) : teks;
@@ -93,7 +96,8 @@
 
   // Batang progres. Lebar akhir berasal dari style="width: ..%" di template, jadi jangan dihapus.
   semua("[data-batang]").forEach(function (el) {
-    gsap.fromTo(el, { width: 0 }, { width: el.style.width, duration: 1.1, ease: EASE, delay: 0.2 + tunda(el) });
+    gsap.fromTo(el, { width: 0 },
+      { width: el.style.width, duration: 1.1, ease: EASE, delay: 0.2 + tunda(el), scrollTrigger: gulir(el) });
   });
 
   // Baris tabel (dibatasi 10 supaya tabel panjang tidak terasa lambat)

@@ -1,7 +1,11 @@
 from pathlib import Path
 
 from django.conf import settings
+from django.db.models import Max
 from django.shortcuts import render
+
+from accounts.dashboard import sebaran_label
+from penilaian.models import HasilWP
 
 from .models import Kriteria, LabelKelayakan
 
@@ -28,8 +32,13 @@ FAQ = [
 
 
 def beranda(request):
-    """Halaman depan publik: hero, kartu kriteria aktif (tanpa bobot), arti label, alur, FAQ."""
+    """Halaman depan publik: hero, kartu kriteria aktif (tanpa bobot), ringkasan hasil, arti label, alur, FAQ.
+
+    Ringkasan hasil hanya berupa jumlah per label: tanpa kode, nama, skor, atau peringkat keluarga.
+    """
     return render(request, "home.html", {
+        "ringkasan": sebaran_label(),
+        "ringkasan_pada": HasilWP.objects.aggregate(t=Max("dihitung_pada"))["t"],
         "kriteria": Kriteria.objects.aktif().prefetch_related("skala"),
         "labels": LabelKelayakan.objects.order_by("-ambang_min_r"),
         "ada_foto_hero": FOTO_HERO.exists(),
