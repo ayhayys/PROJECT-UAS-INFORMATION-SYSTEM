@@ -9,12 +9,19 @@
 
 {% block content %}
 <div class="space-y-6">
+  {% if peringatan %}
+    <div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+      <strong>Model aktif perlu dilatih ulang.</strong> {{ peringatan }}
+      Mode pengguna tetap memakai model aktif sampai model baru dilatih dan diaktifkan.
+    </div>
+  {% endif %}
+
   <form method="post" action="{% url 'prediksi:latih' %}" class="card card-body flex flex-wrap items-end gap-4">
     {% csrf_token %}
     <div>
-      <label for="random_state" class="form-label">random_state</label>
+      <label for="random_state" class="form-label">Random state <span class="font-normal text-slate-400">(benih acak)</span></label>
       <input id="random_state" name="random_state" type="number" class="form-input w-36" value="{{ random_state }}" required>
-      <p class="form-help">Kelompok: nilai yang disepakati. Individu: 3 digit terakhir NIM.</p>
+      <p class="form-help">Angka penentu pembagian data latih/uji agar hasil bisa diulang.<br>Kelompok: nilai yang disepakati. Individu: 3 digit terakhir NIM.</p>
     </div>
     <div>
       <label for="kombinasi" class="form-label">Kombinasi</label>
@@ -28,10 +35,20 @@
   </form>
 
   {% if models %}
+    {% if jumlah_tidak_aktif %}
+      <div class="flex justify-end">
+        <form method="post" action="{% url 'prediksi:hapus_tidak_aktif' %}" data-konfirmasi="Hapus {{ jumlah_tidak_aktif }} model yang tidak aktif beserta filenya? Tindakan ini tidak bisa dibatalkan.">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-secondary">Hapus {{ jumlah_tidak_aktif }} model tidak aktif</button>
+        </form>
+      </div>
+    {% endif %}
     <div class="card overflow-x-auto">
       <table class="table">
         <thead>
-          <tr><th>Model</th><th>random_state</th><th>Akurasi</th><th>Macro F1</th><th>Dilatih</th><th>Status</th><th class="text-right">Aksi</th></tr>
+          <tr><th>Model</th><th>Random state</th>
+            <th><abbr title="Persentase data uji yang labelnya ditebak benar" class="no-underline">Akurasi</abbr></th>
+            <th><abbr title="Rata-rata F1 semua label; lebih jujur dari akurasi jika jumlah tiap label tidak seimbang" class="no-underline">Macro F1</abbr></th><th>Dilatih</th><th>Status</th><th class="text-right">Aksi</th></tr>
         </thead>
         <tbody>
           {% for m in models %}
@@ -39,8 +56,8 @@
               <td><a href="{% url 'prediksi:model_detail' m.pk %}" class="font-semibold text-brand-700 hover:underline">{{ m.get_algoritma_display }}</a>
                 <span class="text-slate-500">&middot; {% if m.rasio_uji|stringformat:"s" == "0.30" %}70:30{% else %}80:20{% endif %}</span></td>
               <td>{{ m.random_state }}</td>
-              <td class="font-semibold {% if m.akurasi == terbaik %}text-green-700{% else %}text-slate-900{% endif %}">
-                {{ m.akurasi|floatformat:4 }}{% if m.akurasi == terbaik %} <span class="badge badge-layak">terbaik</span>{% endif %}
+              <td class="font-semibold {% if m.pk == terbaik %}text-green-700{% else %}text-slate-900{% endif %}">
+                {{ m.akurasi|floatformat:4 }}{% if m.pk == terbaik %} <span class="badge badge-layak">terbaik</span>{% endif %}
               </td>
               <td>{{ m.macro_f1|floatformat:4 }}</td>
               <td class="text-slate-500">{{ m.dilatih_pada|date:"d M Y H:i" }}</td>
@@ -50,7 +67,7 @@
                   <form method="post" action="{% url 'prediksi:aktifkan' m.pk %}" class="inline">{% csrf_token %}<button type="submit" class="cursor-pointer text-sm font-medium text-brand-700 hover:underline">Jadikan aktif</button></form>
                   <span class="mx-1 text-slate-300">|</span>
                 {% endif %}
-                <form method="post" action="{% url 'prediksi:hapus' m.pk %}" class="inline">{% csrf_token %}<button type="submit" class="cursor-pointer text-sm font-medium text-red-600 hover:underline">Hapus</button></form>
+                <form method="post" action="{% url 'prediksi:hapus' m.pk %}" class="inline" data-konfirmasi="Hapus model {{ m }}?{% if m.aktif %} Model ini sedang AKTIF; setelah dihapus, cek kelayakan untuk warga tidak bisa dipakai sampai model lain diaktifkan.{% endif %} Tindakan ini tidak bisa dibatalkan.">{% csrf_token %}<button type="submit" class="cursor-pointer text-sm font-medium text-red-600 hover:underline">Hapus</button></form>
               </td>
             </tr>
           {% endfor %}
@@ -58,7 +75,8 @@
       </table>
     </div>
     <p class="text-xs text-slate-500">Model <strong>Aktif</strong> dipakai untuk mode pengguna (cek kelayakan). Label berasal dari rumus WP,
-      sehingga akurasi cenderung tinggi; validasi yang bermakna adalah perbandingan dengan keputusan manual narasumber.</p>
+      sehingga akurasi cenderung tinggi; validasi yang bermakna adalah perbandingan dengan keputusan manual narasumber.
+      Label "terbaik" diberikan pada model dengan akurasi tertinggi (jika sama, yang paling baru).</p>
   {% else %}
     {% include "components/empty_state.html" with title="Belum ada model" text="Latih model memakai form di atas setelah semua keluarga dinilai dan WP dihitung." %}
   {% endif %}

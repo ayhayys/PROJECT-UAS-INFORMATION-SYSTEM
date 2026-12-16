@@ -15,7 +15,7 @@
   <table class="table">
     <thead>
       <tr>
-        <th>Baris</th><th>Kode</th><th>RT</th>
+        <th>Baris</th><th>Kode</th>{% if data.peta.nama %}<th>Nama</th>{% endif %}<th>RT</th>
         {% for k in kriteria %}<th title="{{ k.nama }}">{{ k.kode }}</th>{% endfor %}
         <th>Status</th>
       </tr>
@@ -25,6 +25,7 @@
         <tr class="{% if r.error %}bg-red-50{% endif %}">
           <td class="text-slate-400">{{ r.nomor }}</td>
           <td class="font-semibold text-slate-900">{{ r.kode|default:"-" }}</td>
+          {% if data.peta.nama %}<td><div class="min-w-36">{{ r.nama|default:"-" }}</div></td>{% endif %}
           <td>{{ r.rt|default:"-" }}</td>
           {% for n in r.nilai %}
             <td class="whitespace-nowrap">

@@ -15,10 +15,11 @@ class AlternatifForm(GayaFormMixin, forms.ModelForm):
 
     class Meta:
         model = Alternatif
-        fields = ["kode", "label_narasumber"]
-        labels = {"kode": "Kode keluarga", "label_narasumber": "Keputusan manual narasumber"}
+        fields = ["kode", "nama", "label_narasumber"]
+        labels = {"kode": "Kode keluarga", "nama": "Nama kepala keluarga", "label_narasumber": "Keputusan manual narasumber"}
         help_texts = {
-            "kode": "Kode atau inisial saja, misalnya K001. Jangan nama lengkap atau NIK.",
+            "kode": "Kode singkat, misalnya W001. Dipakai sebagai pengenal di seluruh sistem.",
+            "nama": "Opsional. Isi hanya jika warga sudah mengizinkan namanya dipakai. Jangan isi NIK atau alamat.",
             "label_narasumber": "Opsional. Diisi untuk keluarga yang dinilai manual oleh RT (untuk validasi model).",
         }
 
@@ -31,11 +32,14 @@ class AlternatifForm(GayaFormMixin, forms.ModelForm):
             self.fields["nomor_rt"].initial = wilayah.nomor_rt
             self.fields["nomor_rw"].initial = wilayah.nomor_rw
             self.fields["kelurahan"].initial = wilayah.kelurahan
-        self.order_fields(["kode", "nomor_rt", "nomor_rw", "kelurahan", "label_narasumber"])
+        self.order_fields(["kode", "nama", "nomor_rt", "nomor_rw", "kelurahan", "label_narasumber"])
         self.terapkan_gaya()
 
     def clean_kode(self):
         return self.cleaned_data["kode"].strip().upper()
+
+    def clean_nama(self):
+        return " ".join(self.cleaned_data["nama"].split())
 
     def save(self, commit=True):
         alternatif = super().save(commit=False)

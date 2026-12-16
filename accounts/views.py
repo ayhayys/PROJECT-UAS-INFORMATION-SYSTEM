@@ -1,11 +1,11 @@
 from django.contrib import messages
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, update_session_auth_hash
 from django.contrib.auth.views import LoginView, LogoutView
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import LoginForm, PenggunaTambahForm, PenggunaUbahForm, SandiForm
-from .peran import ADMIN, peran_diperlukan
+from .forms import GantiSandiForm, LoginForm, PenggunaTambahForm, PenggunaUbahForm, SandiForm
+from .peran import ADMIN, SEMUA_PERAN, peran_diperlukan
 
 
 class MasukView(LoginView):
@@ -63,3 +63,17 @@ def pengguna_sandi(request, pk):
         messages.success(request, f"Kata sandi {target.username} sudah diatur ulang.")
         return redirect("accounts:pengguna_daftar")
     return render(request, "accounts/pengguna_form.html", {"form": form, "judul": f"Atur ulang kata sandi {target.username}", "target": target})
+
+
+@peran_diperlukan(*SEMUA_PERAN)
+def sandi_saya(request):
+    """Setiap pengguna bisa mengganti kata sandinya sendiri tanpa lewat Admin."""
+    form = GantiSandiForm(request.user, request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        update_session_auth_hash(request, user)  # tetap login setelah ganti sandi
+        messages.success(request, "Kata sandi Anda sudah diganti.")
+        return redirect("dashboard")
+    return render(request, "accounts/pengguna_form.html", {
+        "form": form, "judul": "Ganti kata sandi", "kicker": "Akun saya", "url_batal": "dashboard",
+    })

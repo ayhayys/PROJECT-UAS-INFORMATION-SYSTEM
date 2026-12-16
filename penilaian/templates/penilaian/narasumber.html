@@ -1,0 +1,49 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Keputusan Narasumber · SPK Bantuan Pangan RT{% endblock %}
+{% block page_kicker %}Data penilaian &middot; Validasi{% endblock %}
+{% block page_title %}Keputusan Narasumber{% endblock %}
+{% block page_actions %}
+  <a href="{% url 'penilaian:alternatif' %}" class="btn btn-secondary">Kembali ke daftar</a>
+{% endblock %}
+
+{% block content %}
+<div class="mb-4 max-w-3xl space-y-1 text-sm text-slate-600">
+  <p>Pilih keputusan manual Pak RT untuk tiap keluarga, lalu simpan sekali. Keputusan ini dibandingkan dengan hasil WP dan model di halaman <strong>Validasi narasumber</strong> (minimal 10 keluarga).</p>
+  <p>Label hasil sistem sengaja tidak ditampilkan di sini supaya keputusan narasumber tidak terpengaruh.</p>
+  <p class="font-medium text-slate-800">{{ jumlah_terisi }} dari {{ alternatif|length }} keluarga sudah punya keputusan narasumber.</p>
+</div>
+
+{% if alternatif %}
+<form method="post">
+  {% csrf_token %}
+  <div class="card overflow-x-auto">
+    <table class="table">
+      <thead><tr><th>Kode</th><th>Nama</th><th>Wilayah</th><th>Keputusan narasumber</th></tr></thead>
+      <tbody>
+        {% for a in alternatif %}
+          <tr>
+            <td class="font-semibold text-slate-900">{{ a.kode }}</td>
+            <td><div class="min-w-40">{{ a.nama|default:"-" }}</div></td>
+            <td class="whitespace-nowrap">{{ a.wilayah_rt }}</td>
+            <td>
+              <label for="label_{{ a.pk }}" class="sr-only">Keputusan narasumber untuk {{ a.kode }}</label>
+              <select id="label_{{ a.pk }}" name="label_{{ a.pk }}" class="form-input min-w-48">
+                <option value="">Belum dinilai narasumber</option>
+                {% for lbl in labels %}<option value="{{ lbl.pk }}" {% if a.label_narasumber_id == lbl.pk %}selected{% endif %}>{{ lbl.nama }}</option>{% endfor %}
+              </select>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="sticky bottom-0 mt-4 flex flex-wrap gap-2 border-t border-slate-200 bg-slate-50/95 py-3 backdrop-blur">
+    <button type="submit" class="btn btn-primary">Simpan keputusan narasumber</button>
+    <a href="{% url 'penilaian:alternatif' %}" class="btn btn-secondary">Batal</a>
+  </div>
+</form>
+{% else %}
+  {% url 'penilaian:impor_unggah' as url_impor %}
+  {% include "components/empty_state.html" with title="Belum ada data keluarga" text="Import atau tambahkan data keluarga terlebih dahulu." action_url=url_impor action_label="Import CSV" %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% load static %}{% comment %}
+Muat animasi GSAP. Sertakan di {% block head %} halaman yang memakai atribut data-animasi dkk.
+Lihat daftar atribut di static/js/animasi.js.
+{% endcomment %}
+<script>
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("animasi");
+    // Pengaman: kalau GSAP gagal dimuat, isi halaman tetap muncul
+    setTimeout(function () { document.documentElement.classList.remove("animasi"); }, 2500);
+  }
+</script>
+<script src="{% static 'vendor/gsap/gsap.min.js' %}" defer></script>
+<script src="{% static 'vendor/gsap/ScrollTrigger.min.js' %}" defer></script>
+<script src="{% static 'js/animasi.js' %}" defer></script>

@@ -7,11 +7,11 @@
   @page { size: a4 landscape; margin: 1.5cm 1.5cm 1.8cm 1.5cm;
           @frame footer { -pdf-frame-content: kaki; bottom: 0.8cm; margin-left: 1.5cm; margin-right: 1.5cm; height: 0.6cm; } }
   body { font-family: Helvetica; font-size: 9pt; color: #0f172a; }
-  h1 { font-size: 15pt; margin: 0 0 2pt 0; color: #1e3a5f; }
-  h2 { font-size: 11pt; margin: 12pt 0 4pt 0; color: #1e3a5f; }
+  h1 { font-size: 15pt; margin: 0 0 2pt 0; color: #164a41; }
+  h2 { font-size: 11pt; margin: 12pt 0 4pt 0; color: #164a41; }
   .meta { color: #64748b; font-size: 8.5pt; }
   table { width: 100%; }
-  th { background-color: #1e3a5f; color: #ffffff; padding: 3pt; font-weight: bold; text-align: center; }
+  th { background-color: #164a41; color: #ffffff; padding: 3pt; font-weight: bold; text-align: center; }
   td { padding: 2.5pt 3pt; border-bottom: 0.5pt solid #cbd5e1; }
   .angka { text-align: right; }
   .tengah { text-align: center; }
@@ -48,10 +48,10 @@
 
   <h2>Peringkat keluarga</h2>
   <table repeat="1">
-    <tr><th>Peringkat</th><th>Kode</th><th>Wilayah</th>{% for k in laporan.kriteria %}<th>{{ k.kode }}</th>{% endfor %}<th>Vektor S</th><th>Vektor V</th><th>Skor R</th><th>Label</th></tr>
+    <tr><th>Peringkat</th><th>Kode</th>{% if laporan.ada_nama %}<th>Nama</th>{% endif %}<th>Wilayah</th>{% for k in laporan.kriteria %}<th>{{ k.kode }}</th>{% endfor %}<th>Vektor S</th><th>Vektor V</th><th>Skor R</th><th>Label</th></tr>
     {% for b in laporan.baris %}
       <tr>
-        <td class="tengah">{{ b.peringkat }}</td><td class="tengah">{{ b.kode }}</td><td>{{ b.wilayah }}</td>
+        <td class="tengah">{{ b.peringkat }}</td><td class="tengah">{{ b.kode }}</td>{% if laporan.ada_nama %}<td>{{ b.nama }}</td>{% endif %}<td>{{ b.wilayah }}</td>
         {% for n in b.nilai %}<td class="tengah">{{ n|default:"-" }}</td>{% endfor %}
         <td class="angka">{{ b.s|floatformat:4 }}</td><td class="angka">{{ b.v|floatformat:4 }}</td><td class="angka">{{ b.r|floatformat:3 }}</td><td>{{ b.label.nama }}</td>
       </tr>

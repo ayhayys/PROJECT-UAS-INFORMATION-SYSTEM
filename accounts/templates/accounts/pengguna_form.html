@@ -1,6 +1,6 @@
 {% extends "layouts/dashboard.html" %}
 {% block title %}{{ judul }} · SPK Bantuan Pangan RT{% endblock %}
-{% block page_kicker %}Pengaturan &middot; Pengguna{% endblock %}
+{% block page_kicker %}{{ kicker|default:"Pengaturan · Pengguna" }}{% endblock %}
 {% block page_title %}{{ judul }}{% endblock %}
 
 {% block content %}
@@ -33,7 +33,7 @@
 
   <div class="flex gap-2 pt-2">
     <button type="submit" class="btn btn-primary">Simpan</button>
-    <a href="{% url 'accounts:pengguna_daftar' %}" class="btn btn-secondary">Batal</a>
+    <a href="{% if url_batal %}{% url url_batal %}{% else %}{% url 'accounts:pengguna_daftar' %}{% endif %}" class="btn btn-secondary">Batal</a>
   </div>
 </form>
 {% endblock %}

@@ -96,3 +96,19 @@ class LaporanTest(TestCase):
         self.assertEqual(respons.status_code, 200)
         self.assertEqual(respons["Content-Type"], "application/pdf")
         self.assertTrue(respons.content.startswith(b"%PDF"))
+
+
+class KolomNamaLaporanTest(TestCase):
+    def test_kolom_nama_muncul_jika_ada_nama(self):
+        call_command("seed_awal", stdout=StringIO())
+        rt = WilayahRT.objects.create(nomor_rt="04")
+        nilai_keluarga(Alternatif.objects.create(kode="W001", nama="Budi", wilayah_rt=rt), C1=1, C2=5, C3=5, C4=5, C5=1)
+        nilai_keluarga(Alternatif.objects.create(kode="W002", wilayah_rt=rt), C1=5, C2=1, C3=1, C4=1, C5=5)
+        layanan.hitung_dan_simpan()
+        self.client.force_login(buat_user("pim", PIMPINAN))
+        wb = load_workbook(BytesIO(self.client.get(reverse("laporan:excel")).content))
+        ws = wb["Peringkat"]
+        self.assertEqual([c.value for c in ws[4]][:4], ["Peringkat", "Kode", "Nama", "Wilayah"])
+        self.assertEqual(ws["C5"].value, "Budi")
+        self.assertEqual(ws.freeze_panes, "E5")
+        self.assertTrue(self.client.get(reverse("laporan:pdf")).content.startswith(b"%PDF"))

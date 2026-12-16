@@ -2,6 +2,7 @@
 {% block title %}Rincian {{ alternatif.kode }} · SPK Bantuan Pangan RT{% endblock %}
 {% block page_kicker %}Hasil Weighted Product &middot; {{ alternatif.wilayah_rt }}{% endblock %}
 {% block page_title %}Rincian perhitungan {{ alternatif.kode }}{% endblock %}
+{% block page_subtitle %}{{ alternatif.nama }}{% endblock %}
 {% block page_actions %}
   <a href="{% url 'penilaian:hasil' %}" class="btn btn-secondary">Kembali ke peringkat</a>
 {% endblock %}

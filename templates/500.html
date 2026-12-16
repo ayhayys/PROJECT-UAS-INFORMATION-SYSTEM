@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% comment %}Dirender tanpa context processor (tidak ada user/peran), jadi hanya memakai tag dasar.{% endcomment %}
+{% block title %}Terjadi kesalahan · SPK Bantuan Pangan RT{% endblock %}
+
+{% block body %}
+<main class="flex min-h-screen items-center justify-center px-6">
+  <div class="card max-w-md px-8 py-10 text-center">
+    <p class="font-display text-6xl font-bold text-brand-700">500</p>
+    <h1 class="mt-2 text-xl font-semibold text-slate-900 uppercase">Terjadi kesalahan</h1>
+    <p class="mt-3 text-sm text-slate-500">
+      Sistem sedang mengalami gangguan. Coba muat ulang halaman beberapa saat lagi. Jika masalah berlanjut, hubungi Admin.
+    </p>
+    <div class="mt-6 flex justify-center gap-3">
+      <a href="/" class="btn btn-secondary">Ke beranda</a>
+    </div>
+  </div>
+</main>
+{% endblock %}

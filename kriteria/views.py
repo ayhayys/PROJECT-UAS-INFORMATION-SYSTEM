@@ -34,7 +34,7 @@ def daftar(request):
 
 @peran_diperlukan(ADMIN)
 def tambah(request):
-    form = KriteriaForm(request.POST or None)
+    form = KriteriaForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
         kriteria = form.save()
         messages.success(request, f"Kriteria {kriteria.kode} ditambahkan.")
@@ -46,7 +46,7 @@ def tambah(request):
 @peran_diperlukan(ADMIN)
 def ubah(request, pk):
     kriteria = get_object_or_404(Kriteria, pk=pk)
-    form = KriteriaForm(request.POST or None, instance=kriteria)
+    form = KriteriaForm(request.POST or None, request.FILES or None, instance=kriteria)
     if request.method == "POST" and form.is_valid():
         form.save()
         messages.success(request, f"Kriteria {kriteria.kode} disimpan.")
@@ -65,6 +65,8 @@ def hapus(request, pk):
             messages.error(request, f"Kriteria {kriteria.kode} sudah dipakai di {dipakai} penilaian. Nonaktifkan saja, jangan dihapus.")
             return redirect("kriteria:daftar")
         kode = kriteria.kode
+        if kriteria.gambar:
+            kriteria.gambar.delete(save=False)
         kriteria.delete()
         messages.success(request, f"Kriteria {kode} dihapus.")
         messages.warning(request, PESAN_HITUNG_ULANG)

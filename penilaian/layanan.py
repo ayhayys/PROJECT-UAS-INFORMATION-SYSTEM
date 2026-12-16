@@ -72,8 +72,11 @@ def hitung(data=None):
 
 
 @transaction.atomic
-def hitung_dan_simpan():
-    """Hitung ulang WP untuk semua keluarga yang dinilai lengkap dan ganti seluruh isi hasil_wp."""
+def hitung_dan_simpan(oleh=None):
+    """Hitung ulang WP untuk semua keluarga yang dinilai lengkap dan ganti seluruh isi hasil_wp.
+
+    oleh: user yang menjalankan perhitungan (dicatat untuk jejak).
+    """
     data, hasil = hitung()
     ambang = ambang_label()
     waktu = timezone.now()
@@ -84,7 +87,7 @@ def hitung_dan_simpan():
             raise PerhitunganGagal(f"Skor R {hasil.r[i]:.3f} tidak masuk ambang label mana pun. Periksa ambang label.")
         baris.append(HasilWP(
             alternatif=alternatif, nilai_s=hasil.s[i], nilai_v=hasil.v[i], nilai_r=hasil.r[i],
-            peringkat=hasil.peringkat[i], label=label, dihitung_pada=waktu,
+            peringkat=hasil.peringkat[i], label=label, dihitung_pada=waktu, dihitung_oleh=oleh,
         ))
     HasilWP.objects.all().delete()
     HasilWP.objects.bulk_create(baris)

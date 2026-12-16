@@ -5,6 +5,7 @@ from django.shortcuts import render
 from kriteria.models import Kriteria, LabelKelayakan
 from penilaian import layanan
 from penilaian.models import Alternatif, HasilWP, WilayahRT
+from prediksi.layanan_prediksi import peringatan_model
 from prediksi.models import ModelPrediksi
 
 from .peran import ADMIN, PENILAI, PIMPINAN, peran_diperlukan, peran_user
@@ -100,4 +101,5 @@ def dashboard(request):
         konteks["status_wp"] = status_wp()
     if adalah_admin:
         konteks["model_aktif"] = model_aktif()
+        konteks["peringatan_model"] = peringatan_model(konteks["model_aktif"])
     return render(request, "accounts/dashboard.html", konteks)

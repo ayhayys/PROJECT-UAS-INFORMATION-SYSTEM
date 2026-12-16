@@ -12,6 +12,7 @@ urlpatterns = [
     path("alternatif/tambah/", alternatif.tambah, name="alternatif_tambah"),
     path("alternatif/<int:pk>/ubah/", alternatif.ubah, name="alternatif_ubah"),
     path("alternatif/<int:pk>/hapus/", alternatif.hapus, name="alternatif_hapus"),
+    path("alternatif/narasumber/", alternatif.narasumber, name="narasumber"),
     path("alternatif/impor/", impor.unggah, name="impor_unggah"),
     path("alternatif/impor/petakan/", impor.petakan, name="impor_petakan"),
     path("alternatif/impor/pratinjau/", impor.pratinjau, name="impor_pratinjau"),

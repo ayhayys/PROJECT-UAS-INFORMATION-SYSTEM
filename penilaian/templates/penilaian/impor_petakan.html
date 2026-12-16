@@ -24,6 +24,15 @@
         {% for h in header %}<option value="{{ h }}" {% if h == tebakan.rt %}selected{% endif %}>{{ h }}</option>{% endfor %}
       </select>
     </div>
+    <div>
+      <label for="kolom_nama" class="form-label">Nama kepala keluarga <span class="font-normal text-slate-400">(opsional)</span></label>
+      <select id="kolom_nama" name="kolom_nama" class="form-input">
+        <option value="">Tidak ada / jangan diimport</option>
+        {% for h in header %}<option value="{{ h }}" {% if h == tebakan.nama %}selected{% endif %}>{{ h }}</option>{% endfor %}
+      </select>
+      <p class="form-help">Hanya jika warga sudah mengizinkan namanya dipakai.</p>
+    </div>
+    <div class="hidden sm:block"></div>
     {% for baris in baris_kriteria %}
       <div>
         <label for="kolom_{{ baris.kriteria.pk }}" class="form-label">{{ baris.kriteria.kode }} &middot; {{ baris.kriteria.nama }}</label>

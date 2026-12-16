@@ -5,10 +5,16 @@ from accounts.forms import GayaFormMixin
 from .models import Kriteria, LabelKelayakan, SkalaKriteria
 
 
+UKURAN_GAMBAR_MAKS = 2 * 1024 * 1024
+
+
 class KriteriaForm(GayaFormMixin, forms.ModelForm):
+    hapus_gambar = forms.BooleanField(label="Hapus gambar sekarang", required=False)
+
     class Meta:
         model = Kriteria
-        fields = ["kode", "nama", "tipe", "bobot", "urutan", "aktif"]
+        fields = ["kode", "nama", "tipe", "bobot", "urutan", "aktif", "gambar"]
+        widgets = {"gambar": forms.FileInput(attrs={"accept": "image/jpeg,image/png,image/webp"})}
         labels = {
             "kode": "Kode",
             "nama": "Nama kriteria",
@@ -16,6 +22,7 @@ class KriteriaForm(GayaFormMixin, forms.ModelForm):
             "bobot": "Bobot",
             "urutan": "Urutan",
             "aktif": "Dipakai dalam penilaian",
+            "gambar": "Gambar kartu beranda",
         }
         help_texts = {
             "urutan": "Urutan tampil di form penilaian dan urutan fitur model prediksi.",
@@ -28,6 +35,28 @@ class KriteriaForm(GayaFormMixin, forms.ModelForm):
 
     def clean_kode(self):
         return self.cleaned_data["kode"].strip().upper()
+
+    def clean_gambar(self):
+        gambar = self.cleaned_data.get("gambar")
+        berkas_baru = gambar and gambar is not self.initial.get("gambar")
+        if berkas_baru:
+            if gambar.size > UKURAN_GAMBAR_MAKS:
+                raise forms.ValidationError("Ukuran gambar maksimal 2 MB.")
+            if not (getattr(gambar, "content_type", "") or "").startswith("image/"):
+                raise forms.ValidationError("File harus berupa gambar (JPG, PNG, atau WEBP).")
+        return gambar
+
+    def save(self, commit=True):
+        """Ganti atau hapus gambar: file lama ikut dihapus dari folder media."""
+        lama = Kriteria.objects.filter(pk=self.instance.pk).values_list("gambar", flat=True).first() if self.instance.pk else ""
+        kriteria = super().save(commit=False)
+        if self.cleaned_data.get("hapus_gambar") and "gambar" not in self.files:
+            kriteria.gambar = ""
+        if commit:
+            kriteria.save()
+            if lama and lama != kriteria.gambar.name:
+                kriteria.gambar.storage.delete(lama)
+        return kriteria
 
 
 # --- Skala per kriteria ------------------------------------------------------------------

@@ -11,7 +11,7 @@ from xhtml2pdf import pisa
 JUDUL = "Laporan Kelayakan Penerima Bantuan Pangan Tingkat RT"
 
 _HEADER_FONT = Font(bold=True, color="FFFFFF")
-_HEADER_FILL = PatternFill("solid", fgColor="1E3A5F")
+_HEADER_FILL = PatternFill("solid", fgColor="164A41")
 _GARIS = Side(style="thin", color="CBD5E1")
 _KOTAK = Border(left=_GARIS, right=_GARIS, top=_GARIS, bottom=_GARIS)
 
@@ -55,12 +55,14 @@ def buat_excel(laporan):
     ws.title = "Peringkat"
     _judul_sheet(ws, JUDUL, laporan)
     kode_kriteria = [k["kode"] for k in laporan.kriteria]
-    header = ["Peringkat", "Kode", "Wilayah", *kode_kriteria, "Vektor S", "Vektor V", "Skor R", "Label"]
-    isi = [[b["peringkat"], b["kode"], b["wilayah"], *b["nilai"], b["s"], b["v"], b["r"], b["label"].nama]
+    identitas = ["Peringkat", "Kode", *(["Nama"] if laporan.ada_nama else []), "Wilayah"]
+    header = [*identitas, *kode_kriteria, "Vektor S", "Vektor V", "Skor R", "Label"]
+    isi = [[b["peringkat"], b["kode"], *([b["nama"]] if laporan.ada_nama else []), b["wilayah"],
+            *b["nilai"], b["s"], b["v"], b["r"], b["label"].nama]
            for b in laporan.baris]
-    awal_angka = 4 + len(kode_kriteria)
+    awal_angka = len(identitas) + len(kode_kriteria) + 1
     _tulis_tabel(ws, 4, header, isi, {awal_angka: "0.0000", awal_angka + 1: "0.0000", awal_angka + 2: "0.000"})
-    ws.freeze_panes = "D5"
+    ws.freeze_panes = f"{get_column_letter(len(identitas) + 1)}5"
     ws.auto_filter.ref = f"A4:{get_column_letter(len(header))}{4 + len(isi)}"
 
     ws = wb.create_sheet("Bobot Kriteria")

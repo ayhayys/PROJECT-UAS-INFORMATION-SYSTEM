@@ -29,26 +29,29 @@
     <div class="card overflow-x-auto">
       <table class="table">
         <thead>
-          <tr><th>Urutan</th><th>Kode</th><th>Nama</th><th>Tipe</th><th>Bobot</th><th class="w-64">Bobot ternormalisasi</th><th>Skala</th><th>Status</th><th class="text-right">Aksi</th></tr>
+          <tr><th>Kriteria</th><th>Tipe</th><th>Bobot</th><th>Skala</th><th>Status</th><th class="text-right">Aksi</th></tr>
         </thead>
         <tbody>
           {% for k in kriteria %}
             <tr class="{% if not k.aktif %}text-slate-400{% endif %}">
-              <td>{{ k.urutan }}</td>
-              <td class="font-semibold text-slate-900">{{ k.kode }}</td>
-              <td><div class="min-w-48">{{ k.nama }}</div></td>
+              <td>
+                <div class="min-w-48">
+                  <span class="font-semibold text-slate-900">{{ k.kode }}</span> <span class="text-xs text-slate-400">&middot; urutan {{ k.urutan }}</span>
+                  <p>{{ k.nama }}</p>
+                </div>
+              </td>
               <td>{% if k.is_cost %}<span class="badge badge-cost">Cost</span>{% else %}<span class="badge badge-benefit">Benefit</span>{% endif %}</td>
-              <td>{{ k.bobot|floatformat:"-2" }}</td>
               <td>
                 {% if k.persen is not None %}
-                  <div class="flex min-w-44 items-center gap-3">
+                  <div class="flex min-w-40 items-center gap-2">
+                    <span class="w-8 text-slate-500" title="Bobot yang diisi">{{ k.bobot|floatformat:"-2" }}</span>
                     <div class="h-2 flex-1 rounded-full bg-slate-100">
                       <div class="h-2 rounded-full bg-brand-600" style="width: {{ k.persen|stringformat:'s' }}%"></div>
                     </div>
-                    <span class="w-14 text-right font-medium text-slate-800">{{ k.persen|floatformat:1 }}%</span>
+                    <span class="w-12 text-right font-medium text-slate-800" title="Bobot ternormalisasi">{{ k.persen|floatformat:1 }}%</span>
                   </div>
                 {% else %}
-                  <span class="text-xs">Tidak dihitung</span>
+                  {{ k.bobot|floatformat:"-2" }} <span class="text-xs">(tidak dihitung)</span>
                 {% endif %}
               </td>
               <td>
@@ -67,6 +70,7 @@
         </tbody>
       </table>
     </div>
+    <p class="text-xs text-slate-500">Kolom Bobot: angka kiri adalah bobot yang diisi, persen di kanan adalah bobot ternormalisasi (bobot dibagi total bobot kriteria aktif) yang dipakai rumus WP.</p>
   {% else %}
     {% url 'kriteria:tambah' as url_tambah %}
     {% include "components/empty_state.html" with title="Belum ada kriteria" text="Tambahkan kriteria sesuai hasil wawancara narasumber, atau jalankan python manage.py seed_awal." action_url=url_tambah action_label="Tambah kriteria" %}

@@ -8,21 +8,31 @@ Blok yang bisa diisi: hero_background, content.
 
 {% block body %}
 <div class="relative isolate min-h-screen overflow-hidden">
-  {# Latar hero: gambar/gradasi diisi halaman; lapisan gelap menjaga keterbacaan teks #}
-  <div class="absolute inset-0 -z-20">
+  {% comment %}Latar hero: hanya setinggi layar pertama, lalu memudar ke warna dasar halaman.
+  Gambar/gradasi diisi halaman; lapisan gelap menjaga keterbacaan teks.{% endcomment %}
+  <div class="absolute inset-x-0 top-0 -z-20 h-[100svh] min-h-[44rem] overflow-hidden">
     {% block hero_background %}
       <div class="h-full w-full bg-gradient-to-br from-brand-800 via-brand-900 to-brand-950"></div>
     {% endblock %}
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10"></div>
+    <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-brand-950"></div>
   </div>
-  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/10"></div>
+  {# Butiran halus di seluruh halaman supaya warna tidak terlihat datar #}
+  <div class="tekstur-grain pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
   <header class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-10">
     <a href="{% url 'home' %}" class="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] uppercase">
       <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent-400"></span>
       SPK Bantuan Pangan RT
     </a>
-    <nav class="flex items-center gap-4 text-xs sm:gap-6 font-medium tracking-widest uppercase" aria-label="Navigasi utama">
-      <a href="{% url 'home' %}" class="border-b-2 border-accent-400 pb-1">Beranda</a>
+    {% with nama_url=request.resolver_match.view_name %}
+    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium tracking-widest uppercase sm:gap-x-6" aria-label="Navigasi utama">
+      <a href="{% url 'home' %}" class="pb-1 {% if nama_url == 'home' %}border-b-2 border-accent-400{% else %}text-white/80 hover:text-white{% endif %}"{% if nama_url == 'home' %} aria-current="page"{% endif %}>Beranda</a>
+      {# Lompat ke bagian beranda; disembunyikan di layar kecil supaya menu tidak penuh #}
+      <a href="{% url 'home' %}#tentang" class="hidden pb-1 text-white/80 hover:text-white lg:inline">Tentang</a>
+      <a href="{% url 'home' %}#alur" class="hidden pb-1 text-white/80 hover:text-white lg:inline">Cara kerja</a>
+      <a href="{% url 'home' %}#faq" class="hidden pb-1 text-white/80 hover:text-white lg:inline">Tanya jawab</a>
+      <a href="{% url 'prediksi:cek' %}" class="pb-1 {% if nama_url == 'prediksi:cek' %}border-b-2 border-accent-400{% else %}text-white/80 hover:text-white{% endif %}"{% if nama_url == 'prediksi:cek' %} aria-current="page"{% endif %}>Cek Kelayakan</a>
       {% if user.is_authenticated %}
         <a href="{% url 'dashboard' %}" class="text-white/80 hover:text-white">Dashboard</a>
         <form method="post" action="{% url 'accounts:logout' %}">
@@ -30,14 +40,42 @@ Blok yang bisa diisi: hero_background, content.
           <button type="submit" class="cursor-pointer text-xs font-medium tracking-widest text-white/80 uppercase hover:text-white">Keluar</button>
         </form>
       {% else %}
-        <a href="{% url 'accounts:login' %}" class="text-white/80 hover:text-white">Masuk</a>
+        <a href="{% url 'accounts:login' %}" class="pb-1 text-white/80 hover:text-white">Masuk</a>
       {% endif %}
     </nav>
+    {% endwith %}
   </header>
 
-  <main class="mx-auto max-w-7xl px-6 pb-16 lg:px-10">
+  <main class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-10">
     {% include "components/messages.html" with tone="dark" %}
     {% block content %}{% endblock %}
   </main>
+
+  <footer class="border-t border-white/10 bg-black/20">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm sm:px-6 md:grid-cols-3 lg:px-10">
+      <div>
+        <p class="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] uppercase">
+          <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent-400"></span> SPK Bantuan Pangan RT
+        </p>
+        <p class="mt-3 leading-relaxed text-white/60">Sistem pendukung keputusan kelayakan penerima bantuan pangan tingkat RT dengan metode Weighted Product.</p>
+      </div>
+      <nav aria-label="Tautan cepat">
+        <p class="text-xs font-semibold tracking-[0.2em] text-white/50 uppercase">Tautan cepat</p>
+        <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-white/75">
+          <li><a href="{% url 'home' %}#tentang" class="hover:text-white">Tentang</a></li>
+          <li><a href="{% url 'home' %}#alur" class="hover:text-white">Cara kerja</a></li>
+          <li><a href="{% url 'home' %}#label" class="hover:text-white">Label kelayakan</a></li>
+          <li><a href="{% url 'home' %}#privasi" class="hover:text-white">Privasi</a></li>
+          <li><a href="{% url 'home' %}#faq" class="hover:text-white">Tanya jawab</a></li>
+          <li><a href="{% url 'prediksi:cek' %}" class="hover:text-white">Cek kelayakan</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="text-xs font-semibold tracking-[0.2em] text-white/50 uppercase">Pertanyaan &amp; keberatan</p>
+        <p class="mt-3 leading-relaxed text-white/60">Hubungi pengurus RT setempat. Hasil sistem bersifat pendukung keputusan; keputusan akhir ada pada pengurus RT.</p>
+      </div>
+    </div>
+    <p class="border-t border-white/10 px-4 py-4 text-center text-xs text-white/50">Kelompok 4 &middot; UAS Sistem Informasi</p>
+  </footer>
 </div>
 {% endblock %}

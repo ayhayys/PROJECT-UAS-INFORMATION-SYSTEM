@@ -23,9 +23,14 @@ KOMBINASI = {
 @peran_diperlukan(ADMIN)
 def daftar(request):
     models = list(ModelPrediksi.objects.annotate(macro_f1=Avg("metrik__f1")).order_by("-dilatih_pada"))
-    terbaik = max((m.akurasi for m in models), default=None)
+    akurasi_tertinggi = max((m.akurasi for m in models), default=None)
+    # Kalau ada beberapa model dengan akurasi tertinggi yang sama, tandai yang paling baru saja
+    terbaik = next((m.pk for m in models if m.akurasi == akurasi_tertinggi), None)
+    aktif = next((m for m in models if m.aktif), None)
     return render(request, "prediksi/daftar.html", {
         "models": models, "terbaik": terbaik, "kombinasi": KOMBINASI,
+        "aktif": aktif, "peringatan": layanan_prediksi.peringatan_model(aktif),
+        "jumlah_tidak_aktif": sum(1 for m in models if not m.aktif),
         "random_state": request.GET.get("random_state", "42"),
     })
 
@@ -65,7 +70,7 @@ def _warna_sel(nilai, total_baris):
     if rasio < 0.5:
         return "bg-brand-200 text-brand-900"
     if rasio < 0.75:
-        return "bg-brand-400 text-white"
+        return "bg-brand-400 text-brand-950"  # sage: teks gelap, bukan putih
     return "bg-brand-700 text-white"
 
 
@@ -115,6 +120,17 @@ def hapus(request, pk):
     nama = str(model)
     pelatihan.hapus_model(model)
     messages.success(request, f"Model {nama} dihapus.")
+    return redirect("prediksi:model")
+
+
+@require_POST
+@peran_diperlukan(ADMIN)
+def hapus_tidak_aktif(request):
+    """Rapikan daftar: hapus semua model yang tidak aktif beserta filenya."""
+    lama = list(ModelPrediksi.objects.filter(aktif=False))
+    for model in lama:
+        pelatihan.hapus_model(model)
+    messages.success(request, f"{len(lama)} model tidak aktif dihapus.")
     return redirect("prediksi:model")
 
 
@@ -183,7 +199,7 @@ def cek(request):
     except layanan_prediksi.ModelTidakSiap:
         berkas = None
 
-    terpilih, hasil, kurang = {}, None, []
+    terpilih, hasil, kurang, jawaban = {}, None, [], []
     if request.method == "POST" and berkas:
         nilai = []
         for k in kriteria:
@@ -193,9 +209,11 @@ def cek(request):
             else:
                 terpilih[k.pk] = skala.pk
                 nilai.append(skala.nilai)
+                jawaban.append({"kriteria": k.nama, "keterangan": skala.keterangan})
         if not kurang:
             hasil = layanan_prediksi.prediksi_satu(berkas, nilai)
     return render(request, "prediksi/cek.html", {
         "kriteria": kriteria, "siap": berkas is not None, "hasil": hasil, "kurang": kurang,
+        "jawaban": jawaban if hasil else [],
         "skala_terpilih": set(terpilih.values()),
     })

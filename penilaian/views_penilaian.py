@@ -57,4 +57,5 @@ def nilai(request, pk):
         "kriteria": kriteria,
         "skala_terpilih": set(terpilih.values()),
         "jumlah_terisi": sum(1 for k in kriteria if k.pk in terpilih),
+        "terakhir": alternatif.penilaian.select_related("penilai").order_by("-dinilai_pada").first(),
     })
